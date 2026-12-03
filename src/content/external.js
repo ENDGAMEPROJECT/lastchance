@@ -133,6 +133,20 @@ export const roomDefaultLanguage = (fallback) => (bundle ? bundle.base : fallbac
 export const roomLanguages = (fallback) => (bundle ? bundle.langs : fallback)
 
 /**
+ * Where a file the bundle carries actually lives, or null when the path is not
+ * one of the bundle's own.
+ *
+ * Images a room's author uploads are written into the bundle, at
+ * content/media/…, and referenced as "media/<name>.webp" — relative to the
+ * bundle, not to the page. Resolved against the page they would miss the
+ * content/ folder and 404.
+ */
+export function bundlePath(relative) {
+  if (!bundle || typeof relative !== 'string') return null
+  return relative.startsWith('media/') ? `${BASE}content/${relative}` : null
+}
+
+/**
  * Where the images, sounds and videos are served from.
  *
  * A room's media is far heavier than its code — hundreds of megabytes of
