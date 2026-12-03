@@ -97,9 +97,12 @@ src/
     settings.js            Tunables (timer, typewriter pacing, reminders) + DEBUG flags
     session.js             Run persistence: save/restore a run, the survey flag, the locale
     xapi.js                Learning-analytics statements: verb/object catalogue + track()
-    assets.js              bgUrl() — resolves public asset paths against the base URL
+    assets.js              bgUrl() — resolves public asset paths against the media base
     preloadAssets.js       Preloads the current screen and its next destination
     sound.js               playSound()/preloadSound()/stopSound() + global mute (persisted); base-URL aware
+  content/
+    external.js            Optional content bundle beside the build: loads it, or keeps the built-in room
+    config.js              Optional config.json beside the build: the LRS to report to
   i18n/
     index.jsx              useT()/useI18n() hooks, provider, {var} interpolation, locale registry
     characterText.js       interpolate() + the character variables, incl. declined names
@@ -125,6 +128,9 @@ src/
     screens/               Welcome, Intro, Pretest, Posttest, EndScreens (Win/Lose)
   rooms/                   One component per district/corridor (+ co-located CSS)
   styles/global.css        Cyberpunk design system (tokens + utilities)
+content/
+  schema.json              The content-bundle contract, field by field
+  README.md                What a bundle holds and what it cannot change
 ```
 
 ## Backgrounds & images
@@ -283,21 +289,47 @@ prompts — lives in small local files (`src/i18n/locales/session.js`, `fullscre
 **Adding a language**: add a column to the Sheet, register the code in
 `scripts/i18n-import.mjs` (`LANGS`) and in `src/i18n/index.jsx` (`LOCALE_NAMES`), and drop
 an EU funding logo at `public/logos/eu-cofunded-<code>.png`. The Welcome picker populates
-itself from `AVAILABLE_LOCALES`.
+itself from the registered locales — a content bundle's languages included (below).
+
+## Content bundles
+
+The game normally runs on the content compiled into it. If a `content/` folder is served
+next to `index.html`, the data in it is used instead — the same build can then run a
+different room without being rebuilt.
+
+It is opt-in by presence: with no such folder, nothing changes. A bundle that is missing,
+partial or malformed is ignored and the game falls back to what it was built with. See
+[`content/README.md`](content/README.md) for the layout and `content/schema.json` for the
+field-by-field contract.
+
+A bundle carries the whole dictionary per language, the four puzzle codes, the pre/post-test
+answer key, the countdown, and where to load the media from. Everything it can change is read
+*lazily* — `settings.timerMinutes`, `CODES.<id>`, `testItems()` — because the bundle arrives
+after the modules are evaluated but before the first render; a value copied into a module
+constant would silently ignore the room's.
+
+`config.json`, also beside `index.html`, is read at run time and holds what an installation
+owns rather than what a room is: the xAPI endpoint and key (absent means no reporting). It is
+deliberately separate, so sharing a room never shares an LRS key.
+
+`?locale=es` opens the room in a given language, if it has it.
 
 ## Deploying
 
-`npm run build` sets the base path to `/lastchance/`. On push to `main`, a GitHub Actions
-workflow (`.github/workflows/deploy.yml`) rebuilds and publishes `dist/` to the `gh-pages`
-branch. Because of the base path, always reference assets through `bgUrl()` (above) — bare
-absolute paths work in dev but break on the deployed site.
+Builds use a **relative base** by default, so a build runs from wherever it is served — a
+subdirectory, a USB stick, a platform that mounts it at a path it chooses. `npm run
+build:gh-pages` pins `/lastchance/` instead. On push to `main`, a GitHub Actions workflow
+(`.github/workflows/deploy.yml`) runs that script and publishes `dist/` to the `gh-pages`
+branch. Either way, always reference assets through `bgUrl()` (above) — bare absolute paths
+work in dev but break anywhere the app is not at the root.
 
 Vite inlines `VITE_`-prefixed variables at build time, so the deployed build needs the xAPI
 credentials in the workflow's environment: they are repository **Actions secrets** named
 `VITE_XAPI_ENDPOINT` and `VITE_XAPI_AUTH`, read by the build step. Without them the build
-still succeeds and tracking is simply off — silently, which is the trap. After a deploy,
-hard-reload before concluding anything is broken: the hashed bundle is new but a cached
-`index.html` can still point at the old one.
+still succeeds and tracking is simply off — silently, which is the trap. A deployed copy can
+also be pointed at a different LRS without rebuilding, through `config.json` (above). After a
+deploy, hard-reload before concluding anything is broken: the hashed bundle is new but a
+cached `index.html` can still point at the old one.
 
 ## Funding & credits
 

@@ -1,6 +1,6 @@
 /* Static checks for the image catalogue (src/game/preloadAssets.js).
 
-   preloadAssets exports GAME_IMAGES "for asset checks", but nothing ever
+   preloadAssets exports gameImages() "for asset checks", but nothing ever
    checked it, so two failures could sit unnoticed:
 
    - a catalogue entry naming a file that is not there. Preloading it fails
@@ -51,7 +51,7 @@ const bundle = await build({
   logLevel: 'error',
 })
 const mod = await import('data:text/javascript;base64,' + Buffer.from(bundle.outputFiles[0].text).toString('base64'))
-const catalogue = new Set(mod.GAME_IMAGES.map((u) => u.replace(/^\//, '')))
+const catalogue = new Set(mod.gameImages().map((u) => u.replace(/^\//, '')))
 
 /* ---- what the source references ---- */
 const files = walk(SRC).filter((f) => /\.(jsx?|css)$/.test(f))

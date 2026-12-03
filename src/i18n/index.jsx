@@ -16,8 +16,33 @@ import LOCALES from './dictionaries.js'
 import { useNarrative } from '../game/NarrativeContext.jsx'
 import { characterVars, mapText, interpolate } from './characterText.js'
 import { loadLocale, saveLocale } from '../game/session.js'
-export const AVAILABLE_LOCALES = Object.keys(LOCALES)
-const DEFAULT_LOCALE = 'en'
+import { roomDefaultLanguage, roomLanguages } from '../content/external.js'
+
+/* Read on every call, never captured in a constant: a content bundle can
+   replace the dictionaries (and with them the set of languages) before the
+   first render, and it loads after this module has been evaluated. */
+export const availableLocales = () => {
+  const offered = roomLanguages(null)
+  const have = Object.keys(LOCALES)
+  return offered ? offered.filter((code) => have.includes(code)) : have
+}
+
+/* The language the game opens in, and the one looked up when a key is missing
+   from the player's. A bundle that does not carry English names its own. */
+const defaultLocale = () => {
+  const preferred = roomDefaultLanguage('en')
+  return LOCALES[preferred] ? preferred : (availableLocales()[0] ?? 'en')
+}
+
+/* ?lang=es / ?locale=es open the game in that language, for a teacher handing
+   out a link and for a platform that embeds the room already knowing who is
+   playing. Ignored when the language is not one the room has. */
+const localeFromUrl = () => {
+  if (typeof window === 'undefined') return null
+  const params = new URLSearchParams(window.location.search)
+  const asked = params.get('locale') || params.get('lang')
+  return asked && LOCALES[asked] ? asked : null
+}
 
 /* Display names (endonyms) for the language picker. Add an entry when
    you register a new locale above. */
@@ -35,12 +60,16 @@ function lookup(dict, key) {
   return key.split('.').reduce((acc, part) => (acc == null ? acc : acc[part]), dict)
 }
 
-export function I18nProvider({ children, initialLocale = DEFAULT_LOCALE }) {
-  /* Restored first, so a resumed run comes back in the language it was
-     being played in (see session.js). */
+export function I18nProvider({ children, initialLocale = null }) {
+  /* A language in the URL wins — it is an explicit instruction for this run.
+     Otherwise the saved one, so a resumed run comes back in the language it
+     was being played in (see session.js). */
   const [locale, setLocaleState] = useState(() => {
+    const forced = localeFromUrl()
+    if (forced) return forced
     const saved = loadLocale()
-    return saved && LOCALES[saved] ? saved : initialLocale
+    if (saved && LOCALES[saved]) return saved
+    return initialLocale && LOCALES[initialLocale] ? initialLocale : defaultLocale()
   })
   const setLocale = useCallback((code) => {
     setLocaleState(code)
@@ -49,9 +78,10 @@ export function I18nProvider({ children, initialLocale = DEFAULT_LOCALE }) {
 
   const t = useCallback(
     (key, vars) => {
-      const dict = LOCALES[locale] || LOCALES[DEFAULT_LOCALE]
+      const base = defaultLocale()
+      const dict = LOCALES[locale] || LOCALES[base]
       let value = lookup(dict, key)
-      if (value === undefined && locale !== DEFAULT_LOCALE) value = lookup(LOCALES[DEFAULT_LOCALE], key)
+      if (value === undefined && locale !== base) value = lookup(LOCALES[base], key)
       if (value === undefined) {
         if (import.meta?.env?.DEV) console.warn(`[i18n] missing key: ${key}`)
         return key
@@ -61,7 +91,7 @@ export function I18nProvider({ children, initialLocale = DEFAULT_LOCALE }) {
     [locale],
   )
 
-  const value = useMemo(() => ({ t, locale, setLocale, locales: AVAILABLE_LOCALES }), [t, locale])
+  const value = useMemo(() => ({ t, locale, setLocale, locales: availableLocales() }), [t, locale])
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>
 }
 
@@ -76,8 +106,9 @@ export function useT() {
   const { locale } = useI18n()
   const narrative = useNarrative()
   const translations = useMemo(() => {
-    const templates = LOCALES[locale] || LOCALES[DEFAULT_LOCALE]
-    const fallback = LOCALES[DEFAULT_LOCALE]
+    const base = defaultLocale()
+    const templates = LOCALES[locale] || LOCALES[base]
+    const fallback = LOCALES[base]
     // templates first: characterVars reads the declined name forms out of it.
     const vars = characterVars(narrative, templates)
     return { vars, templates, fallback, bound: mapText(templates, (text) => interpolate(text, vars)), boundFallback: mapText(fallback, (text) => interpolate(text, vars)) }

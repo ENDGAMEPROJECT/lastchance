@@ -10,12 +10,16 @@
    plain modules (see sound.js, assets.js), so rooms can import `track`
    without threading a hook through every component.
 
-   Configuration lives in .env (gitignored; see .env.example):
-     VITE_XAPI_ENDPOINT  base LRS URL, e.g. https://host/data/xAPI
-     VITE_XAPI_AUTH      base64 of "key:secret"
-   Vite inlines these at build time, so a deployed build needs them in the
-   environment too: they are repo Actions secrets of the same names, passed
-   to the build step in .github/workflows/deploy.yml.
+   Configuration comes from `config.json` next to index.html, read at run
+   time (see content/config.js):
+     xapi.endpoint  base LRS URL, e.g. https://host/data/xAPI
+     xapi.auth      base64 of "key:secret"
+   Falling back to .env (gitignored; see .env.example), whose VITE_XAPI_ENDPOINT
+   and VITE_XAPI_AUTH Vite inlines at build time: a deployed build needs them in
+   the environment too, as repo Actions secrets of the same names, passed to the
+   build step in .github/workflows/deploy.yml. The run-time file is what lets one
+   build be deployed twice reporting to different LRSs, and lets a teacher point
+   an exported room at their own without rebuilding.
    With either missing, tracking is silently disabled and the game plays
    normally — no statement ever blocks or breaks gameplay. Nothing is logged
    unless debug mode is on, so to diagnose a deployed build append ?debug.
@@ -25,9 +29,14 @@
    ============================================================ */
 
 import { DEBUG } from './settings.js'
+import { xapiEndpoint, xapiAuth } from '../content/config.js'
+import { roomSetting } from '../content/external.js'
 
-const ENDPOINT = import.meta.env.VITE_XAPI_ENDPOINT
-const AUTH = import.meta.env.VITE_XAPI_AUTH
+/* Read per statement, not once at import: config.json next to index.html can
+   point a deployed copy of this build at a different LRS, and it is loaded
+   after this module is evaluated. It falls back to the VITE_ variables the
+   build was made with (see content/config.js), so a build made with secrets
+   still reports without a config.json. */
 const IS_DEV = !!import.meta.env.DEV
 
 /* Whether to narrate tracking to the console. On in `vite dev`, and in any
@@ -37,19 +46,33 @@ const IS_DEV = !!import.meta.env.DEV
 const LOG = IS_DEV || DEBUG
 
 /* Accept either a bare base64 blob or a full "Basic xxx" header. */
-const AUTH_HEADER = AUTH
-  ? (/^Basic\s+/i.test(AUTH.trim()) ? AUTH.trim() : `Basic ${AUTH.trim()}`)
-  : ''
+const authHeader = () => {
+  const auth = xapiAuth()
+  if (!auth) return ''
+  const trimmed = String(auth).trim()
+  return /^Basic\s+/i.test(trimmed) ? trimmed : `Basic ${trimmed}`
+}
 
-const CONFIGURED = !!(ENDPOINT && AUTH_HEADER)
+const configured = () => !!(xapiEndpoint() && authHeader())
 
-if (!CONFIGURED && LOG) {
-  console.warn('[xAPI] Not configured — set VITE_XAPI_ENDPOINT and VITE_XAPI_AUTH (locally in .env; for a deployed build, as repo Actions secrets read by .github/workflows/deploy.yml). Tracking disabled.')
+/* Said once, the first time a statement would have been sent — not at import,
+   when the config has not been read yet. */
+let warned = false
+function warnUnconfigured() {
+  if (warned || !LOG) return
+  warned = true
+  console.warn('[xAPI] Not configured — set xapi.endpoint and xapi.auth in config.json next to index.html, or build with VITE_XAPI_ENDPOINT and VITE_XAPI_AUTH. Tracking disabled.')
 }
 
 /* ---- Base IRIs (shared with ECHO) ---- */
 const ENDGAME = 'https://endgameproject.github.io/xapi'
-const GAME = `${ENDGAME}/escape-rooms/lastchance`
+const BUILT_IN_GAME = `${ENDGAME}/escape-rooms/lastchance`
+
+/* The namespace every activity id in this room hangs off. A room published
+   from a content bundle must name its own (room.json xapi.activityIdBase) or
+   its statements land on top of this one's in the LRS and the two rooms
+   cannot be told apart. Read lazily — the bundle loads after this module. */
+const gameBase = () => roomSetting('xapi.activityIdBase', BUILT_IN_GAME)
 const RWTH = 'https://xapi.elearn.rwth-aachen.de/definitions'
 
 export const EXT = {
@@ -127,8 +150,11 @@ const T = {
 export const TYPES = T
 
 /* An activity object: `a('objects/bag', 'Bag', 'interaction')`. */
+/* `id` is a getter so the catalogues below — built at import time — still
+   follow a room's own activity base. JSON.stringify reads it like any
+   property, so statements carry the resolved id. */
 const a = (path, name, type) => ({
-  id: path ? `${GAME}/${path}` : GAME,
+  get id() { return path ? `${gameBase()}/${path}` : gameBase() },
   definition: { name: { en: name }, type: T[type] },
 })
 
@@ -164,7 +190,7 @@ const ROOM_NAMES = {
 export const OBJ = {
   game: () => GAME_ACTIVITY,
   room: (nodeId) => ({
-    id: PARENTS[nodeId]?.id || `${GAME}/rooms/${nodeId}`,
+    id: PARENTS[nodeId]?.id || `${gameBase()}/rooms/${nodeId}`,
     definition: { name: { en: ROOM_NAMES[nodeId] || nodeId }, type: T.place },
   }),
 
@@ -334,7 +360,7 @@ export function setActorLang(lang) {
 }
 
 export function getActor() { return actor }
-export function isConfigured() { return CONFIGURED }
+export function isConfigured() { return configured() }
 
 /* ============================================================
    Sending
@@ -371,7 +397,10 @@ export function track(verbKey, object, opts = {}) {
   const verb = VERBS[verbKey]
   const who = opts.actor || actor
 
-  if (!CONFIGURED) return null
+  if (!configured()) {
+    warnUnconfigured()
+    return null
+  }
   if (!verb) {
     if (LOG) console.warn('[xAPI] Unknown verb:', verbKey)
     return null
@@ -418,12 +447,12 @@ export function track(verbKey, object, opts = {}) {
 
   if (LOG) console.log('[xAPI]', verbKey, object?.id, result)
 
-  return fetch(`${ENDPOINT}/statements`, {
+  return fetch(`${xapiEndpoint()}/statements`, {
     method: 'POST',
     keepalive: !!opts.keepalive,
     headers: {
       'Content-Type': 'application/json',
-      Authorization: AUTH_HEADER,
+      Authorization: authHeader(),
       'X-Experience-API-Version': '1.0.3',
     },
     body: JSON.stringify(statement),

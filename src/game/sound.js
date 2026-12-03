@@ -1,12 +1,12 @@
-/* Tiny sound helper. Resolves files in public/sounds against Vite's base URL
-   (so it works under '/lastchance/' in production) and plays them on demand.
+/* Tiny sound helper. Resolves files in public/sounds against the media base
+   (the app's own base URL, or the site a content bundle names — see
+   content/external.js mediaBase()) and plays them on demand.
    Best-effort: any failure (autoplay policy, missing file) is swallowed so it
    never interrupts the game. */
 import { settings } from './settings.js'
+import { mediaBase } from '../content/external.js'
 
-const BASE = import.meta.env.BASE_URL
-
-export const soundUrl = (name) => `${BASE}sounds/${name}`
+export const soundUrl = (name) => `${mediaBase()}sounds/${name}`
 
 // One reusable Audio per file, so repeated plays don't spin up new elements.
 const cache = {}

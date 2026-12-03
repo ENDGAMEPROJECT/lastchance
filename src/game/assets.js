@@ -1,9 +1,14 @@
-/* Resolve a public asset path against Vite's base URL so images load both in
-   dev (base '/') and in production, where the app is served under
-   '/lastchance/'. import.meta.env.BASE_URL always ends with a slash. */
-import { WEBP } from './webpAssets.js'
+/* Resolve a public asset path against the media base so images load both in
+   dev (base '/') and in production, wherever the app is served from.
 
-const BASE = import.meta.env.BASE_URL
+   Normally that is the app's own Vite base URL, which always ends in a slash.
+   A room published from a content bundle may instead name a site to load its
+   media from (room.json media.baseUrl), because the pictures are a hundred
+   times heavier than the code: an exported room is a few hundred kilobytes
+   that streams the backgrounds from the site already serving them, rather
+   than a 40 MB download. See content/external.js mediaBase(). */
+import { WEBP } from './webpAssets.js'
+import { mediaBase } from '../content/external.js'
 
 /* Every image has a lighter .webp copy, resized to what the stage can show
    (made by scripts/optimize-images.mjs — re-run it after adding or replacing an
@@ -19,9 +24,9 @@ export const bgUrl = (name) => {
      empty src shows a broken image in one place instead. */
   if (typeof name !== 'string' || !name) return ''
   return (name.startsWith('link-district/') || name.startsWith('objects/') || name.startsWith('influencers/') || name.startsWith('algorithm-room/') || name.startsWith('characters/'))
-    ? `${BASE}${optimised(name)}` : `${BASE}${optimised(`bg/${name}`)}`
+    ? `${mediaBase()}${optimised(name)}` : `${mediaBase()}${optimised(`bg/${name}`)}`
 }
 
 /* URL for any file in public/ by its full sub-path (e.g. 'ads-corridor/x.png',
    'persuasion-lab/fomo.png') — no implied 'bg/' prefix. */
-export const assetUrl = (path) => (typeof path === 'string' && path ? `${BASE}${optimised(path)}` : '')
+export const assetUrl = (path) => (typeof path === 'string' && path ? `${mediaBase()}${optimised(path)}` : '')

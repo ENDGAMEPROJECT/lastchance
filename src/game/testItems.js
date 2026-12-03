@@ -18,6 +18,8 @@
    `npm run check:i18n` dynamic pass fails if the two drift.
    ============================================================ */
 
+import { externalTestItems } from '../content/external.js'
+
 export const TEST_ITEMS = [
   {
     // i18n title: "The Timer"
@@ -73,10 +75,15 @@ export const TEST_ITEMS = [
   },
 ]
 
+/* The bank in force: a content bundle's (content/test-items.json) if there is
+   one, otherwise the built-in one. Read on every call, never captured — the
+   bundle arrives after this module is evaluated. */
+export const testItems = () => externalTestItems() || TEST_ITEMS
+
 /* The item at a position in `story.rounds`, with a safe fallback so an added
    question reports as `qN-unnamed` rather than crashing a run. */
 export function testItem(index) {
-  return TEST_ITEMS[index] || {
+  return testItems()[index] || {
     slug: `q${index + 1}-unnamed`,
     name: `Question ${index + 1}`,
     options: {},

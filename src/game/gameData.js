@@ -5,9 +5,12 @@
    ============================================================ */
 
 import { settings } from './settings.js'
+import { externalCodes } from '../content/external.js'
 
-/* Same value as the countdown, so the story text always matches the timer. */
-export const GAME_MINUTES = settings.timerMinutes
+/* Same value as the countdown, so the story text always matches the timer.
+   A function because a content bundle can change the countdown and it arrives
+   after this module is evaluated — see settings.timerMinutes. */
+export const gameMinutes = () => settings.timerMinutes
 
 export const NARRATIVE = {
   friend: 'Max',
@@ -16,9 +19,12 @@ export const NARRATIVE = {
   hook:
     'Your friend Max just found a viral deal on the NovaPad X — 90% off, "today only". ' +
     'It looks incredible… which is exactly why you think it is a scam.',
-  mission:
-    'You have ' + GAME_MINUTES + ' minutes — the time before the offer expires — to travel through the Physical Internet, ' +
-    'gather evidence about how ads and scams work, and convince Max not to buy. If the timer hits zero, Max buys it.',
+  /* A getter for the same reason as gameMinutes(): the countdown is not known
+     when this object is built. */
+  get mission() {
+    return 'You have ' + gameMinutes() + ' minutes — the time before the offer expires — to travel through the Physical Internet, ' +
+      'gather evidence about how ads and scams work, and convince Max not to buy. If the timer hits zero, Max buys it.'
+  },
 }
 
 /* Node graph. Order = travel order along the map path.
@@ -197,9 +203,26 @@ export function encodeWord(word, keypad = KEYPADS.latin) {
   return [...word].map((l) => inv[l] || '·')
 }
 
-export const CODES = {
+/* The codes players type. Getters so a content bundle (content/codes.json)
+   can replace them: it loads before the first render but after this module is
+   evaluated, and `CODES.adsCorridor` reads at the moment the player submits.
+
+   Two of these are NOT the same in every language — each locale circles its
+   own letters, so the Ads Corridor wall spells SAVE / CEBO / ANSA / TRIK and
+   the Persuasion Lab frames spell their own word. Those live in the room text
+   (rooms.ads.posters, rooms.persuasion.posters); the value here is the
+   English one, used where a room has no per-language spelling. */
+const BUILT_IN_CODES = {
   algorithmRoom: '274181', // shown on the Data Report, entered in Puzzle 3
   adsCorridor: 'SAVE', // revealed under the ad poster
   persuasion: 'FOOLED', // formed from revealed letters in Puzzle 4
   final: '072025',
+}
+
+export const CODES = {}
+for (const id of Object.keys(BUILT_IN_CODES)) {
+  Object.defineProperty(CODES, id, {
+    enumerable: true,
+    get: () => externalCodes()?.[id] || BUILT_IN_CODES[id],
+  })
 }

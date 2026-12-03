@@ -32,7 +32,7 @@ jobs:
         run: npm ci
 
       - name: Build
-        run: npm run build
+        run: npm run build:gh-pages
         env:
           # xAPI LRS config. Vite reads VITE_-prefixed vars from the
           # environment as well as from .env (which is gitignored, so it

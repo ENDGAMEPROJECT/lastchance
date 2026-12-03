@@ -12,7 +12,7 @@ import { getNarrative } from './characters.js'
 import { NarrativeContext } from './NarrativeContext.jsx'
 import { useI18n } from '../i18n/index.jsx'
 import dictionaries from '../i18n/dictionaries.js'
-import { NODES, GAME_MINUTES, ITEMS } from './gameData.js'
+import { NODES, gameMinutes, ITEMS } from './gameData.js'
 import { DEBUG, DEBUG_SCREEN, DEBUG_POSTTEST_SCENARIO, DEBUG_CHARACTER } from './settings.js'
 import { saveRun, loadRun, clearRun, clearRoomState } from './session.js'
 import { playSound, preloadSound, playLoopFor } from './sound.js'
@@ -28,7 +28,11 @@ const REWARD_NODE = {
   truthLight: 'algorithm-room',
 }
 
-const START_SECONDS = GAME_MINUTES * 60
+/* Seconds on the clock at the start of a run. A function, not a constant: a
+   content bundle can carry its own countdown and it is read after this module
+   is evaluated (see settings.timerMinutes), so a value frozen here would
+   silently ignore the room's. */
+const startSeconds = () => gameMinutes() * 60
 
 function initialProgress() {
   const p = {}
@@ -79,7 +83,9 @@ const baseInitialState = {
   progress: initialProgress(),
   inventory: DEBUG ? Object.values(ITEMS) : [], // Item[]; debug starts with every tool.
   evidence: [], // { id, label } collected clues to use on Max
-  timeLeft: START_SECONDS,
+  /* A getter for the same reason, since this object is built at import time;
+     spreading it (RESET, the debug post-test state) resolves it to a number. */
+  get timeLeft() { return startSeconds() },
   running: false,
   reducedMotion: false,
   // Portal-arrival walkthrough of the HUD: null (not shown) | 'map' | 'bag' | 'hints'
@@ -102,7 +108,7 @@ export function reducer(state, action) {
       return { ...state, screen: 'enter', enterTour: null }
 
     case 'START_GAME':
-      return { ...state, screen: 'map', running: true, timeLeft: START_SECONDS, hintStep: null, enterTour: null }
+      return { ...state, screen: 'map', running: true, timeLeft: startSeconds(), hintStep: null, enterTour: null }
 
     case 'FINISH':
       // Final decision from the post-test resolves the game.
@@ -446,7 +452,7 @@ export function GameProvider({ children }) {
   const enterInternet = useCallback(() => dispatch({ type: 'ENTER_INTERNET' }), [])
   const startGame = useCallback(() => {
     // Committing to the run: the 30-minute countdown starts here.
-    track('started', OBJ.timer(), { node: 'intro', response: START_SECONDS })
+    track('started', OBJ.timer(), { node: 'intro', response: startSeconds() })
     dispatch({ type: 'START_GAME' })
   }, [])
   const finishGame = useCallback((outcome, reason) => dispatch({ type: 'FINISH', outcome, reason }), [])

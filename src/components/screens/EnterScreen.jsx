@@ -3,7 +3,7 @@ import { useGame } from '../../game/GameContext.jsx'
 import { track, OBJ } from '../../game/xapi.js'
 import { useT } from '../../i18n/index.jsx'
 import { useStage } from '../Stage.jsx'
-import { GAME_MINUTES } from '../../game/gameData.js'
+import { gameMinutes } from '../../game/gameData.js'
 import { playSound, stopSound, setAmbience } from '../../game/sound.js'
 import { DEBUG, settings } from '../../game/settings.js'
 import { bgUrl } from '../../game/assets.js'
@@ -53,7 +53,7 @@ export default function EnterScreen() {
   const t = useT()
   const { scale, viewRect } = useStage()
   const friend = narrative.friend
-  const vars = { friend, product: narrative.product, minutes: GAME_MINUTES }
+  const vars = { friend, product: narrative.product, minutes: gameMinutes() }
 
   const steps = [
     { who: 'friend', text: t('enter.friendLine', vars) },

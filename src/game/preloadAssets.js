@@ -3,13 +3,22 @@ import { getNarrative, sceneFiles } from './characters.js'
 
 // Keep only the current screen and its next destination warm. The catalogue is
 // also exported for asset checks; it is never downloaded as one big batch.
-const MAP_IMAGES = [
+
+/* Built on first use and then kept. These lists resolve asset URLs, and the
+   base they resolve against is only settled once a content bundle has been
+   read (assets.js mediaBase()) — which happens before the first render but
+   after this module is evaluated. A list built at import time would therefore
+   preload from the wrong origin: every warm-up a 404, and the room then
+   loading its pictures cold. */
+const once = (build) => { let value; return () => (value ??= build()) }
+
+const mapImages = once(() => [
   'map/map-bg.png', 'map/lock-closed.png', 'map/stand.png',
   ...['start', 'link', 'roulette', 'influencer', 'algorithm', 'ads', 'persuasion', 'final']
     .map((name) => `map/${name}.png`),
-].map(bgUrl)
+].map(bgUrl))
 
-const ROOM_IMAGES = {
+const roomCatalogue = once(() => ({
   'link-district': [
     'link.gif', 'link_transition.gif', 'objects/emoji-decoding-card.png',
     ...['lights', 'luna', 'shoes'].flatMap((product) => [1, 2, 3].map((i) =>
@@ -47,7 +56,7 @@ const ROOM_IMAGES = {
     ...['emotional', 'exagg', 'fomo', 'influencer', 'social', 'urgency']
       .map((name) => assetUrl(`persuasion-lab/${name}.png`)),
   ],
-}
+}))
 
 const conversationImages = (narrative) => [
   ...sceneFiles(narrative.schoolScene), 'phone-with-ad.png',
@@ -58,7 +67,7 @@ const arrivalImages = (narrative) => [
 ].map(bgUrl)
 
 function roomImages(nodeId, narrative, locale) {
-  const images = ROOM_IMAGES[nodeId] || []
+  const images = roomCatalogue()[nodeId] || []
   if (nodeId === 'influencer-avenue') {
     /* Mirrors influencerImageUrl in InfluencerAvenue: Finnish uses the
        English art, and only paid/gifted are .jpg in English. Spelling the
@@ -88,10 +97,10 @@ const endingImages = (narrative) => ['won', 'lost'].map((end) => assetUrl(`endin
    switched on that very screen, so all four come in rather than only the
    current one — they are small, and swapping language should not make the
    logo blink. */
-const CREDIT_IMAGES = [
+const creditImages = once(() => [
   assetUrl('logos/endgame.png'),
   ...['en', 'es', 'fi', 'sr'].map((locale) => assetUrl(`logos/eu-cofunded-${locale}.png`)),
-]
+])
 
 // Debug jumps, character changes and locale changes use the same resource
 // selection as a normal playthrough.
@@ -102,13 +111,13 @@ export function getAssetPreloadPlan({ screen, character = 'mia', locale = 'en', 
   const nextRoom = roomImages(nextNodeId, narrative, locale)
   switch (screen) {
     case 'welcome':
-      return { current: [bgUrl('welcome.gif'), bgUrl('algorithm-room/mia-figure-nobg.png'), bgUrl('algorithm-room/max-figure-nobg.png'), ...CREDIT_IMAGES], next: conversation }
+      return { current: [bgUrl('welcome.gif'), bgUrl('algorithm-room/mia-figure-nobg.png'), bgUrl('algorithm-room/max-figure-nobg.png'), ...creditImages()], next: conversation }
     case 'pretest':
-      return { current: conversation, next: [...arrival, ...MAP_IMAGES], video: PORTAL_VIDEO }
+      return { current: conversation, next: [...arrival, ...mapImages()], video: PORTAL_VIDEO }
     case 'enter':
-      return { current: arrival, next: [...MAP_IMAGES, ...nextRoom], video: PORTAL_VIDEO }
+      return { current: arrival, next: [...mapImages(), ...nextRoom], video: PORTAL_VIDEO }
     case 'map':
-      return { current: MAP_IMAGES, next: nextRoom }
+      return { current: mapImages(), next: nextRoom }
     case 'room':
     case 'review':
       return {
@@ -128,13 +137,16 @@ export function getAssetPreloadPlan({ screen, character = 'mia', locale = 'en', 
   }
 }
 
-export const GAME_IMAGES = [...new Set([
-  bgUrl('welcome.gif'), bgUrl('conversation.png'), ...MAP_IMAGES, ...CREDIT_IMAGES,
+/* Every image the game can ask for, for `npm run check:assets`. A function so
+   it is not built at import time, which would resolve — and cache — every URL
+   above against the wrong base. */
+export const gameImages = () => [...new Set([
+  bgUrl('welcome.gif'), bgUrl('conversation.png'), ...mapImages(), ...creditImages(),
   ...['mia', 'max'].flatMap((character) => {
     const narrative = getNarrative(character)
     return [
       ...conversationImages(narrative), ...arrivalImages(narrative), ...endingImages(narrative),
-      ...Object.keys(ROOM_IMAGES).flatMap((id) =>
+      ...Object.keys(roomCatalogue()).flatMap((id) =>
         ['en', 'es', 'sr'].flatMap((locale) => roomImages(id, narrative, locale))),
     ]
   }),

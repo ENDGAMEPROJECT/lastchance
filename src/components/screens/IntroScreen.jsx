@@ -1,12 +1,12 @@
 import { useGame } from '../../game/GameContext.jsx'
 import { useT } from '../../i18n/index.jsx'
-import { GAME_MINUTES } from '../../game/gameData.js'
+import { gameMinutes } from '../../game/gameData.js'
 import './screens.css'
 
 export default function IntroScreen() {
   const { startGame, narrative } = useGame()
   const t = useT()
-  const vars = { friend: narrative.friend, product: narrative.product, minutes: GAME_MINUTES }
+  const vars = { friend: narrative.friend, product: narrative.product, minutes: gameMinutes() }
   const steps = t('intro.steps')
 
   return (

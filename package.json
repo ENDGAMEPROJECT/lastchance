@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "The Physical Internet \u2014 an educational cyberpunk escape room about ads, scams & fraudulent websites",
+  "description": "The Physical Internet — an educational cyberpunk escape room about ads, scams & fraudulent websites",
   "scripts": {
     "dev": "vite",
     "dev:debug": "vite --mode debug",
@@ -14,7 +14,8 @@
     "check:assets": "node scripts/asset-check.mjs",
     "check:all": "npm run check:i18n && npm run check:xapi && npm run check:assets && npm run build",
     "i18n:import": "node scripts/i18n-import.mjs",
-    "i18n:export": "node scripts/i18n-export.mjs"
+    "i18n:export": "node scripts/i18n-export.mjs",
+    "build:gh-pages": "VITE_BASE_PATH=/lastchance/ vite build"
   },
   "dependencies": {
     "react": "^18.3.1",

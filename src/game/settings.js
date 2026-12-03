@@ -25,6 +25,8 @@ export const DEBUG =
   (import.meta.env && import.meta.env.VITE_DEBUG === 'true') ||
   (_params ? _params.has('debug') || !!DEBUG_SCREEN : false)
 
+import { roomSetting } from '../content/external.js'
+
 export const settings = {
   /* The fixed design resolution. The whole game is composed at this
      size and scaled as one unit to fit the window (16:9, letterboxed).
@@ -44,8 +46,15 @@ export const settings = {
     maxTextBoost: 1.5,
   },
 
-  /* Minutes on the offer countdown. */
-  timerMinutes: 40,
+  /* Minutes on the offer countdown.
+
+     A getter, not a number: a content bundle can carry its own countdown
+     (room.json timer.durationMs) and it is read after this module has been
+     evaluated, so anything that copied the value into a constant at import
+     time would silently ignore the room's. Read it when you need it. */
+  get timerMinutes() {
+    return Math.round(roomSetting('timer.durationMs', 40 * 60 * 1000) / 60000) || 40
+  },
 
   /* Typewriter pacing for the narrated screens (portal arrival, return, the
      in-person tests) and the chat bubbles.

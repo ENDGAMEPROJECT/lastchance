@@ -5,15 +5,37 @@ import { GameProvider } from './game/GameContext.jsx'
 import { I18nProvider } from './i18n/index.jsx'
 import './styles/global.css'
 import { loadEmojiFont } from './game/emojiFont.js'
+import { initConfig } from './content/config.js'
+import { initExternalContent, externalLocales, roomDefaultLanguage } from './content/external.js'
+import { applyExternalLocales } from './i18n/dictionaries.js'
 
 loadEmojiFont()
 
-ReactDOM.createRoot(document.getElementById('root')).render(
-  <React.StrictMode>
-    <I18nProvider initialLocale="en">
-      <GameProvider>
-        <App />
-      </GameProvider>
-    </I18nProvider>
-  </React.StrictMode>,
-)
+/* A content bundle and a deployment config, if either is served next to
+   index.html, are read BEFORE the first render.
+
+   Not after, and not in an effect: the dictionaries, the countdown, the codes
+   and the answer key would all be read by the first render, so arriving late
+   would mean either a flash of the built-in room or threading reloads through
+   every provider. Both are optional — with neither present this resolves
+   immediately and the game runs on what it was built with. Neither can fail
+   the boot: the loaders swallow their own errors.
+
+   An async function rather than top-level await, which the browsers this
+   builds for (Vite's default target, es2020) do not support. */
+async function start() {
+  const [, hasContent] = await Promise.all([initConfig(), initExternalContent()])
+  if (hasContent) applyExternalLocales(externalLocales())
+
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    <React.StrictMode>
+      <I18nProvider initialLocale={roomDefaultLanguage('en')}>
+        <GameProvider>
+          <App />
+        </GameProvider>
+      </I18nProvider>
+    </React.StrictMode>,
+  )
+}
+
+start()
