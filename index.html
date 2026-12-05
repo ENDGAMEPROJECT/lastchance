@@ -13,8 +13,64 @@
       rel="stylesheet"
     />
     <title>Last Chance to Escape · Educational Escape Room</title>
+    <style>
+      /* The boot screen. Deliberately self-contained: no font, image or
+         stylesheet request stands between opening the page and seeing it —
+         the web font above is still loading at this point. */
+      #boot-screen {
+        position: fixed;
+        inset: 0;
+        z-index: 40;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        background: #060914;
+        color: #d6e4ff;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        text-align: center;
+        padding: 24px;
+      }
+      #boot-screen .boot-ring {
+        width: 46px;
+        height: 46px;
+        border: 3px solid rgba(214, 228, 255, 0.2);
+        border-top-color: #ff5500;
+        border-radius: 50%;
+        animation: boot-spin 0.9s linear infinite;
+      }
+      #boot-screen .boot-word { margin: 0; font-size: 1.05rem; letter-spacing: 0.08em; text-transform: uppercase; }
+      #boot-screen .boot-words { margin: 0; font-size: 0.85rem; opacity: 0.6; }
+      @keyframes boot-spin { to { transform: rotate(360deg); } }
+      /* Someone who asked for less motion still needs to see that something is
+         happening, so the ring breathes instead of spinning. */
+      @media (prefers-reduced-motion: reduce) {
+        #boot-screen .boot-ring {
+          animation: boot-pulse 1.6s ease-in-out infinite;
+          border-top-color: rgba(214, 228, 255, 0.2);
+          background: #ff5500;
+        }
+        @keyframes boot-pulse { 50% { opacity: 0.25; } }
+      }
+    </style>
   </head>
   <body>
+    <!-- Shown until the game has something on screen, and taken down by
+         dismissBootScreen() (src/boot.js). The game does not render straight
+         away: the content bundle is read first, and on Escapp the participant
+         is validated before anything appears. That is a few seconds of a page
+         that would otherwise be black, which reads as a frozen tab rather
+         than as work in progress.
+
+         "Loading" in the four languages the room ships: which one the player
+         reads is not known until the bundle says so. -->
+    <div id="boot-screen" role="status" aria-live="polite">
+      <div class="boot-ring" aria-hidden="true"></div>
+      <p class="boot-word">Loading…</p>
+      <p class="boot-words">Cargando&nbsp;· Ladataan&nbsp;· Учитавање</p>
+      <noscript>You need to enable JavaScript to run this game.</noscript>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

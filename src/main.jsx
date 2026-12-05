@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import ReactDOM from 'react-dom/client'
 import App from './App.jsx'
 import { GameProvider } from './game/GameContext.jsx'
@@ -8,6 +8,7 @@ import { loadEmojiFont } from './game/emojiFont.js'
 import { initConfig } from './content/config.js'
 import { initExternalContent, externalLocales, roomDefaultLanguage } from './content/external.js'
 import { applyExternalLocales } from './i18n/dictionaries.js'
+import { dismissBootScreen } from './boot.js'
 
 loadEmojiFont()
 
@@ -23,6 +24,14 @@ loadEmojiFont()
 
    An async function rather than top-level await, which the browsers this
    builds for (Vite's default target, es2020) do not support. */
+/* Takes the boot screen down on the first commit — the moment there is
+   something behind it to see. Mounted inside the tree rather than called after
+   render(), which returns before React has painted anything. */
+function BootDone() {
+  useEffect(() => { dismissBootScreen() }, [])
+  return null
+}
+
 async function start() {
   const [, hasContent] = await Promise.all([initConfig(), initExternalContent()])
   if (hasContent) applyExternalLocales(externalLocales())
@@ -31,6 +40,7 @@ async function start() {
     <React.StrictMode>
       <I18nProvider initialLocale={roomDefaultLanguage('en')}>
         <GameProvider>
+          <BootDone />
           <App />
         </GameProvider>
       </I18nProvider>
