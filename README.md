@@ -1,352 +1,211 @@
-# The Physical Internet — Educational Escape Room
+# Last Chance to Escape — The Physical Internet
 
-An interactive, cyberpunk-styled escape room that teaches young people how online
-**advertising, scams and fraudulent websites** actually work. The player has 40 minutes
-to travel a "physical internet" city, gather evidence, and convince their friend — whichever
-of the two characters they did not pick — not to buy a too-good-to-be-true viral deal. The
-fake "today only" countdown does not end the run when it expires: the outcome is sealed, but
-the player carries on through the remaining districts and still faces the conversation.
+An educational escape room about how online **advertising, scams and fraudulent
+websites** actually work. The player has forty minutes to cross a cyberpunk
+"physical internet", gather evidence, and talk a friend out of a
+too-good-to-be-true viral deal.
 
-Built with **React 18 + Vite**. All interactive elements are hand-built with HTML/CSS/SVG
-(no game engine, no external UI libraries — zero runtime UI dependencies). All copy runs
-through a lightweight in-house i18n layer.
+**[Play it](https://endgameproject.github.io/lastchance/)** · four languages
+(English, Spanish, Finnish, Serbian) · about 45 minutes · built for secondary
+classrooms.
 
-## Run it
+The countdown is part of the lesson rather than a fail state: when the fake
+"today only" timer expires the outcome is sealed, but the player carries on
+through the remaining districts and still faces the conversation.
 
-```bash
-npm install       # installs into ./node_modules only
-npm run dev        # dev server at http://localhost:5173
-npm run dev:debug  # dev server with debug mode on (all nodes unlocked, jump buttons)
-npm run build      # production build into ./dist (base path /lastchance/)
-npm run preview    # preview the production build
-npm run check:i18n   # every referenced i18n key exists (static + dynamic)
-npm run check:xapi   # every track() call names a real verb, object and parent
-npm run check:assets # every catalogued image exists, every used image is catalogued
-npm run check:all    # all three, then a production build
-npm run i18n:import  # pull translations from the Google Sheet into src/i18n/locales
-npm run i18n:export  # mirror the Sheet to docs/translations/*.csv, validating placeholders
-```
-
-Run `npm run check:all` before pushing: the three checks catch the mistakes a build
-cannot see — a missing translation key, a `track()` call naming a verb that does not
-exist, an image the preloader promises but nobody shipped.
-
-`check:i18n` also guards what the Sheet can break from outside the repo: which pre/post-test
-option is correct (in all four locales), whether an item has been reworded since its xAPI
-slugs were written, and whether every language can still spell the Influencer keypad word and
-find its corridor code letters. All three have gone wrong at least once.
+---
 
 ## The game
 
-The whole game runs inside a fixed **1280×720 (16:9) stage** that is scaled as a single unit
-to fit the window and letterboxed (`components/Stage.jsx`), so the layout never reflows.
+1. **Welcome** — pick an alias, age, language and character. The two characters
+   are named per language (Mia/Max, María/Marcos, Minna/Markku, Mila/Marko);
+   art and dialogue are keyed by id, so a rename touches only the copy.
+2. **Pre-test** — a chat with the friend, who shows a flash-sale post with a
+   spoofed URL and a ticking timer. Three claims, exactly one true each.
+   Answers are recorded without feedback; the same three return at the end,
+   which is what makes the pair comparable.
+3. **The map** — four districts and two corridors under a forty-minute clock,
+   with a bag of tools and evidence.
+4. **Post-test** — the finale: use the evidence to change the friend's mind.
+   The clock stops here, retries included, so a wrong answer is never confused
+   with running out of time to think.
 
-Flow of screens (see the `screen` state in `GameContext`, routed in `App.jsx`):
+| # | District | Teaches |
+|---|----------|---------|
+| 1 | **Link District** | Spotting fraudulent look-alike URLs — typosquatting, homoglyphs, http vs https, odd TLDs. Reward: the *Emoji Decoding Card*. |
+| 2 | **Roulette Corridor** | Rigged prize wheels. Both are rigged, in the two opposite ways the lesson needs: one always lands on the same token coupon, the other never lands on a prize at all. |
+| 3 | **Influencer Avenue** | Sponsorship labels — decode the emoji notes, then place each on the post it describes. Then a simulated reverse-image search for fake and AI-generated products. Reward: the *Data Report*. |
+| 4 | **Algorithm Control Room** | How targeting equations use demographics, follows and insecurities. Opened with a code from the Data Report. Reward: the *Truth Flashlight*. |
+| 5 | **Ads Corridor** | A cursor-tracked flashlight burns away the gloss to reveal the fine print — and a hidden exit code. |
+| 6 | **Persuasion Lab** | Name the technique on each poster (FOMO, social proof, urgency…), then type the revealed password. No right/wrong feedback on placement, on purpose: it keeps the player reasoning rather than brute-forcing. |
 
-1. **Welcome** — pick an alias, age, language, and character. Each helps the other spot the NovaPad scam. **The two characters are named per language** (`names.<id>.nominative` in the Sheet): Mia/Max in English, María/Marcos in Spanish, Minna/Markku in Finnish, Mila/Marko in Serbian. Art, gender and the per-friend copy are keyed by ID, so a rename touches only the dialogue. This choice controls the speakers, hints, data report and ending throughout the run. The Algorithm Control Room displays the friend's figure: `max-figure-nobg.png` when playing Mia, `mia-figure-nobg.png` when playing Max.
-2. **Pre-test chat** — a messaging-app conversation with the friend, who shows a viral
-   flash-sale post (a live phone **Product Preview** with a spoofed URL and a ticking "today
-   only" timer) and asks whether to buy. Three items, each a claim about the deal of which
-   exactly one is true. Answers are recorded with no feedback — the same three return at the
-   end — which is what makes the pair comparable.
-3. **The Map** — four puzzle districts + two corridors on an oval "racetrack" progress map,
-   under a 40-minute countdown, with an inventory **Bag** (tools + evidence).
-4. **Post-test chat** — the finale: the player returns to the conversation and must use the
-   evidence to talk the friend out of the purchase. **The clock stops here**, retries
-   included, so a wrong answer is never confounded with running out of time to think.
-5. **Win / Lose** — all three right and the countdown never expired during the puzzles, and
-   the friend is convinced. If it did expire, the friend buys whatever is argued.
+Each puzzle grants the tool the next one needs — Emoji Card → Data Report →
+Truth Flashlight — so the chain itself carries the player forward.
 
-| # | Node | Type | Teaches |
-|---|------|------|---------|
-| 1 | **Link District** | Puzzle | Spot & block fraudulent look-alike URLs (typosquatting, homoglyphs, http vs https, odd TLDs). Doors open to reveal the site; order is shuffled. Reward: *Emoji Decoding Card*. |
-| 2 | **Roulette Corridor** | Corridor | Spin two rigged wheels at least twice each and choose Rigged or Not rigged. Both are rigged, in the two opposite ways the lesson needs: one always lands on the same token coupon, the other never lands on a prize at all and nudges you to spin again. Icons accompany the translated labels; there are no extra reasoning choices. |
-| 3 | **Influencer Avenue** | Puzzle | An explainer defines the three labels, then the player decodes the emoji notes with the *Emoji Card* **and drags each onto the post it describes**. Decoding gives the vocabulary; placing it needs the post's tell-tale sign. Then a simulated reverse-image-search to spot fake/AI products. Reward: *Data Report*. |
-| 4 | **Algorithm Control Room** | Puzzle | How personalization equations target ads using your demographics, follows & insecurities. Reward: *Truth Flashlight*. |
-| 5 | **Ads Corridor** | Corridor | A cursor-tracked "Truth Flashlight" (carried in from the Algorithm Room) burns away the gloss to reveal the fine print + a hidden exit code. |
-| 6 | **Persuasion Lab** | Puzzle | Name the persuasion technique on each poster (FOMO, social proof, urgency…) by dragging frames onto them, then type the revealed password into the computer's terminal. No right/wrong feedback on placement, on purpose: it keeps the player reasoning rather than brute-forcing. The HUD carries a **Persuasion techniques** button in this room only. |
+The whole game runs inside a fixed 1280×720 stage, scaled as one unit and
+letterboxed, so the layout never reflows.
 
-The finale is the **Post-test** conversation (there is no separate "Final Decision" node).
+## Run it
 
-**Reward chain.** Solving a puzzle grants the tool the next one needs, revealed on the "cleared"
-bar (`RoomFrame`'s `reward` prop): Link District → 🔑 *Emoji Card* (Influencer Avenue) →
-📄 *Data Report* (opens the Algorithm Room) → 🔦 *Truth Flashlight* (Ads Corridor). Items live in
-`ITEMS` (`gameData.js`); their names/descriptions are i18n'd under `items.*`.
+Node 20.19+ (or 22.12+) and npm 9+.
+
+```bash
+git clone https://github.com/ENDGAMEPROJECT/lastchance
+cd lastchance
+npm install
+npm run dev
+```
+
+| Command | What it does |
+|---------|--------------|
+| `npm run dev` | Development server |
+| `npm run dev:debug` | Development server with debug mode on |
+| `npm run build` | Production build, relative base — runs from any path |
+| `npm run build:gh-pages` | Build pinned to `/lastchance/` for GitHub Pages |
+| `npm run check:all` | Every check below, then a build |
+| `npm run i18n:import` | Rebuild the translations from the master Sheet |
+| `npm run i18n:export` | Mirror the translations to CSV for review |
+
+The checks are worth knowing about, because they catch the things that only
+surface in front of a class: `check:i18n` that every key resolves and every
+language marks the same test answers correct, `check:xapi` that the statement
+catalogue matches the call sites, and `check:assets` that every catalogued
+image exists and every referenced one is catalogued.
 
 ## Debug mode
 
-Handy for jumping straight to a screen or unlocking every node while building.
+`npm run dev:debug`, or `?debug` on any build, unlocks every district and drops
+you on the map. `?screen=<name>` jumps straight to a screen — `pretest`,
+`posttest`, `enter`, `win`, `lose` — and `?character=max` starts as Max.
 
-- Turn on with `npm run dev:debug`, or append **`?debug`** to the URL (`localhost:5173/?debug`).
-- **`?screen=<name>`** jumps straight to a screen (implies debug): `pretest`, `enter` (portal arrival, intro skipped), `posttest`, `win`, `lose`. The **Skip intro → Portal** button (welcome/pre-test HUD and the map jump bar) does the same.
-- **`?screen=posttest&scenario=inTime`**: all puzzles completed, 5 minutes left.
-- **`?screen=posttest&scenario=timeout`**: time expired before all puzzles were completed; the post-test runs without a countdown.
-- Debug buttons **Test · 5:00** and **Test · 0:00** on the Map and post-test/end-screen HUD restart either case with fresh answers.
-- When on, the Map shows all nodes unlocked plus "jump to" buttons for the test/end screens.
-- Flags live in `src/game/settings.js` (`DEBUG`, `DEBUG_SCREEN`).
+## Changing the content
 
-## Project structure
+**The translation Sheet** is the source of truth here.
+`npm run i18n:import` regenerates `src/i18n/locales/{en,es,fi,sr}.js`, which
+carry a "do not edit by hand" banner: an edit there survives until the next
+import and then vanishes.
 
-```
-src/
-  main.jsx                 App bootstrap (wraps I18nProvider + GameProvider)
-  App.jsx                  Screen router + ROOMS registry + staged asset preload
-  game/
-    gameData.js            Node graph, items, codes, emoji key, narrative (structure)
-    GameContext.jsx        Run state: screen, progress, inventory, evidence, timer
-    settings.js            Tunables (timer, typewriter pacing, reminders) + DEBUG flags
-    session.js             Run persistence: save/restore a run, the survey flag, the locale
-    xapi.js                Learning-analytics statements: verb/object catalogue + track()
-    assets.js              bgUrl() — resolves public asset paths against the media base
-    preloadAssets.js       Preloads the current screen and its next destination
-    sound.js               playSound()/preloadSound()/stopSound() + global mute (persisted); base-URL aware
-  content/
-    external.js            Optional content bundle beside the build: loads it, or keeps the built-in room
-    config.js              Optional config.json beside the build: the LRS to report to
-  i18n/
-    index.jsx              useT()/useI18n() hooks, provider, {var} interpolation, locale registry
-    characterText.js       interpolate() + the character variables, incl. declined names
-    dictionaries.js        Merges the generated locales with the local UI-copy files
-    locales/
-      en|es|fi|sr.js       Generated from the translation Sheet — do not edit by hand
-      session.js           Resume-dialog copy, preserved across an import
-      fullscreen.js        Fullscreen/timer button labels, preserved across an import
-      orientation.js       "Turn your phone" copy, preserved across an import
-  components/
-    Stage.jsx              Fixed 1280×720 stage, scaled to fit (exposes useStage().scale)
-    HUD.jsx                Top bar: countdown, Bag, Map, sound on/off toggle
-    GameMap.jsx            Serpentine district map / progress tracker (3D station art)
-    RoomFrame.jsx          Shared room chrome (briefing gate, bg slot, dim overlay, reward reveal, "cleared" bar)
-    RoomNav.jsx            In-room viewpoint navigator (◀ ▶ stations, e.g. Algorithm Room)
-    Conversation.jsx       Messaging-app chat UI (typewriter, online/typing status) for the tests
-    ProductPreview.jsx     Phone flash-sale post: spoofed non-clickable URL + live countdown
-    Modal.jsx              Reusable neon modal
-    SessionDialog.jsx      Resume-or-restart choice when a saved run is found
-    SurveyModal.jsx        End-of-run feedback survey (sections driven by the Sheet)
-    screens/LandingCredits.jsx  EU funding + ENDGAME logos on the welcome screen
-    dnd/Dnd.jsx            Pointer-based drag-and-drop primitive (scale-aware, tap-to-place)
-    screens/               Welcome, Intro, Pretest, Posttest, EndScreens (Win/Lose)
-  rooms/                   One component per district/corridor (+ co-located CSS)
-  styles/global.css        Cyberpunk design system (tokens + utilities)
-content/
-  schema.json              The content-bundle contract, field by field
-  README.md                What a bundle holds and what it cannot change
+Interpolation uses `{name}` placeholders, and **a variable name must never be
+translated** — `interpolate()` substitutes by exact name, so a Serbian
+`{okrug}` where the code passes `{district}` ships literal braces to the
+player. Finnish and Serbian also inflect names, so a `names.<character>.<form>`
+row becomes `{friend_<form>}`; one string then serves both characters.
+
+**A content bundle** lets someone run a different room on this same build
+without touching the code. If a `content/` folder is served next to
+`index.html`, the dictionaries, the four puzzle codes, the pre/post-test answer
+key and the countdown come from there — which is what the [authoring
+tool](https://endgameproject.github.io/authoring-tool/) produces.
+
+It is opt-in by presence: with no such folder, nothing changes, and a bundle
+that is missing or malformed is ignored. See
+[`content/README.md`](content/README.md) for the layout and
+`content/schema.json` for the contract.
+
+Two of the codes are genuinely **different in every language**: each locale
+circles its own letters, so the Ads Corridor wall spells SAVE, CEBO, ANSA or
+TRIK. They live in the dictionary, not in the code.
+
+## Media, and why a bundle does not carry it
+
+The room needs about 40 MB of backgrounds, products and clips against a few
+hundred kilobytes of code. A bundle therefore names a `media.baseUrl` and the
+images, sounds and videos load from a site that already serves them — which is
+what makes an exported room small enough to email. Clear that setting and drop
+the media next to `index.html` to run with no network at all.
+
+Every image has a lighter `.webp` copy made by `scripts/optimize-images.mjs`;
+code names the original and the copy is swapped in when one exists.
+
+## Configuring a deployment
+
+`config.json`, beside `index.html`, is read at run time and holds what an
+installation owns rather than what a room is:
+
+```json
+{ "platform": "standalone", "xapi": { "endpoint": "https://your-lrs/data/xAPI", "auth": "Basic …" } }
 ```
 
-## Backgrounds & images
+Leave `xapi` out and the room reports nothing. Anything in this file is
+readable by whoever opens the room, so use a write-only LRS key. There is no
+`router` setting: the game is one page, so it runs the same on a plain file
+server as on a host that rewrites paths.
 
-Every room is rendered inside `RoomFrame`, which accepts a `bgImage` prop and paints it
-behind the interactive layer via the `.bg-slot` style (see `global.css`). Screens paint
-their own `.bg-slot` directly.
-
-**Important — use `bgUrl()` for every image path.** In production the app is served under
-`/lastchance/`, so bare `/bg/...` paths 404. `src/game/assets.js` exposes `bgUrl(name)`,
-which prefixes Vite's `import.meta.env.BASE_URL` (i.e. `/` in dev, `/lastchance/` in prod).
-
-1. Put an image in `public/bg/` (e.g. `public/bg/influencer.png`).
-2. In that room's component: `import { bgUrl } from '../game/assets.js'` and pass
-   `<RoomFrame node={node} bgImage={bgUrl('influencer.png')} …>`.
-3. For a raw CSS background, use ``style={{ backgroundImage: `url(${bgUrl('map.png')})` }}``.
-4. Add the file name to the appropriate room/screen group in `src/game/preloadAssets.js`.
-   `GAME_IMAGES` collects those groups; it is never downloaded as one batch.
-   `npm run check:assets` enforces both directions — a catalogue entry naming a file that is
-   not there (which fails silently at runtime, by design, and shows up as a blank frame), and
-   an image the source uses that the catalogue never mentions (which then downloads
-   mid-scene, the exact stutter the preloader exists to prevent). Paths built from data at
-   runtime cannot be read statically, so the check lists them for a human instead.
-5. Tune opacity/blend in `.bg-slot` (global.css) if the image competes with the UI.
-
-**Map station art** lives in `public/bg/map/` — `map-bg.png` (the city backdrop, no path baked in;
-the neon trail is SVG drawn in `GameMap.jsx`), plus a `node-<key>-color.png` / `node-<key>-gray.png`
-pair per station (`start, link, roulette, influencer, algorithm, ads, persuasion, final`) and
-`lock-closed.png`. The node art is transparent 512×512 PNGs of an icon on a podium; the color and
-gray renders must stay pixel-aligned, since the map swaps one file name for the other. Reference
-them as `bgUrl('map/node-link-color.png')` — the folder is part of the name.
-
-Notes: PNGs render best around **1376×768**; animated **GIFs** are supported (browsers clamp
-very short frame delays, so encode e.g. 50 frames × 20 ms to play a 1 s loop). Prompt files
-for generating these backgrounds live in `junk/bg_prompts/` (gitignored).
-
-**Staged preloading.** Welcome loads its background, then prepares only the selected
-character's pre-test images. During the pre-test, the shared portal video, arrival art and
-map warm up. The arrival prepares the first room; the map prepares the next uncleared
-node; each room prepares its successor (or the post-test after the last room).
-Influencer images use the selected language, and reports/profile art use the friend's
-character. At most three preload requests run together, with the current screen first.
-Navigation replaces pending work, already loaded files are reused, and failed/stalled
-requests do not block the queue. Screens still render immediately.
-
-## Sound
-
-Sound effects live in `public/sounds/` and play through `src/game/sound.js`:
-
-- `playSound(name, volume?, startAt?)` — best-effort play (autoplay/missing-file errors are
-  swallowed); `preloadSound(name)` warms a clip on room entry; `stopSound(name)` halts a long
-  clip (e.g. the roulette spin whir). Paths resolve via `soundUrl()` against `BASE_URL`, so
-  they work under `/lastchance/` in production — the same base-path rule as images.
-- **Global mute** — `isMuted()/setMuted()` back the 🔊/🔇 toggle in the HUD; the choice is
-  persisted to `localStorage` and `playSound` short-circuits when muted.
-- Wired in for tactile feedback: door open/close/blocked/rotate (Link District), roulette
-  spin + win, a "correct" twinkle and a shared `wrong.mp3` on any incorrect answer, and an
-  inventory chime fired centrally from `GameContext` whenever a new item is earned.
-- **Background ambience** — one looped bed at a time, named by the screen with
-  `setAmbience('internet' | 'school' | null)` and cross-faded over `settings.ambience.fadeMs`.
-  The tracks and their volumes are config (`settings.ambience.tracks`), so the school hum sits
-  far quieter than the Physical Internet's. Muting pauses the bed and unmuting brings it back,
-  rather than restarting it.
-
-To add a sound: drop the file in `public/sounds/`, then `playSound('file.mp3')` (and optionally
-`preloadSound('file.mp3')` on mount).
-
-## Resuming a run
-
-A refresh used to cost the whole run. The reducer state is plain JSON, so it is saved to
-`sessionStorage` on every change and offered back on the next load: `SessionDialog` names
-what is at stake — districts cleared, time left, where the run stands, what it is carrying
-— and the player chooses **Resume**, **the survey**, or **Start over** (which then asks for
-confirmation). Nothing is restored silently, which would strand someone who wanted a fresh
-start on a stranger's half-finished game.
-
-`sessionStorage` rather than `localStorage` on purpose, matching where the xAPI actor is
-kept: on a shared classroom machine the next student starts their own run instead of
-inheriting the previous one under a stale identity. One marked line in `session.js` switches
-it. The clock does not advance while the page is closed, so a refresh costs no time — and
-gives nobody a reason to refresh for more. Persistence is off in debug mode.
-
-**Known limit:** rooms keep their puzzle state in their own components (blocked doors,
-framed posters, a typed code), none of which is saved. A refresh mid-puzzle returns the
-player to the district with the puzzle restarted. Lifting that state into the reducer would
-make resuming seamless; it would touch all six rooms.
-
-## Feedback survey
-
-A short survey (`SurveyModal`), modelled on the one in the ECHO escape room so results from
-the two rooms line up. Offered on both endings, from the resume dialog for any saved run, and
-in the map header once the countdown has expired — a class period ends when it ends, and a run
-that stopped early is the one whose feedback is worth having. All three go through
-`SurveyButton`. Four sections — a 1–5 opinion, two 1–7 blocks,
-and free text — are config rather than markup, so the item count is whatever the Sheet
-holds, in every language: adding a question is a row, not a code change. Ratings are
-required, the comment box is not. It is asked once per run (`session.js`), so answering it
-anywhere satisfies the end screen too — it shows its thanks line instead of asking again.
-Submitting opens the end options: restart, or the ENDGAME project site.
-
-**Restarting asks first**, both from the endings and from the resume dialog: `reset()` drops
-the saved run, the evidence and the survey ask, and it is reachable from exactly one button.
-
-## Learning analytics (xAPI)
-
-`src/game/xapi.js` sends statements to an LRS. Configure it in `.env` (gitignored; see
-`.env.example`) with `VITE_XAPI_ENDPOINT` and `VITE_XAPI_AUTH` — and as Actions secrets for
-the deployed build (see **Deploying**). With either missing, tracking is silently disabled
-and the game plays normally: no statement ever blocks or breaks gameplay.
-
-Because failure is silent by design, **nothing is logged unless debug mode is on** — append
-`?debug` to diagnose a deployed build. Verbs, objects and parent activities live in one
-catalogue, and `npm run check:xapi` verifies every `track()` call names entries that exist,
-which a build cannot see (most calls live in handlers that never run during a render).
-
-**An activity must mean the same thing in every language.** Nothing localisable enters an id
-or a name: the characters are renamed per language, so the algorithmic profile is named by the
-friend's gender and the character choice records the pairing, not the name. The pre/post-test
-items carry stable English slugs in `game/testItems.js`, naming the reasoning an option
-represents rather than its letter. Numbered ids (`objects/posts/<n>`) are declared on the
-item, never derived from array position, so a reorder cannot silently re-point them.
-
-## Editing text / adding a language
-
-**A translation Google Sheet is the single source of truth.** `src/i18n/locales/{en,es,fi,sr}.js`
-are generated from it and carry a "do not edit by hand" banner — an edit there survives until
-the next import and then vanishes. The game ships in English, Spanish, Finnish and Serbian.
-
-- **Edit copy**: change the cell in the Sheet, then `npm run i18n:import`.
-- **Review copy**: `npm run i18n:export` mirrors every tab to `docs/translations/<Tab>.csv`,
-  which is readable, diffable and easy to bulk-edit before pasting back.
-- **Validate**: `npm run check:i18n`, and the export reports any placeholder problem.
-
-Interpolation uses `{name}` placeholders, e.g. `t('intro.hook')` with `{friend}`.
-
-**Never translate a variable name.** `interpolate()` substitutes by exact name and leaves
-anything else in the string, so a Serbian `{okrug}` where the call site passes `{district}`
-ships literal braces to the player. The export repairs the cases it can prove and fails
-loudly on the rest.
-
-**Declined names.** `{friend}` only works as a subject. Finnish and Serbian inflect the name
-itself, so a `names.<character>.<form>` row in the Sheet becomes the variable
-`{friend_<form>}` — `names.mia.genitive` makes `{friend_genitive}` render "Minnan" in Finnish
-and "Mile" in Serbian. One string then serves both characters, and a translator can add or
-fix a case without a code change.
-
-**The nominative comes from the Sheet too**, so a language can rename the characters outright:
-`names.<id>.nominative` feeds `{friend}`, `{player}` and `{friend_nominative}` alike. Two
-consequences: never compare the display name to decide who is speaking (use the character ID),
-and a string that spells a name out instead of interpolating it will keep the old one.
-
-**UI copy that must survive an import** — the resume dialog, the fullscreen and rotate
-prompts — lives in small local files (`src/i18n/locales/session.js`, `fullscreen.js`,
-`orientation.js`) merged in `dictionaries.js`. A Sheet value of the same key takes priority.
-
-**Adding a language**: add a column to the Sheet, register the code in
-`scripts/i18n-import.mjs` (`LANGS`) and in `src/i18n/index.jsx` (`LOCALE_NAMES`), and drop
-an EU funding logo at `public/logos/eu-cofunded-<code>.png`. The Welcome picker populates
-itself from the registered locales — a content bundle's languages included (below).
-
-## Content bundles
-
-The game normally runs on the content compiled into it. If a `content/` folder is served
-next to `index.html`, the data in it is used instead — the same build can then run a
-different room without being rebuilt.
-
-It is opt-in by presence: with no such folder, nothing changes. A bundle that is missing,
-partial or malformed is ignored and the game falls back to what it was built with. See
-[`content/README.md`](content/README.md) for the layout and `content/schema.json` for the
-field-by-field contract.
-
-A bundle carries the whole dictionary per language, the four puzzle codes, the pre/post-test
-answer key, the countdown, and where to load the media from. Everything it can change is read
-*lazily* — `settings.timerMinutes`, `CODES.<id>`, `testItems()` — because the bundle arrives
-after the modules are evaluated but before the first render; a value copied into a module
-constant would silently ignore the room's.
-
-`config.json`, also beside `index.html`, is read at run time and holds what an installation
-owns rather than what a room is: the xAPI endpoint and key (absent means no reporting). It is
-deliberately separate, so sharing a room never shares an LRS key.
-
-`?locale=es` opens the room in a given language, if it has it.
+`?locale=es` opens the room in a language it carries, for a link handed to a
+class.
 
 ## Deploying
 
-Builds use a **relative base** by default, so a build runs from wherever it is served — a
-subdirectory, a USB stick, a platform that mounts it at a path it chooses. `npm run
-build:gh-pages` pins `/lastchance/` instead. On push to `main`, a GitHub Actions workflow
-(`.github/workflows/deploy.yml`) runs that script and publishes `dist/` to the `gh-pages`
-branch. Either way, always reference assets through `bgUrl()` (above) — bare absolute paths
-work in dev but break anywhere the app is not at the root.
+`npm run build` produces a **relative** base, so the result runs from wherever
+it is served. `npm run build:gh-pages` pins `/lastchance/`, which is what the
+Actions workflow runs on a push to `main` before publishing to `gh-pages`.
 
-Vite inlines `VITE_`-prefixed variables at build time, so the deployed build needs the xAPI
-credentials in the workflow's environment: they are repository **Actions secrets** named
-`VITE_XAPI_ENDPOINT` and `VITE_XAPI_AUTH`, read by the build step. Without them the build
-still succeeds and tracking is simply off — silently, which is the trap. A deployed copy can
-also be pointed at a different LRS without rebuilding, through `config.json` (above). After a
-deploy, hard-reload before concluding anything is broken: the hashed bundle is new but a
-cached `index.html` can still point at the old one.
+Vite inlines `VITE_`-prefixed variables at build time, so the deployed build
+takes its xAPI credentials from repository Actions secrets
+(`VITE_XAPI_ENDPOINT`, `VITE_XAPI_AUTH`). Without them the build still
+succeeds and tracking is simply off — silently, which is the trap. Prefer
+`config.json` for anything you publish.
+
+## Learning analytics
+
+The app emits xAPI statements for the events that matter pedagogically: the run
+starting and ending, each district entered and cleared, right and wrong
+answers, hints consulted, tools used, and both tests item by item. The
+statement catalogue is `src/game/xapi.js`, one `track()` call per row of the
+project's xAPI sheet. Without an endpoint configured, nothing is sent and the
+game plays normally.
+
+## How it is built
+
+React 18 + Vite. Every interactive element is hand-built with HTML, CSS and
+SVG — no game engine, no UI library — and all copy runs through a small
+in-house i18n layer.
+
+```text
+src/
+  main.jsx              Boot: content bundle, config, providers
+  App.jsx               Screen router, room registry, staged asset preload
+  content/              Optional content bundle and deployment config
+  game/                 Node graph, run state, settings, sound, assets, xAPI
+  i18n/                 useT(), interpolation, dictionaries, generated locales
+  components/           Stage, HUD, map, room chrome, drag-and-drop, screens
+  rooms/                One component per district and corridor
+content/
+  schema.json           The content-bundle contract
+  README.md             What a bundle holds and what it cannot change
+```
+
+A run is saved as it goes, so a reload resumes rather than restarts.
 
 ## Funding & credits
 
 <img src="docs/eu-cofunded-readme.png" alt="Co-funded by the European Union" height="60">
 
-Produced within the **ENDGAME** project — *Escaping New Disinformation through Gamified
-cross-border Media literacy Education* — at <https://endgameproject.github.io/>.
+Produced within the **ENDGAME** project — *Escaping New Disinformation through
+Gamified cross-border Media literacy Education* — at
+<https://endgameproject.github.io/>.
 
-Funded by the European Union. Views and opinions expressed are however those of the
-author(s) only and do not necessarily reflect those of the European Union or the European
-Education and Culture Executive Agency (EACEA). Neither the European Union nor EACEA can be
-held responsible for them.
+Funded by the European Union. Views and opinions expressed are however those of
+the author(s) only and do not necessarily reflect those of the European Union
+or the European Education and Culture Executive Agency (EACEA). Neither the
+European Union nor EACEA can be held responsible for them.
 
-The emblem above sits on a dark panel because the file is the *WHITE* variant — white
-artwork, which would be invisible on a light README background. The welcome screen carries
-the same two logos (`components/screens/LandingCredits.jsx`). The
-EU emblem ships as one officially-issued file per language —
-`public/logos/eu-cofunded-<locale>.png`, the horizontal RGB *WHITE* variants from the
-Commission's co-funded logo packs, white artwork on transparent for a dark background. A
-locale with no file falls back to English, so adding a language is a new file.
+The emblem above is the officially-issued horizontal RGB *white* variant on a
+dark panel, so it stays legible on either README background. The welcome screen
+carries the same two logos, one EU file per language under
+`public/logos/eu-cofunded-<locale>.png`; a locale with no file falls back to
+English.
+
+## License
+
+[Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+(CC BY-NC-SA 4.0) — see [LICENSE](LICENSE).
+
+You may share and adapt this room for non-commercial use, provided you credit
+the ENDGAME project and release anything you build on it under the same terms.
+
+> Last Chance to Escape — The Physical Internet, by the ENDGAME project,
+> licensed under CC BY-NC-SA 4.0.
+
+All brands, products and events in the room are fictional. Third-party media
+keeps its own licence.
