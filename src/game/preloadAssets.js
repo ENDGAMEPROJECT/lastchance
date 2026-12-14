@@ -1,5 +1,6 @@
 import { bgUrl, assetUrl } from './assets.js'
 import { getNarrative, sceneFiles } from './characters.js'
+import { CHALLENGE_ART } from './gameData.js'
 
 // Keep only the current screen and its next destination warm. The catalogue is
 // also exported for asset checks; it is never downloaded as one big batch.
@@ -93,6 +94,14 @@ const CREDIT_IMAGES = [
   ...['en', 'es', 'fi', 'sr'].map((locale) => assetUrl(`logos/eu-cofunded-${locale}.png`)),
 ]
 
+/* The challenges mode's panel (ChallengesHub): the city backdrop, each
+   card's room + station art, and the credits in its footer. */
+const CHALLENGES_IMAGES = [
+  bgUrl('map/map-bg.png'),
+  ...Object.values(CHALLENGE_ART).flatMap(({ cover, badge }) => [bgUrl(cover), bgUrl(badge)]),
+  ...CREDIT_IMAGES,
+]
+
 // Debug jumps, character changes and locale changes use the same resource
 // selection as a normal playthrough.
 export function getAssetPreloadPlan({ screen, character = 'mia', locale = 'en', nodeId, nextNodeId }) {
@@ -122,13 +131,19 @@ export function getAssetPreloadPlan({ screen, character = 'mia', locale = 'en', 
     case 'win':
     case 'lose':
       return { current: endingImages(narrative), next: [] }
+    // Challenges mode: the panel, or one challenge with the panel next
+    // (any challenge can follow, so none is warmed in advance).
+    case 'challenges':
+      return { current: CHALLENGES_IMAGES, next: [] }
+    case 'challenge':
+      return { current: roomImages(nodeId, narrative, locale), next: CHALLENGES_IMAGES }
     default:
       return { current: [], next: [] }
   }
 }
 
 export const GAME_IMAGES = [...new Set([
-  bgUrl('welcome.gif'), bgUrl('conversation.png'), ...MAP_IMAGES, ...CREDIT_IMAGES,
+  bgUrl('welcome.gif'), bgUrl('conversation.png'), ...MAP_IMAGES, ...CREDIT_IMAGES, ...CHALLENGES_IMAGES,
   ...['mia', 'max'].flatMap((character) => {
     const narrative = getNarrative(character)
     return [

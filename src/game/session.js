@@ -21,6 +21,7 @@
    ============================================================ */
 
 import { DEBUG } from './settings.js'
+import { IS_CHALLENGES } from './mode.js'
 
 const KEY = 'er3:run'
 /* The feedback survey is offered once per run: remembering it means a
@@ -31,8 +32,10 @@ const SURVEY_KEY = 'er3:survey-done'
    letters, which products have been searched, which stamps are down — and
    none of it is in the reducer, so a refresh used to drop the player back
    at the start of a puzzle they had half solved. Saved under one key per
-   value so a room can adopt this piece by piece. */
-const ROOM_PREFIX = 'er3:room:'
+   value so a room can adopt this piece by piece.
+   The challenges mode keeps its own, so a challenge opened in the same tab
+   as an escape-room run never picks up (or clears) that run's puzzles. */
+const ROOM_PREFIX = IS_CHALLENGES ? 'er3:challenges:room:' : 'er3:room:'
 const VERSION = 1
 
 /* Debug entry points (?debug, ?screen=) build their own state, so persisting
@@ -95,6 +98,40 @@ export function loadRoomValue(key, fallback) {
 export function saveRoomValue(key, value) {
   if (!enabled) return
   try { store().setItem(ROOM_PREFIX + key, JSON.stringify(value)) } catch { /* ignore */ }
+}
+
+/* Drops one room's saved puzzle state (keys starting `prefix`, e.g.
+   'link.'). The challenges mode calls it when a challenge is completed, so
+   playing it again starts from the beginning. */
+export function clearRoomValues(prefix) {
+  try {
+    const s = store()
+    for (let i = s.length - 1; i >= 0; i--) {
+      const k = s.key(i)
+      if (k && k.startsWith(ROOM_PREFIX + prefix)) s.removeItem(k)
+    }
+  } catch { /* ignore */ }
+}
+
+/* Challenges mode: which challenges this tab has completed. No resume
+   question as in the escape room — there is no run to lose, only ticks on
+   the panel — so it is restored silently. */
+const CHALLENGES_KEY = 'er3:challenges'
+
+export function loadChallenges() {
+  if (!enabled) return null
+  try {
+    const parsed = JSON.parse(store().getItem(CHALLENGES_KEY) || 'null')
+    if (!parsed || parsed.v !== VERSION || !Array.isArray(parsed.completed)) return null
+    return { completed: parsed.completed.filter((id) => typeof id === 'string') }
+  } catch {
+    return null
+  }
+}
+
+export function saveChallenges({ completed }) {
+  if (!enabled) return
+  try { store().setItem(CHALLENGES_KEY, JSON.stringify({ v: VERSION, completed })) } catch { /* ignore */ }
 }
 
 export function isSurveyDone() {

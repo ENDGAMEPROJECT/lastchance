@@ -1,0 +1,101 @@
+/* ============================================================
+   Challenges-mode HUD (ChallengesHUD.jsx): only what HUD.css,
+   which it reuses, does not already have — the language picker and
+   the "back to the challenges" button. The escape room renders none
+   of these classes.
+   ============================================================ */
+
+/* Language: the globe and the current language's code; opens the picker. */
+.hud-lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-left: 10px;
+  padding-right: 11px;
+  letter-spacing: 0.08em;
+}
+
+/* Back to the challenge panel. */
+.hud-hub {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+.hud-hub-icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+/* Language picker (a modal): one row per language. */
+.hud-lang-list {
+  display: grid;
+  gap: 8px;
+}
+.hud-lang-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: rgba(10, 14, 30, 0.6);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 1.05rem;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.hud-lang-option:hover {
+  border-color: var(--cyan);
+}
+.hud-lang-option:focus-visible {
+  outline: 2px solid var(--cyan-light);
+  outline-offset: 2px;
+}
+.hud-lang-option.is-current {
+  border-color: var(--cyan);
+  background: rgba(22, 242, 255, 0.12);
+  box-shadow: var(--glow-cyan);
+  color: #d7feff;
+}
+.hud-lang-flag {
+  font-size: 1.3rem;
+  line-height: 1;
+}
+.hud-lang-name {
+  flex: 1;
+}
+.hud-lang-option .hud-lang-code {
+  color: var(--dim);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+}
+.hud-lang-option.is-current .hud-lang-code {
+  color: var(--cyan);
+}
+
+/* The Bag has no tabs here (no evidence), only a line on how tools work. */
+.bag-hint {
+  margin: 0;
+}
+
+/* Mobile: see HUD.css's mobile block, which this follows. */
+@media (max-width: 1180px) {
+  /* No timer above the right-hand column, so it lines up with the left one. */
+  .hud-m-edges.is-challenges .hud-m-right {
+    top: 3rem;
+  }
+  /* Language: the code ("ES") instead of an emoji, so smaller type. */
+  .hud-m-edges .hud-m-btn.hud-m-lang {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+  .hud-modal .hud-lang-option {
+    font-size: calc(20px * var(--text-boost, 1));
+  }
+}

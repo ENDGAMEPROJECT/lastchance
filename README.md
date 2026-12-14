@@ -63,6 +63,36 @@ bar (`RoomFrame`'s `reward` prop): Link District → 🔑 *Emoji Card* (Influenc
 📄 *Data Report* (opens the Algorithm Room) → 🔦 *Truth Flashlight* (Ads Corridor). Items live in
 `ITEMS` (`gameData.js`); their names/descriptions are i18n'd under `items.*`.
 
+## Challenges mode (the puzzles on their own)
+
+The six puzzles can also be played on their own, without the story, timer, map or tests, from
+addresses that nothing in the game links to (they are meant for teaching materials):
+
+| Address | Opens |
+|---|---|
+| `https://endgameproject.github.io/lastchance/challenges/` | the challenge panel: six cards, any order, replayable |
+| `…/challenges/link-district/` | Link District |
+| `…/challenges/roulette-corridor/` | Roulette Corridor |
+| `…/challenges/influencer-avenue/` | Influencer Avenue |
+| `…/challenges/algorithm-control-room/` | Algorithm Control Room |
+| `…/challenges/ads-corridor/` | Ads Corridor |
+| `…/challenges/persuasion-lab/` | Persuasion Lab |
+
+Add `?lang=es` (or `en`, `fi`, `sr`) to any of them to open it in that language. The site root
+is still the escape room, unchanged.
+
+In this mode the HUD has Hints, the Bag (all three tools from the start, since there is no reward
+chain), a **Challenges** button back to the panel and a **language** picker. Completed challenges
+get a ✓ for the rest of the tab's session. xAPI statements carry the extension
+`…/ext/mode = challenges`, from an anonymous actor of their own.
+
+How it works: `game/challengeRoutes.js` holds the slugs; `main.jsx` renders `ChallengesApp` +
+`ChallengesProvider` instead of `App` + `GameProvider` when the page is opened under
+`challenges/`. The provider fills the same `GameContext`, so the rooms are shared, not copied.
+GitHub Pages has no fallback to `index.html`, so the build writes a copy of it into
+`dist/challenges/` and each `dist/challenges/<slug>/` (plugin in `vite.config.js`). In dev,
+open `http://localhost:5173/challenges/`.
+
 ## Debug mode
 
 Handy for jumping straight to a screen or unlocking every node while building.

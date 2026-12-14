@@ -149,7 +149,7 @@ function DoorKeypadMap({ children }) {
 }
 
 export default function AlgorithmRoom({ node }) {
-  const { completeRoom, addEvidence, narrative, setHintStep } = useGame()
+  const { completeRoom, addEvidence, narrative, setHintStep, mode } = useGame()
   const t = useT()
   /* Progress, not UI: these five survive a refresh, so a player who has
      already opened the door and started the equations comes back to them
@@ -592,7 +592,8 @@ export default function AlgorithmRoom({ node }) {
               )
               const evidenceBtn = !solved && (
                 <GateButton gate={profile} className="btn-green btn-lg" onClick={finish}>
-                  {t('rooms.algorithm.equations.logEvidence')}
+                  {/* Challenges mode: there is no evidence to log, only the puzzle to finish. */}
+                  {t(mode === 'challenges' ? 'challenges.finish' : 'rooms.algorithm.equations.logEvidence')}
                 </GateButton>
               )
               const report = (

@@ -89,6 +89,18 @@ export const NODES = [
   // reached when the last district is cleared or the countdown ends.
 ]
 
+/* Challenges mode (the puzzles played on their own, see challengeRoutes.js):
+   the art on each challenge's card in the panel, as bgUrl names. The cover
+   is the room's own background; the badge is its station art from the map. */
+export const CHALLENGE_ART = {
+  'link-district': { cover: 'link.png', badge: 'map/link.png' },
+  'roulette-corridor': { cover: 'roulette.png', badge: 'map/roulette.png' },
+  'influencer-avenue': { cover: 'influencer.png', badge: 'map/influencer.png' },
+  'algorithm-room': { cover: 'algorithm.png', badge: 'map/algorithm.png' },
+  'ads-corridor': { cover: 'ads.png', badge: 'map/ads.png' },
+  'persuasion-room': { cover: 'persuasion.png', badge: 'map/persuasion.png' },
+}
+
 /* Reward / inventory items (added as puzzles are solved). */
 export const ITEMS = {
   emojiCard: {

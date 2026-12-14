@@ -25,6 +25,7 @@
    ============================================================ */
 
 import { DEBUG } from './settings.js'
+import { IS_CHALLENGES } from './mode.js'
 
 const ENDPOINT = import.meta.env.VITE_XAPI_ENDPOINT
 const AUTH = import.meta.env.VITE_XAPI_AUTH
@@ -66,6 +67,9 @@ export const EXT = {
   // Survey answers as an object, so the LRS keeps them queryable per item
   // instead of only as the flat result.response string.
   surveyAnswers: `${ENDGAME}/ext/surveyAnswers`,
+  // 'challenges' on every statement from the challenges mode (the puzzles
+  // played on their own, see challengeRoutes.js). Absent in the escape room.
+  mode: `${ENDGAME}/ext/mode`,
 }
 
 /* ---- Verbs. Keys are what call sites pass to track(). ---- */
@@ -142,7 +146,9 @@ export const PARENTS = {
   pretest:  a('pre-test', 'Pre-test', 'assessment'),
   map:      a('map', 'Map', 'page'),
   posttest: a('post-test', 'Post-test', 'assessment'),
-  'link-district':      a('rooms/puzzle-1', 'Puzzle 1', 'place'),
+  // The challenges mode's panel (it has no map, intro or tests).
+  challenges: a('challenges', 'Challenges', 'page'),
+  'link-district':     a('rooms/puzzle-1', 'Puzzle 1', 'place'),
   'roulette-corridor':  a('rooms/corridor-1', 'Corridor 1', 'place'),
   'influencer-avenue':  a('rooms/puzzle-2', 'Puzzle 2', 'place'),
   'algorithm-room':     a('rooms/puzzle-3', 'Puzzle 3', 'place'),
@@ -194,6 +200,7 @@ export const OBJ = {
 
   // Map / shell
   map: () => a('objects/map', 'Map', 'interaction'),
+  challenges: () => a('objects/challenges', 'Challenges panel', 'interaction'),
   returnScene: () => a('objects/return', 'Return to the Physical Internet', 'page'),
   finalPortal: () => a('objects/final-portal', 'Final decision portal', 'page'),
 
@@ -269,7 +276,9 @@ const REWARD = {
    Actor
    ============================================================ */
 
-const ACTOR_KEY = 'er3.xapiActor'
+/* The challenges mode keeps its own actor: a challenge opened in the same tab
+   as an escape-room run must not report as that run's player. */
+const ACTOR_KEY = IS_CHALLENGES ? 'er3.challenges.xapiActor' : 'er3.xapiActor'
 let actor = null
 
 /* Restore across a reload so a refreshed session keeps one identity. */
@@ -287,7 +296,7 @@ function persist() {
    per-run unique id, plus the age/lang extensions that every later statement
    carries in its context. Returns the actor so the very next track() can use
    it before any state has propagated. */
-export function initActor({ alias, age, character, lang }) {
+export function initActor({ alias, age, character, lang, mode }) {
   const name = String(alias || 'player').trim()
   actor = {
     objectType: 'Agent',
@@ -297,8 +306,10 @@ export function initActor({ alias, age, character, lang }) {
       name: `${name.toLowerCase().replace(/\s+/g, '_')}_${Date.now()}`,
     },
     extensions: {
-      [EXT.playerAge]: Number.parseInt(age, 10),
+      // The challenges mode asks for no age: left out rather than sent as null.
+      ...(age === undefined ? {} : { [EXT.playerAge]: Number.parseInt(age, 10) }),
       [EXT.lang]: lang,
+      ...(mode ? { [EXT.mode]: mode } : {}),
     },
     character,
   }

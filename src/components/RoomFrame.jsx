@@ -40,12 +40,17 @@ export default function RoomFrame({
   onBack, // optional: what that arrow does instead (e.g. back to a room's own sub-explainer)
   solved = false,
   solvedText,
-  reward = null,
+  reward: roomReward = null,
   onContinue,
   children,
 }) {
   const t = useT()
-  const { startRoom, addItem, hasItem, screen, narrative } = useGame()
+  const { startRoom, addItem, hasItem, screen, narrative, mode } = useGame()
+  // Challenges mode (the puzzles played on their own): every tool is in the
+  // Bag from the start, so there is nothing to hand over, and the cleared
+  // screen leads back to the challenge panel instead of the map.
+  const challenges = mode === 'challenges'
+  const reward = challenges ? null : roomReward
   const accent = node?.accent || 'cyan'
   const vars = { friend: narrative.friend }
   const [started, setStarted] = useState(false)
@@ -58,7 +63,7 @@ export default function RoomFrame({
   const canContinue = !reward || collected
   const rewardName = reward ? t(`items.${reward.id}.name`, vars) : ''
   const rewardImage = reward?.id === 'dataReport' ? narrative.reportImage : reward?.image
-  const clearedText = solvedText || t('roomframe.clearedDefaultText')
+  const clearedText = solvedText || t(challenges ? 'challenges.clearedText' : 'roomframe.clearedDefaultText')
   // The cleared feedback can't be skipped: its buttons are on screen from the
   // start but stay disabled, filling, until it's been read (see GateButton).
   // Rooms that hand over an item keep the wait short (3s).
@@ -159,7 +164,9 @@ export default function RoomFrame({
                   <span className="cleared-badge" aria-hidden="true">
                     <svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" /></svg>
                   </span>
-                  <h2 id="room-cleared-title" className="cleared-title">{t('roomframe.clearedDefaultTitle')}</h2>
+                  <h2 id="room-cleared-title" className="cleared-title">
+                    {t(challenges ? 'challenges.clearedTitle' : 'roomframe.clearedDefaultTitle')}
+                  </h2>
                   <p id="room-cleared-description" className="cleared-text">
                     {clearedText}
                   </p>
@@ -192,7 +199,7 @@ export default function RoomFrame({
                     <GateButton ref={continueRef} gate={cleared} className="btn-green"
                       onMouseDown={(event) => event.preventDefault()}
                       onClick={() => { if (!reward || hasItem(reward.id)) onContinue?.() }}>
-                      {t('common.continue')}
+                      {t(challenges ? 'challenges.backToHub' : 'common.continue')}
                     </GateButton>
                   </div>
                 )}

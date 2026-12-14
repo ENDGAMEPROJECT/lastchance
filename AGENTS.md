@@ -40,6 +40,14 @@ after touching any `t('...')` key or locale file.
 - `main.jsx` → `I18nProvider` + `GameProvider` → `App.jsx`.
 - `App.jsx` is a **screen router** (`screen` state): `welcome | pretest | posttest | win | lose | room`.
   In `room`, it looks up the active node's component in the `ROOMS` registry.
+- **Challenges mode** (the puzzles on their own, at `<base>challenges/` and
+  `<base>challenges/<slug>/`, not linked from the game): `main.jsx` renders `ChallengesApp` +
+  `game/ChallengesContext.jsx` instead. That provider fills the same `GameContext` (with
+  `mode: 'challenges'`), so rooms and `RoomFrame` are shared; the few places that differ check
+  `mode`. Slugs live in `game/challengeRoutes.js` — changing one breaks links in teaching
+  materials. The build copies `index.html` to each of those folders (plugin in `vite.config.js`),
+  because GitHub Pages has no SPA fallback. Its copy is in `i18n/locales/challenges.js`. Both
+  games share one CSS bundle: keep challenges-only classes distinct (`hub-*`, `hud-lang*`).
 - `components/Stage.jsx` renders a fixed **1280×720** box scaled with `transform: scale()` to fit
   the window. `useStage().scale` exposes the factor — needed for any pointer-coordinate math.
 - `game/GameContext.jsx` holds all run state: screen, node progress, inventory, evidence, timer.
