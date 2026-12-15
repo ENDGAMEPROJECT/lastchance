@@ -174,7 +174,7 @@ export default function RouletteCorridor({ node }) {
     <RoomFrame node={node} bgImage={bgUrl('roulette.png')}
       intro={t('rooms.roulette.investigation.intro')}
       solved={solved} solvedTitle={t('rooms.roulette.investigation.solvedTitle')}
-      solvedText={t(challenges ? 'challenges.solved.roulette' : 'rooms.roulette.investigation.solvedText')}
+      solvedText={t('rooms.roulette.investigation.solvedText')}
       onContinue={() => completeRoom(node.id)}>
       <div className="rc-wrap fade-in">
         <div className="rc-topbar">

@@ -27,7 +27,9 @@ const ROOT = resolve(here, '..')
 const OUT_DIR = resolve(ROOT, 'docs/translations')
 
 const SHEET_ID = process.env.I18N_SHEET_ID || '1cbn45Bo4OFBMLHEism-0dzoeiWMugNsqrM5BanbAYh8'
-const TABS = ['Interface', 'Hints', 'Links', 'Roulette', 'Influencer', 'Algorithm', 'Ads', 'Persuasion', 'Final']
+// Minigames: the challenges mode (the puzzles played on their own, at
+// <base>challenges/): its panel, briefings and conclusions, keys challenges.*.
+const TABS = ['Interface', 'Hints', 'Links', 'Roulette', 'Influencer', 'Algorithm', 'Ads', 'Persuasion', 'Final', 'Minigames']
 const LANGS = ['en', 'es', 'fi', 'sr']
 const tabCsvUrl = (tab) =>
   `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(tab)}`
@@ -83,13 +85,30 @@ const renamed = []
 const untranslated = { es: 0, fi: 0, sr: 0 }
 let total = 0
 
+/* Google answers a request for a tab that does not exist with the FIRST tab,
+   not an error, so a missing tab would silently import Interface twice and
+   drop that tab's keys. Two real tabs are never identical, so identical text
+   means the tab is missing. */
+function checkTabsExist(texts) {
+  TABS.forEach((tab, i) => {
+    if (i > 0 && texts[i] === texts[0]) {
+      throw new Error(`tab "${tab}" was not found in the Sheet (Google sent "${TABS[0]}" instead). Create it, named exactly "${tab}", with columns key,en,es,fi,sr.`)
+    }
+  })
+}
+
 /* Fetch every tab up front: a names.<character>.<form> row legitimises the
    variable {friend_<form>} anywhere in the workbook, whatever tab it is on. */
 const sheets = []
+const tabTexts = []
 for (const tab of TABS) {
   const res = await fetch(tabCsvUrl(tab))
   if (!res.ok) throw new Error(`${tab}: HTTP ${res.status}`)
-  const rows = parseCsv(await res.text())
+  tabTexts.push(await res.text())
+}
+checkTabsExist(tabTexts)
+for (const [t, tab] of TABS.entries()) {
+  const rows = parseCsv(tabTexts[t])
   const header = rows.shift()
   sheets.push({ tab, rows, col: Object.fromEntries(LANGS.map((l) => [l, header.indexOf(l)])) })
 }

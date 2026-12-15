@@ -420,7 +420,7 @@ function DoorPage({ type, ambiguous, t }) {
 }
 
 export default function LinkDistrict({ node }) {
-  const { completeRoom, addEvidence, setHintStep, mode } = useGame()
+  const { completeRoom, addEvidence, setHintStep } = useGame()
   const t = useT()
   const cfg = settings.linkDistrict
   /* Progress, not UI: the crossroads reached, the doors blocked so far, the
@@ -627,9 +627,7 @@ export default function LinkDistrict({ node }) {
       intro={t('rooms.link.intro')}
       solved={phase === 'done'}
       solvedTitle={t('rooms.link.solvedTitle')}
-      // The sheet's text points on to Influencer Avenue, which the challenges
-      // mode does not lead to.
-      solvedText={t(mode === 'challenges' ? 'challenges.solved.link' : 'rooms.link.solvedText')}
+      solvedText={t('rooms.link.solvedText')}
       reward={ITEMS.emojiCard}
       onContinue={() => completeRoom(node.id)}
     >

@@ -81,6 +81,12 @@ addresses that nothing in the game links to (they are meant for teaching materia
 Add `?lang=es` (or `en`, `fi`, `sr`) to any of them to open it in that language. The site root
 is still the escape room, unchanged.
 
+Without the story around them, the challenges explain themselves. Each opens on a briefing:
+what it is about (the Algorithm Control Room introduces Max, the teenager whose ad profile the
+player watches being built) and how to play, step by step. Each ends with a conclusion: a
+summary and a short list of what the player learned, in place of the story's "cleared" text.
+The steps can be re-read under Hints.
+
 In this mode the HUD has Hints, the Bag (all three tools from the start, since there is no reward
 chain), a **Challenges** button back to the panel and a **language** picker. Completed challenges
 get a ✓ for the rest of the tab's session. xAPI statements carry the extension
@@ -92,6 +98,13 @@ How it works: `game/challengeRoutes.js` holds the slugs; `main.jsx` renders `Cha
 GitHub Pages has no fallback to `index.html`, so the build writes a copy of it into
 `dist/challenges/` and each `dist/challenges/<slug>/` (plugin in `vite.config.js`). In dev,
 open `http://localhost:5173/challenges/`.
+
+Its copy is in the translation Sheet, tab **Minigames** (keys `challenges.*`; a snapshot is
+`docs/translations/Minigames.csv`). Per challenge, `challenges.rooms.<node id>` holds `about`,
+`steps.0…`, `summary` and `learned.0…`; the briefing and conclusion are drawn by
+`components/ChallengeGuide.jsx`, which `RoomFrame` uses only in this mode. Rows can be added to
+`steps` or `learned` freely. `npm run check:i18n` checks that every challenge has all four in
+every language and that no `{variable}` in them goes unfilled.
 
 ## Debug mode
 
@@ -253,7 +266,10 @@ which a build cannot see (most calls live in handlers that never run during a re
 are generated from it and carry a "do not edit by hand" banner — an edit there survives until
 the next import and then vanishes. The game ships in English, Spanish, Finnish and Serbian.
 
-- **Edit copy**: change the cell in the Sheet, then `npm run i18n:import`.
+- **Edit copy**: change the cell in the Sheet, then `npm run i18n:import`. The tabs it reads are
+  listed in `TABS` (import and export scripts). Google answers a request for a missing tab with
+  the first tab instead of an error, so both scripts stop if a listed tab isn't in the Sheet
+  rather than import the wrong one.
 - **Review copy**: `npm run i18n:export` mirrors every tab to `docs/translations/<Tab>.csv`,
   which is readable, diffable and easy to bulk-edit before pasting back.
 - **Validate**: `npm run check:i18n`, and the export reports any placeholder problem.

@@ -46,8 +46,11 @@ after touching any `t('...')` key or locale file.
   `mode: 'challenges'`), so rooms and `RoomFrame` are shared; the few places that differ check
   `mode`. Slugs live in `game/challengeRoutes.js` — changing one breaks links in teaching
   materials. The build copies `index.html` to each of those folders (plugin in `vite.config.js`),
-  because GitHub Pages has no SPA fallback. Its copy is in `i18n/locales/challenges.js`. Both
-  games share one CSS bundle: keep challenges-only classes distinct (`hub-*`, `hud-lang*`).
+  because GitHub Pages has no SPA fallback. Its copy is in the Sheet tab **Minigames**
+  (`challenges.*`, imported like every other tab); each challenge's briefing and conclusion
+  (`challenges.rooms.<id>.about/steps/summary/learned`) are drawn by
+  `components/ChallengeGuide.jsx` inside `RoomFrame`. Both games share one CSS bundle: keep
+  challenges-only classes distinct (`hub-*`, `hud-lang*`, `guide-*`, `.is-guide`).
 - `components/Stage.jsx` renders a fixed **1280×720** box scaled with `transform: scale()` to fit
   the window. `useStage().scale` exposes the factor — needed for any pointer-coordinate math.
 - `game/GameContext.jsx` holds all run state: screen, node progress, inventory, evidence, timer.

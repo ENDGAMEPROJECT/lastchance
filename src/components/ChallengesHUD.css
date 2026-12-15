@@ -83,6 +83,17 @@
   margin: 0;
 }
 
+/* The challenge's steps under "How to play" in the hints window. */
+.hud-steps {
+  margin: 6px 0 0;
+  padding-left: 1.4em;
+  color: var(--text);
+  line-height: 1.45;
+}
+.hud-steps li + li {
+  margin-top: 6px;
+}
+
 /* Mobile: see HUD.css's mobile block, which this follows. */
 @media (max-width: 1180px) {
   /* No timer above the right-hand column, so it lines up with the left one. */
@@ -95,7 +106,8 @@
     font-weight: 700;
     letter-spacing: 0.06em;
   }
-  .hud-modal .hud-lang-option {
+  .hud-modal .hud-lang-option,
+  .hud-modal .hud-steps {
     font-size: calc(20px * var(--text-boost, 1));
   }
 }

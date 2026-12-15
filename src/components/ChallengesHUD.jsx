@@ -5,7 +5,7 @@ import { useT, useI18n, localeName } from '../i18n/index.jsx'
 import { bgUrl } from '../game/assets.js'
 import { DEBUG, settings } from '../game/settings.js'
 import { isMuted, setMuted, playSound, preloadSound } from '../game/sound.js'
-import { getHintContext, getRoomIntroKey } from '../game/hints.js'
+import { getHintContext } from '../game/hints.js'
 import { track, OBJ, setActorLang } from '../game/xapi.js'
 import { useStage } from './Stage.jsx'
 import { useRoomState } from '../game/useRoomState.js'
@@ -122,8 +122,6 @@ export default function ChallengesHUD() {
   // Hints only help inside a challenge; the panel has no puzzle to hint.
   const hintContext = inRoom ? getHintContext('room', activeNodeId) : null
   const showHints = Boolean(hintContext)
-  // The room's briefing text, so it can be re-read after "Step inside".
-  const roomIntroKey = inRoom ? getRoomIntroKey(activeNodeId) : null
 
   // Rooms with several stages report the one the player is on (hintStep), and
   // get that stage's hints (hints.room.<room>.steps.<step>). If a stage has no
@@ -131,6 +129,8 @@ export default function ChallengesHUD() {
   const stepSetKey = hintContext && hintStep ? `hints.${hintContext}.steps.${hintStep}` : null
   const hintSetKey = stepSetKey && Array.isArray(t(`${stepSetKey}.items`)) ? stepSetKey : `hints.${hintContext}`
   const asList = (value) => (Array.isArray(value) ? value : [])
+  // The challenge's steps from its briefing, so they can be re-read in play.
+  const howToPlay = inRoom ? asList(t(`challenges.rooms.${activeNodeId}.steps`)) : []
   const hints = hintContext ? asList(t(`${hintSetKey}.items`)) : []
   const hintPrompts = hintContext ? asList(t(`${hintSetKey}.prompts`)) : []
 
@@ -453,10 +453,12 @@ export default function ChallengesHUD() {
       </header>}
 
       <Modal open={hintsOpen} onClose={() => setHintsOpen(false)} title={t('hints.title')} accent="amber" width={620} className="hud-modal">
-        {roomIntroKey && (
+        {howToPlay.length > 0 && (
           <div className="hint-instructions panel">
-            <div className="eyebrow" style={{ color: 'var(--amber)' }}>{t('common.howToPlay')}</div>
-            <p>{t(roomIntroKey)}</p>
+            <div className="eyebrow" style={{ color: 'var(--amber)' }}>{t('challenges.howToPlay')}</div>
+            <ol className="hud-steps">
+              {howToPlay.map((step, index) => <li key={index}>{step}</li>)}
+            </ol>
           </div>
         )}
 

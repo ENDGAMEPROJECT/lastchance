@@ -343,6 +343,12 @@
 .ar-key:active {
   transform: translateY(2px);
 }
+/* The key just typed on the physical keyboard: its hover and click looks. */
+.ar-key.is-pressed {
+  border-color: var(--cyan);
+  background: rgba(22, 242, 255, 0.3);
+  transform: translateY(2px);
+}
 .ar-key.alt {
   color: var(--muted);
   font-size: 1rem;

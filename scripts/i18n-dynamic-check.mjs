@@ -6,6 +6,7 @@ const { en } = dictionaries
 import { NODES, ITEMS } from '../src/game/gameData.js'
 import { ROULETTE_WHEELS, ROULETTE_SEGMENTS } from '../src/game/rouletteData.js'
 import { TEST_ITEMS } from '../src/game/testItems.js'
+import { CHALLENGE_SLUGS } from '../src/game/challengeRoutes.js'
 
 const problems = []
 const ok = (cond, msg) => { if (!cond) problems.push(msg) }
@@ -81,6 +82,29 @@ ok(R.influencer.classify && Object.keys(R.influencer.classify).length >= 3, 'roo
 
 // ads: posters[]
 ok(Array.isArray(R.ads.posters) && R.ads.posters.length >= 2, 'rooms.ads.posters should have >=2')
+
+// --- Challenges mode: challenges.rooms.<id>.{about,steps,summary,learned} ---
+// Each challenge's briefing and conclusion (components/ChallengeGuide.jsx), from
+// the Sheet tab "Minigames". Checked in every language, since a translation can
+// add rows of its own. A {variable} that nothing fills would show as typed:
+// there the player is Mia (ChallengesContext), so the friend is Max and his
+// declined forms come from names.max.<form>.
+for (const [lang, dict] of Object.entries(dictionaries)) {
+  const filled = new Set(['friend', 'player', 'product',
+    ...Object.keys(dict.names?.max || {}).map((form) => `friend_${form}`)])
+  for (const id of Object.keys(CHALLENGE_SLUGS)) {
+    const prefix = `${lang}: challenges.rooms.${id}`
+    const guide = dict.challenges?.rooms?.[id]
+    for (const f of ['about', 'summary']) ok(typeof guide?.[f] === 'string', `${prefix}.${f} missing`)
+    for (const f of ['steps', 'learned'])
+      ok(Array.isArray(guide?.[f]) && guide[f].length > 0 && guide[f].every((s) => typeof s === 'string'),
+        `${prefix}.${f} should be a list of texts (${f}.0, ${f}.1…)`)
+    const texts = [guide?.about, guide?.summary, ...[].concat(guide?.steps, guide?.learned)]
+    for (const text of texts.filter((x) => typeof x === 'string'))
+      for (const [, name] of text.matchAll(/\{(\w+)\}/g))
+        ok(filled.has(name), `${prefix} uses {${name}}, which nothing fills`)
+  }
+}
 
 // --- xAPI test-item slugs must track story.rounds (game/testItems.js) ---
 // These name the pre/post-test questions and answers in the LRS, in English.

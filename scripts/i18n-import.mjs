@@ -38,7 +38,9 @@ const LOCALES_DIR = resolve(ROOT, 'src/i18n/locales')
 /* Google Sheet source. Tabs are listed in escape-room order; each is
    fetched as CSV. Override the id with I18N_SHEET_ID if the sheet moves. */
 const SHEET_ID = process.env.I18N_SHEET_ID || '1cbn45Bo4OFBMLHEism-0dzoeiWMugNsqrM5BanbAYh8'
-const TABS = ['Interface', 'Hints', 'Links', 'Roulette', 'Influencer', 'Algorithm', 'Ads', 'Persuasion', 'Final']
+// Minigames: the challenges mode (the puzzles played on their own, at
+// <base>challenges/): its panel, briefings and conclusions, keys challenges.*.
+const TABS = ['Interface', 'Hints', 'Links', 'Roulette', 'Influencer', 'Algorithm', 'Ads', 'Persuasion', 'Final', 'Minigames']
 // headers=1 pins the header to a single row; without it gviz merges the
 // all-text header rows of a fully-untranslated tab into one giant field.
 const tabCsvUrl = (tab) =>
@@ -117,6 +119,18 @@ function makeSetDeep(shape) {
 }
 
 /* ---- download + parse every tab of the Google Sheet ---- */
+/* Google answers a request for a tab that does not exist with the FIRST tab,
+   not an error, so a missing tab would silently import Interface twice and
+   drop that tab's keys. Two real tabs are never identical, so identical text
+   means the tab is missing. */
+function checkTabsExist(texts) {
+  TABS.forEach((tab, i) => {
+    if (i > 0 && texts[i] === texts[0]) {
+      throw new Error(`tab "${tab}" was not found in the Sheet (Google sent "${TABS[0]}" instead). Create it, named exactly "${tab}", with columns key,en,es,fi,sr.`)
+    }
+  })
+}
+
 async function fetchTab(tab) {
   const res = await fetch(tabCsvUrl(tab))
   if (!res.ok) throw new Error(`fetch "${tab}" failed: HTTP ${res.status} (is the sheet shared "anyone with the link"?)`)
@@ -127,6 +141,7 @@ const records = [] // normalized: { key, en, es, fi, sr }
 const keyTab = new Map() // key -> first tab it appeared in
 const overlaps = [] // { key, tabs: [first, dup] }
 const tabTexts = await Promise.all(TABS.map(fetchTab))
+checkTabsExist(tabTexts)
 TABS.forEach((tab, ti) => {
   const table = parseCSV(tabTexts[ti])
   const header = table[0]
