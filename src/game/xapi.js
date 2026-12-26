@@ -26,6 +26,7 @@
 
 import { DEBUG } from './settings.js'
 import { IS_CHALLENGES } from './mode.js'
+import { READING_WAITS_ARM } from './readingWait.js'
 
 const ENDPOINT = import.meta.env.VITE_XAPI_ENDPOINT
 const AUTH = import.meta.env.VITE_XAPI_AUTH
@@ -70,6 +71,11 @@ export const EXT = {
   // 'challenges' on every statement from the challenges mode (the puzzles
   // played on their own, see challengeRoutes.js). Absent in the escape room.
   mode: `${ENDGAME}/ext/mode`,
+  /* Which arm of the reading-wait experiment this run is in: 'on', 'off', or
+     'forced-on'/'forced-off' when ?forcewait decided it (readingWait.js).
+     Without it the two arms are indistinguishable in the LRS and the
+     comparison the switch exists for cannot be made. */
+  readingWaits: `${ENDGAME}/ext/readingWaits`,
 }
 
 /* ---- Verbs. Keys are what call sites pass to track(). ---- */
@@ -316,6 +322,7 @@ export function initActor({ alias, age, character, lang, mode }) {
       // The challenges mode asks for no age: left out rather than sent as null.
       ...(age === undefined ? {} : { [EXT.playerAge]: Number.parseInt(age, 10) }),
       [EXT.lang]: lang,
+      [EXT.readingWaits]: READING_WAITS_ARM,
       ...(mode ? { [EXT.mode]: mode } : {}),
     },
     character,

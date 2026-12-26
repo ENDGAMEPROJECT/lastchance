@@ -116,6 +116,36 @@ Its copy is in the translation Sheet, tab **Minigames** (keys `challenges.*`; a 
 `steps` or `learned` freely. `npm run check:i18n` checks that every challenge has all four in
 every language and that no `{variable}` in them goes unfilled.
 
+## Reading waits, and the experiment on them
+
+Most feedback in the room is held before the player can move on: a continue
+button fills over the time its text takes to read (`game/readingGate.js`), and a
+narrated line holds after it has finished typing (`settings.typewriter.holdMs`).
+Both exist to stop a class clicking through the explanation that carries the
+lesson — and both cost time a lesson may not have.
+
+Whether they earn that cost is an open question, so the room alternates:
+
+| day of the month | behaviour |
+|------------------|-----------|
+| **odd** | no wait at all |
+| **even** | the usual wait |
+
+By day rather than by player: a class shares a lesson, so a room that waited for
+one pupil and not the next would be noise in the data and confusion in the room
+— and over a term the two arms land on roughly equal numbers of groups.
+
+`?forcewait=1` always waits and `?forcewait=0` never does, whatever the date,
+for showing both in one sitting. Every run records which arm it was in as the
+xAPI extension `ext/readingWaits` — `on`, `off`, `forced-on` or `forced-off` —
+so demonstration runs can be left out of the comparison.
+
+Only the *waiting* is switched off. Lines still type at their normal speed: a
+line cannot be read before it has been typed, so shortening that would cut into
+reading rather than into waiting.
+
+The switch is `game/readingWait.js`, read once per page load.
+
 ## Debug mode
 
 Handy for jumping straight to a screen or unlocking every node while building.
