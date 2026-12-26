@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { READING_WAITS } from './readingWait.js'
 
 /* How long a feedback text stays up before its continue button becomes
    clickable. Paced at ~315 wpm rather than the dialogues' ~260: unlike a
@@ -27,11 +28,15 @@ export function readingTime(text) {
 export function useReadingGate(text, active = true, ms) {
   const gateKey = active ? [].concat(text).join('\n') : null
   const [readKey, setReadKey] = useState(null)
-  const waitMs = gateKey === null ? 0 : (ms ?? readingTime(gateKey))
+  /* No wait on a no-wait day (readingWait.js). The `ms` override goes too:
+     it is a reading wait like any other, just a fixed one. */
+  const waitMs = (gateKey === null || !READING_WAITS) ? 0 : (ms ?? readingTime(gateKey))
   useEffect(() => {
-    if (gateKey === null) return
+    if (gateKey === null || waitMs <= 0) return
     const timer = window.setTimeout(() => setReadKey(gateKey), waitMs)
     return () => window.clearTimeout(timer)
   }, [gateKey, waitMs])
-  return { ready: gateKey !== null && readKey === gateKey, waitMs, gateKey }
+  /* With no wait the button is ready on its first render, so it never shows
+     a frame of the filling state. */
+  return { ready: gateKey !== null && (waitMs <= 0 || readKey === gateKey), waitMs, gateKey }
 }

@@ -1623,5 +1623,117 @@ export default {
     "posttestInTime": "Test · 5:00",
     "posttestTimeoutDescription": "Restart the post-test after time ran out with puzzles unfinished",
     "posttestTimeout": "Test · 0:00"
+  },
+  "challenges": {
+    "pageTitle": "Last Chance to Escape - Challenges",
+    "eyebrow": "Last Chance to Escape",
+    "title": "Choose a challenge",
+    "subtitle": "Six challenges about ads, scams and fraudulent websites. Play them in any order.",
+    "play": "Play",
+    "continue": "Continue",
+    "playAgain": "Play again",
+    "completed": "Completed",
+    "progress": "{done}/{total} completed",
+    "hub": "Challenges",
+    "howToPlay": "How to play",
+    "clearedTitle": "Challenge complete",
+    "learnedTitle": "What you learned",
+    "backToHub": "Back to challenges →",
+    "finish": "Finish ✓",
+    "language": "Language",
+    "bagTitle": "Your tools",
+    "bagHint": "Some challenges need a tool. Pick the right one while you play.",
+    "rooms": {
+      "link-district": {
+        "about": "Scammers build fake online shops whose addresses look almost the same as real ones. One click on the wrong link can cost you money or your card details. In this challenge you’ll learn to read a web address like a detective before you trust it.",
+        "steps": [
+          "You’re at a crossroads with three doors. Each door is a link that claims to take you to an online shop.",
+          "Open each door to peek at the website, and read its whole address slowly, from beginning to end.",
+          "Only one door leads to the real shop. Block the two fake links and leave the real one open.",
+          "Then mark the warning signs that gave the fakes away. There are three crossroads, each hiding a different trick."
+        ],
+        "summary": "You blocked every fake shop, and now you know how to check a web address before trusting it.",
+        "learned": [
+          "What counts is the end of the address, just before the first “/”. In “lunawear.com-official.shop” the brand name is only the beginning: the website you actually visit is “com-official.shop”.",
+          "https and the padlock only mean the connection is encrypted: they don’t prove the site is honest. But a shop that uses plain http:// is a warning sign.",
+          "Look-alike letters (“rn” instead of “m”), spelling mistakes and odd endings like .xyz or .free are classic tricks. When in doubt, type the shop’s address yourself."
+        ]
+      },
+      "roulette-corridor": {
+        "about": "Many shops and apps use prize wheels, spins and surprise rewards to keep you playing and buying. This is called gamification: turning shopping into a game. In this challenge you’ll test two prize wheels to find out whether luck really has anything to do with it.",
+        "steps": [
+          "There are two prize wheels, one after the other. Read what each one promises you.",
+          "Spin each wheel at least twice and look at the results that appear next to it.",
+          "Compare them: does the wheel land on different slices, or does it always give the same result?",
+          "Decide whether the wheel is Rigged or Not rigged, then read the explanation before moving on to the next one."
+        ],
+        "summary": "You tested both wheels and discovered that neither of them depended on luck.",
+        "learned": [
+          "Prize wheels can be programmed: one always handed out a discount to get you into the shop, and the other never gave away the big prizes it showed.",
+          "A small win or a near miss is designed to make you feel lucky, so you keep spinning, playing and spending.",
+          "This is gamification: games are used to make shopping feel fun and urgent. Before you spin, ask yourself who really wins."
+        ]
+      },
+      "influencer-avenue": {
+        "about": "Influencers are often paid, or get products for free, to talk about them. And some products in ads don’t even exist: their photos are copied or made with AI. In this challenge you’ll uncover which posts are really adverts and check whether the products are real.",
+        "steps": [
+          "Part 1: each influencer post has a sticky note written in emojis. Select a post, open your Bag and use the Emoji Decoding Card to turn the emojis into letters.",
+          "The word you decode is the post’s label: PAID (they were paid), GIFTED (they got the product for free) or COLLAB (made together with the brand). The caption gives clues too.",
+          "Part 2: drag each product photo into the reverse image search and look at where else that picture appears online.",
+          "Stamp each product as Misleading Content, AI-generated or Verified, then confirm your classifications."
+        ],
+        "summary": "You found the adverts hidden among influencer posts and checked which products were real.",
+        "learned": [
+          "If an influencer is paid, gets free products or works with a brand, the post is advertising, even if it looks like a personal recommendation. It should be clearly labelled.",
+          "A reverse image search shows where else a photo appears. Hundreds of cheap copies or AI art websites are warning signs.",
+          "A nice photo doesn’t prove a product is real. Check the seller, the reviews and the price before you buy."
+        ]
+      },
+      "algorithm-room": {
+        "about": "Meet {friend}: a teenager who loves gaming and new gadgets. Lately, every time he goes online, he sees the same ad: the NovaPad X tablet, 90% off, “today only”. Coincidence? In this challenge you’ll go inside the computer that chooses the ads and see, step by step, how the algorithm builds a profile of {friend} until that exact ad appears on his screen.",
+        "steps": [
+          "The control room is locked. Open your Bag and read the Data Report on {friend}: a log of what he did online and what the algorithm concluded. The six numbers in bold are the door code.",
+          "Inside, the system asks you a question about your privacy. Whatever you choose, you can carry on, but read the answer carefully.",
+          "In the targeting engine, complete each equation: drag the missing tile (a person’s age, what they follow or what worries them) so that the profile explains why they see that ad.",
+          "After four equations, the engine shows {friend}’s complete profile and why the NovaPad X ad was waiting for him."
+        ],
+        "summary": "You saw how the algorithm turned {friend}’s age, interests and insecurities into one perfectly aimed ad.",
+        "learned": [
+          "Everything you do online (clicks, likes, searches, how long you look at something) is collected and used to build an advertising profile of you.",
+          "The algorithm combines your age, what you follow and what worries you to choose the ad you’re most likely to click.",
+          "An ad that seems made just for you is no coincidence. Ask yourself why you’re seeing it, and remember that “personalised” means more of your data is being collected."
+        ]
+      },
+      "ads-corridor": {
+        "about": "Online ads often promise something amazing: a prize, a free trial, easy money or a warning that your device is in danger. The catch is usually hidden in the small print, or left out completely. In this challenge you’ll shine a light on what these ads don’t tell you.",
+        "steps": [
+          "You’re in a corridor with four glowing ad posters. At first sight, they all look like great deals.",
+          "Open your Bag and use the Truth Flashlight. Wait for it to charge.",
+          "Move the beam slowly over each poster to reveal the truth behind the ad. On each one, a letter lights up in red: write it down.",
+          "Read the four red letters from left to right and type the code to open the exit."
+        ],
+        "summary": "You uncovered what four tempting ads were hiding: hidden costs, stolen data and fake promises.",
+        "learned": [
+          "“You’ve won!” prizes are often a trap to get your personal data and card details.",
+          "A “free” trial can turn into a paid subscription that renews automatically and is hard to cancel.",
+          "Fake virus alerts use fear to rush you, and “get rich quick” offers are scams. Real security alerts never come from an ad."
+        ]
+      },
+      "persuasion-room": {
+        "about": "Ads don’t just show you a product: they use psychological tricks to make you want it right now. Once you can name the trick, it loses its power over you. In this challenge you’ll identify six classic persuasion techniques.",
+        "steps": [
+          "The lab has six ad posters and six frames. Each frame names a technique: FOMO, Social Proof, Exaggeration, Influencer Endorsement, Emotional Appeal and Urgency.",
+          "Read each poster’s headline and drag onto it the frame with the trick it uses.",
+          "When a frame is correct, a letter on the poster is circled. Get all six.",
+          "Click the computer and type the six circled letters, from left to right, as the password."
+        ],
+        "summary": "You named the six tricks ads use to persuade you. Once you can name them, they stop working.",
+        "learned": [
+          "FOMO and urgency (“only 3 left!”, countdowns) push you to decide fast, before you’ve had time to think.",
+          "Social proof and influencer endorsements make you trust a product because lots of people, or someone famous, seem to use it.",
+          "Exaggeration and emotional appeals promise the impossible or play with your feelings. Stop, name the trick and decide calmly."
+        ]
+      }
+    }
   }
 }

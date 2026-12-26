@@ -5,6 +5,7 @@ import { bgUrl } from '../game/assets.js'
 import { useReadingGate } from '../game/readingGate.js'
 import { playSound, preloadSound } from '../game/sound.js'
 import GateButton from './GateButton.jsx'
+import { useChallengeGuide, ChallengeBriefing, ChallengeLearned } from './ChallengeGuide.jsx'
 import { track, OBJ } from '../game/xapi.js'
 import './RoomFrame.css'
 
@@ -40,12 +41,20 @@ export default function RoomFrame({
   onBack, // optional: what that arrow does instead (e.g. back to a room's own sub-explainer)
   solved = false,
   solvedText,
-  reward = null,
+  reward: roomReward = null,
   onContinue,
   children,
 }) {
   const t = useT()
-  const { startRoom, addItem, hasItem, screen, narrative } = useGame()
+  const { startRoom, addItem, hasItem, screen, narrative, mode } = useGame()
+  // Challenges mode (the puzzles played on their own): every tool is in the
+  // Bag from the start, so there is nothing to hand over, and the cleared
+  // screen leads back to the challenge panel instead of the map. Each
+  // challenge also explains itself in full on entry and ends with what it
+  // taught (the guide), in place of the escape room's brief and solved text.
+  const challenges = mode === 'challenges'
+  const reward = challenges ? null : roomReward
+  const guide = useChallengeGuide(node?.id, challenges)
   const accent = node?.accent || 'cyan'
   const vars = { friend: narrative.friend }
   const [started, setStarted] = useState(false)
@@ -58,11 +67,12 @@ export default function RoomFrame({
   const canContinue = !reward || collected
   const rewardName = reward ? t(`items.${reward.id}.name`, vars) : ''
   const rewardImage = reward?.id === 'dataReport' ? narrative.reportImage : reward?.image
-  const clearedText = solvedText || t('roomframe.clearedDefaultText')
+  const clearedText = guide ? guide.summary : (solvedText || t('roomframe.clearedDefaultText'))
   // The cleared feedback can't be skipped: its buttons are on screen from the
   // start but stay disabled, filling, until it's been read (see GateButton).
   // Rooms that hand over an item keep the wait short (3s).
-  const cleared = useReadingGate(clearedText, started && solved, reward ? 3000 : undefined)
+  const cleared = useReadingGate(guide ? [clearedText, ...guide.learned] : clearedText,
+    started && solved, reward ? 3000 : undefined)
 
   useEffect(() => { preloadSound('room_cleared.mp3') }, [])
 
@@ -115,9 +125,15 @@ export default function RoomFrame({
 
       {(!started || reviewing) && (
         <div className={`room-briefing fade-in ${reviewing ? 'is-review' : ''}`}>
-          <div className={`briefing-card panel clip panel-glow-${accent}`}>
-            <div className={`briefing-icon accent-${accent}`}>{node ? NODE_ICON[node.id] : '▶'}</div>
-            <p className="briefing-text muted">{brief}</p>
+          <div className={`briefing-card panel clip panel-glow-${accent}${guide ? ' is-guide' : ''}`}>
+            {guide ? (
+              <ChallengeBriefing guide={guide} icon={NODE_ICON[node.id]} accent={accent} />
+            ) : (
+              <>
+                <div className={`briefing-icon accent-${accent}`}>{node ? NODE_ICON[node.id] : '▶'}</div>
+                <p className="briefing-text muted">{brief}</p>
+              </>
+            )}
             <button
               className={`btn btn-${accent} btn-lg briefing-begin`}
               onClick={() => {
@@ -153,17 +169,21 @@ export default function RoomFrame({
 
           {solved && (
             <div className="room-cleared-overlay" onKeyDown={keepFocusInOverlay}>
-              <section className="room-cleared" role="dialog" aria-modal="true"
+              <section className={`room-cleared${guide ? ' is-guide' : ''}`} role="dialog" aria-modal="true"
                 aria-labelledby="room-cleared-title" aria-describedby="room-cleared-description">
                 <div className="cleared-summary">
                   <span className="cleared-badge" aria-hidden="true">
                     <svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" /></svg>
                   </span>
-                  <h2 id="room-cleared-title" className="cleared-title">{t('roomframe.clearedDefaultTitle')}</h2>
+                  <h2 id="room-cleared-title" className="cleared-title">
+                    {t(challenges ? 'challenges.clearedTitle' : 'roomframe.clearedDefaultTitle')}
+                  </h2>
                   <p id="room-cleared-description" className="cleared-text">
                     {clearedText}
                   </p>
                 </div>
+
+                {guide && <ChallengeLearned guide={guide} />}
 
                 {reward && (
                   <section className={`cleared-reward ${collected ? 'is-collected' : ''}`} aria-labelledby="cleared-reward-name">
@@ -192,7 +212,7 @@ export default function RoomFrame({
                     <GateButton ref={continueRef} gate={cleared} className="btn-green"
                       onMouseDown={(event) => event.preventDefault()}
                       onClick={() => { if (!reward || hasItem(reward.id)) onContinue?.() }}>
-                      {t('common.continue')}
+                      {t(challenges ? 'challenges.backToHub' : 'common.continue')}
                     </GateButton>
                   </div>
                 )}

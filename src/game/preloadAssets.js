@@ -1,5 +1,6 @@
 import { bgUrl, assetUrl } from './assets.js'
 import { getNarrative, sceneFiles } from './characters.js'
+import { CHALLENGE_ART } from './gameData.js'
 
 // Keep only the current screen and its next destination warm. The catalogue is
 // also exported for asset checks; it is never downloaded as one big batch.
@@ -102,6 +103,14 @@ const creditImages = once(() => [
   ...['en', 'es', 'fi', 'sr'].map((locale) => assetUrl(`logos/eu-cofunded-${locale}.png`)),
 ])
 
+/* The challenges mode's panel (ChallengesHub): the city backdrop, each
+   card's room + station art, and the credits in its footer. */
+const challengesImages = once(() => [
+  bgUrl('map/map-bg.png'),
+  ...Object.values(CHALLENGE_ART).flatMap(({ cover, badge }) => [bgUrl(cover), bgUrl(badge)]),
+  ...creditImages(),
+])
+
 // Debug jumps, character changes and locale changes use the same resource
 // selection as a normal playthrough.
 export function getAssetPreloadPlan({ screen, character = 'mia', locale = 'en', nodeId, nextNodeId }) {
@@ -132,6 +141,12 @@ export function getAssetPreloadPlan({ screen, character = 'mia', locale = 'en', 
     case 'win':
     case 'lose':
       return { current: endingImages(narrative), next: [] }
+    // Challenges mode: the panel, or one challenge with the panel next
+    // (any challenge can follow, so none is warmed in advance).
+    case 'challenges':
+      return { current: challengesImages(), next: [] }
+    case 'challenge':
+      return { current: roomImages(nodeId, narrative, locale), next: challengesImages() }
     default:
       return { current: [], next: [] }
   }
@@ -141,7 +156,7 @@ export function getAssetPreloadPlan({ screen, character = 'mia', locale = 'en', 
    it is not built at import time, which would resolve — and cache — every URL
    above against the wrong base. */
 export const gameImages = () => [...new Set([
-  bgUrl('welcome.gif'), bgUrl('conversation.png'), ...mapImages(), ...creditImages(),
+  bgUrl('welcome.gif'), bgUrl('conversation.png'), ...mapImages(), ...creditImages(), ...challengesImages(),
   ...['mia', 'max'].flatMap((character) => {
     const narrative = getNarrative(character)
     return [

@@ -1,0 +1,169 @@
+/* Challenges mode only: the developed briefing and the "what you learned"
+   conclusion (ChallengeGuide.jsx). RoomFrame adds .is-guide to its briefing
+   card and cleared dialog only in that mode, so none of this reaches the
+   escape room. Sizes are in rem: on phones the root font size carries the
+   mobile text boost (global.css), so the text grows with it. */
+
+/* ---------- Briefing ---------- */
+.briefing-card.is-guide {
+  max-width: 1040px;
+  max-height: 100%;
+  overflow-y: auto;
+  text-align: left;
+  align-items: stretch;
+  gap: 18px;
+  padding: 24px 34px 22px;
+}
+.briefing-card.is-guide .briefing-begin { align-self: center; margin-top: 2px; }
+
+.guide { display: flex; flex-direction: column; gap: 18px; }
+.guide-head { display: flex; align-items: flex-start; gap: 22px; }
+.guide-icon {
+  flex: none;
+  font-size: 3.1rem;
+  line-height: 1;
+  color: var(--guide-accent);
+  filter: drop-shadow(0 0 16px currentColor);
+}
+.guide-intro { min-width: 0; }
+.guide-title {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  line-height: 1.15;
+  color: var(--guide-accent);
+}
+.guide-about { margin: 0; color: #fff; font-size: 1.02rem; line-height: 1.55; }
+
+.guide-steps { padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+.guide-steps-title,
+.guide-learned-title {
+  margin: 0 0 12px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.guide-steps-title { color: var(--amber); }
+/* Numbered with a counter rather than list markers, so the numbers can be
+   drawn as badges while the list keeps its order for screen readers. */
+.guide-step-list {
+  counter-reset: guide-step;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.guide-step {
+  counter-increment: guide-step;
+  position: relative;
+  padding: 12px 16px 12px 54px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #e6eef6;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+.guide-step::before {
+  content: counter(guide-step);
+  position: absolute;
+  top: 11px;
+  left: 14px;
+  width: 1.75em;
+  height: 1.75em;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--guide-accent);
+  border-radius: 50%;
+  color: var(--guide-accent);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+/* ---------- Conclusion (on the cleared dialog) ---------- */
+.room-cleared.is-guide { max-width: 860px; }
+.guide-learned {
+  margin: 0 28px 22px;
+  padding: 16px 22px;
+  border: 1px solid rgba(22, 242, 255, 0.25);
+  border-radius: 10px;
+  background: rgba(22, 242, 255, 0.05);
+  text-align: left;
+}
+.guide-learned-title { color: var(--cyan); }
+.guide-learned-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.guide-learned-list li {
+  position: relative;
+  padding-left: 28px;
+  color: #dce6ef;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+.guide-learned-list li::before {
+  content: '';
+  position: absolute;
+  top: 0.5em;
+  left: 6px;
+  width: 8px;
+  height: 8px;
+  background: var(--cyan);
+  box-shadow: 0 0 8px rgba(22, 242, 255, 0.7);
+  transform: rotate(45deg);
+}
+
+/* Mobile breakpoint (≤1180px, = settings.mobile.breakpoint): the text is
+   set like the room briefings' on phones (RoomFrame.css), a step smaller as
+   there is more of it, and takes the whole width. The briefing's content
+   scrolls inside the card while Begin stays at its foot; the bottom edge fades
+   to show there is more. The padding under the last step keeps it clear of the
+   fade once scrolled to the end. The cleared dialog does the same with its
+   list of what was learned, so "Back to challenges" is always in view. */
+@media (max-width: 1180px) {
+  .briefing-card.is-guide { max-width: none; overflow: hidden; padding: 18px 26px 16px; gap: 12px; }
+  .briefing-card.is-guide .guide {
+    flex: 0 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding-bottom: 28px;
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
+  }
+  .guide-about { font-size: calc(19px * var(--text-boost, 1)); }
+  .guide-step { font-size: calc(18px * var(--text-boost, 1)); }
+  .guide-steps-title,
+  .guide-learned-title { font-size: calc(0.78rem * 20 / 17); }
+
+  .room-cleared.is-guide { max-width: none; display: flex; flex-direction: column; overflow: hidden; }
+  .room-cleared.is-guide .cleared-summary { flex: none; padding: 16px 28px 4px; }
+  .room-cleared.is-guide .cleared-text { font-size: calc(20px * var(--text-boost, 1)); margin: 8px 12px 12px; }
+  .room-cleared.is-guide .cleared-actions { flex: none; padding: 12px 24px; }
+  .guide-learned {
+    flex: 0 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    margin: 0 20px 14px;
+    padding: 14px 20px 0;
+  }
+  .guide-learned-title { flex: none; }
+  .guide-learned-list {
+    min-height: 0;
+    overflow-y: auto;
+    padding-bottom: 22px;
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 22px), transparent);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 22px), transparent);
+  }
+  .guide-learned-list li { font-size: calc(19px * var(--text-boost, 1)); }
+}

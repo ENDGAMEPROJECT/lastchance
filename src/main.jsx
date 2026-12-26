@@ -1,8 +1,12 @@
 import React, { useEffect } from 'react'
 import ReactDOM from 'react-dom/client'
 import App from './App.jsx'
+import ChallengesApp from './ChallengesApp.jsx'
 import { GameProvider } from './game/GameContext.jsx'
-import { I18nProvider } from './i18n/index.jsx'
+import { ChallengesProvider } from './game/ChallengesContext.jsx'
+import { I18nProvider, availableLocales } from './i18n/index.jsx'
+import { IS_CHALLENGES, takeLangParam } from './game/mode.js'
+import { saveLocale } from './game/session.js'
 import './styles/global.css'
 import { loadEmojiFont } from './game/emojiFont.js'
 import { initConfig } from './content/config.js'
@@ -36,13 +40,30 @@ async function start() {
   const [, hasContent] = await Promise.all([initConfig(), initExternalContent()])
   if (hasContent) applyExternalLocales(externalLocales())
 
+  /* The site root is the escape room. <base>challenges/… is the challenges
+     mode: the same puzzles played on their own (see game/challengeRoutes.js),
+     reachable only by its address. There, a link can also set the language
+     (…/challenges/?lang=es), so teaching materials open in the class's. The
+     bundle decides which languages exist, so this is asked after it is read. */
+  if (IS_CHALLENGES) {
+    const lang = takeLangParam(availableLocales())
+    if (lang) saveLocale(lang)
+  }
+
   ReactDOM.createRoot(document.getElementById('root')).render(
     <React.StrictMode>
       <I18nProvider initialLocale={roomDefaultLanguage('en')}>
-        <GameProvider>
-          <BootDone />
-          <App />
-        </GameProvider>
+        {IS_CHALLENGES ? (
+          <ChallengesProvider>
+            <BootDone />
+            <ChallengesApp />
+          </ChallengesProvider>
+        ) : (
+          <GameProvider>
+            <BootDone />
+            <App />
+          </GameProvider>
+        )}
       </I18nProvider>
     </React.StrictMode>,
   )

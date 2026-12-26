@@ -52,7 +52,9 @@ function PrizeWheel({ wheel, spinning, angle, disabled, onSpin, t }) {
 }
 
 export default function RouletteCorridor({ node }) {
-  const { completeRoom, addEvidence } = useGame()
+  const { completeRoom, addEvidence, mode } = useGame()
+  // Challenges mode: no evidence to take on to the next district.
+  const challenges = mode === 'challenges'
   const t = useT()
   const [angles, setAngles] = useState({})
   const [spinning, setSpinning] = useState({})
@@ -234,7 +236,7 @@ export default function RouletteCorridor({ node }) {
                   ? <GateButton gate={feedback} className="btn-green" disabled={solved} onMouseDown={preventFocusScroll} onClick={() => {
                     track('viewed', OBJ.rouletteFeedback(wheelNo(active)), { node: node.id })
                     finish()
-                  }}>{t('rooms.roulette.investigation.finish')}</GateButton>
+                  }}>{t(challenges ? 'challenges.finish' : 'rooms.roulette.investigation.finish')}</GateButton>
                   : <GateButton gate={feedback} className="btn-cyan" onMouseDown={preventFocusScroll} onClick={() => {
                     track('viewed', OBJ.rouletteFeedback(wheelNo(active)), { node: node.id })
                     setActive(WHEELS.find((w) => !verified[w.id]).id)

@@ -72,6 +72,95 @@ language marks the same test answers correct, `check:xapi` that the statement
 catalogue matches the call sites, and `check:assets` that every catalogued
 image exists and every referenced one is catalogued.
 
+## Challenges mode (the puzzles on their own)
+
+The six puzzles can also be played on their own, without the story, timer, map or tests, from
+addresses that nothing in the game links to (they are meant for teaching materials):
+
+| Address | Opens |
+|---|---|
+| `https://endgameproject.github.io/lastchance/challenges/` | the challenge panel: six cards, any order, replayable |
+| `…/challenges/link-district/` | Link District |
+| `…/challenges/roulette-corridor/` | Roulette Corridor |
+| `…/challenges/influencer-avenue/` | Influencer Avenue |
+| `…/challenges/algorithm-control-room/` | Algorithm Control Room |
+| `…/challenges/ads-corridor/` | Ads Corridor |
+| `…/challenges/persuasion-lab/` | Persuasion Lab |
+
+Add `?lang=es` (or `en`, `fi`, `sr`) to any of them to open it in that language. The site root
+is still the escape room, unchanged.
+
+Without the story around them, the challenges explain themselves. Each opens on a briefing:
+what it is about (the Algorithm Control Room introduces Max, the teenager whose ad profile the
+player watches being built) and how to play, step by step. Each ends with a conclusion: a
+summary and a short list of what the player learned, in place of the story's "cleared" text.
+The steps can be re-read under Hints.
+
+In this mode the HUD has Hints, the Bag (all three tools from the start, since there is no reward
+chain), a **Challenges** button back to the panel and a **language** picker. Completed challenges
+get a ✓ for the rest of the tab's session. xAPI statements carry the extension
+`…/ext/mode = challenges`, from an anonymous actor of their own.
+
+How it works: `game/challengeRoutes.js` holds the slugs; `main.jsx` renders `ChallengesApp` +
+`ChallengesProvider` instead of `App` + `GameProvider` when the page is opened under
+`challenges/`. The provider fills the same `GameContext`, so the rooms are shared, not copied.
+GitHub Pages has no fallback to `index.html`, so the build writes a copy of it into
+`dist/challenges/` and each `dist/challenges/<slug>/` (plugin in `vite.config.js`). In dev,
+open `http://localhost:5173/challenges/`.
+
+Those copies are written only by a build with an **absolute** base
+(`npm run build:gh-pages`), which is what the workflow runs. A relatively based
+`npm run build` — a room exported to run from any path — ships the escape room
+alone: a `./` base gives neither working asset paths at `challenges/<slug>/` nor
+anything for the route parser to measure a pathname against.
+
+Its copy is in the translation Sheet, tab **Minigames** (keys `challenges.*`; a snapshot is
+`docs/translations/Minigames.csv`). Per challenge, `challenges.rooms.<node id>` holds `about`,
+`steps.0…`, `summary` and `learned.0…`; the briefing and conclusion are drawn by
+`components/ChallengeGuide.jsx`, which `RoomFrame` uses only in this mode. Rows can be added to
+`steps` or `learned` freely. `npm run check:i18n` checks that every challenge has all four in
+every language and that no `{variable}` in them goes unfilled.
+
+## Reading waits, and the experiment on them
+
+Most feedback in the room is held before the player can move on: a continue
+button fills over the time its text takes to read (`game/readingGate.js`), and a
+narrated line holds after it has finished typing (`settings.typewriter.holdMs`).
+Both exist to stop a class clicking through the explanation that carries the
+lesson — and both cost time a lesson may not have.
+
+Whether they earn that cost is an open question, so the room alternates:
+
+| day of the month | behaviour |
+|------------------|-----------|
+| **odd** | no wait at all |
+| **even** | the usual wait |
+
+By day rather than by player: a class shares a lesson, so a room that waited for
+one pupil and not the next would be noise in the data and confusion in the room
+— and over a term the two arms land on roughly equal numbers of groups.
+
+The arm is decided on a tab's first load and then kept in `sessionStorage` for
+as long as that tab lives, so a run started at 23:58 and refreshed at 00:01
+finishes in the arm it began in rather than belonging to neither. It expires
+with the tab, like the saved run and the actor, so the next class on a shared
+machine gets its own day's arm.
+
+`?forcewait=1` always waits and `?forcewait=0` never does, whatever the date,
+for showing both in one sitting. [Debug mode](#debug-mode) never waits either;
+`?forcewait=1` overrides that, so the waits themselves can still be debugged.
+
+Every run records which arm it was in as the xAPI extension `ext/readingWaits` —
+`on` or `off` when the calendar chose, `forced-on` or `forced-off` when a person
+did, by parameter or by debug — so demonstration runs can be left out of the
+comparison and never counted as a day's own data.
+
+Only the *waiting* is switched off. Lines still type at their normal speed: a
+line cannot be read before it has been typed, so shortening that would cut into
+reading rather than into waiting.
+
+The switch is `game/readingWait.js`, read once per page load.
+
 ## Debug mode
 
 `npm run dev:debug`, or `?debug` on any build, unlocks every district and drops

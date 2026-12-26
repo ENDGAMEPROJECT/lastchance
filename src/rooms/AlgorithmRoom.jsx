@@ -150,7 +150,7 @@ function DoorKeypadMap({ children }) {
 }
 
 export default function AlgorithmRoom({ node }) {
-  const { completeRoom, addEvidence, narrative, setHintStep } = useGame()
+  const { completeRoom, addEvidence, narrative, setHintStep, mode } = useGame()
   const t = useT()
   /* Progress, not UI: these five survive a refresh, so a player who has
      already opened the door and started the equations comes back to them
@@ -288,6 +288,43 @@ export default function AlgorithmRoom({ node }) {
     }
   }
 
+  /* Physical keyboard: on the keypad screen, digits (top row or numpad) type,
+     Backspace erases and Delete clears, exactly like clicking the pad. The
+     pressed key flashes with its click look (is-pressed), as on the Influencer
+     decoder. Only while the pad is really in front of the player: not behind
+     a window (the Data Report in the Bag, the hints), and not while the
+     challenges panel keeps this room mounted but hidden. A ref keeps the
+     listener on the latest handlers. */
+  const keypadRef = useRef(null)
+  const [pressedKey, setPressedKey] = useState(null)
+  const pressTimer = useRef(null)
+  useEffect(() => () => window.clearTimeout(pressTimer.current), [])
+  const keyHandler = useRef(null)
+  keyHandler.current = (event) => {
+    if (event.ctrlKey || event.metaKey || event.altKey) return
+    const tag = event.target?.tagName
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || event.target?.isContentEditable) return
+    const pad = keypadRef.current
+    if (!pad || pad.closest('[inert]') || getComputedStyle(pad).visibility !== 'visible') return
+    if (document.querySelector('[aria-modal="true"]')) return
+    const k = /^[0-9]$/.test(event.key) ? event.key
+      : event.key === 'Backspace' ? '⌫'
+        : event.key === 'Delete' ? 'C' : null
+    if (!k) return
+    event.preventDefault()
+    if (event.repeat || status === 'ok' || code.length === 6) return
+    pressKey(k)
+    setPressedKey(k)
+    window.clearTimeout(pressTimer.current)
+    pressTimer.current = window.setTimeout(() => setPressedKey(null), 140)
+  }
+  useEffect(() => {
+    if (phase !== 'unlock') return
+    const onKey = (event) => keyHandler.current(event)
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [phase])
+
   /* The Data Report is only needed AT the keypad. Once the door is behind us —
      correct code, or the debug skip — say so, so the bag stops prompting for a
      tool that has nothing left to do. An effect on `phase` rather than a call
@@ -416,11 +453,11 @@ export default function AlgorithmRoom({ node }) {
             </div>
 
             {/* keypad */}
-            <div className="ar-keypad">
+            <div className="ar-keypad" ref={keypadRef}>
               {['1', '2', '3', '4', '5', '6', '7', '8', '9', 'C', '0', '⌫'].map((k) => (
                 <button
                   key={k}
-                  className={`ar-key ${k === 'C' || k === '⌫' ? 'alt' : ''}`}
+                  className={`ar-key ${k === 'C' || k === '⌫' ? 'alt' : ''} ${pressedKey === k ? 'is-pressed' : ''}`}
                   disabled={status === 'ok'}
                   onClick={() => pressKey(k)}
                 >
@@ -626,7 +663,8 @@ export default function AlgorithmRoom({ node }) {
               )
               const evidenceBtn = !solved && (
                 <GateButton gate={profile} className="btn-green btn-lg" onClick={finish}>
-                  {t('rooms.algorithm.equations.logEvidence')}
+                  {/* Challenges mode: there is no evidence to log, only the puzzle to finish. */}
+                  {t(mode === 'challenges' ? 'challenges.finish' : 'rooms.algorithm.equations.logEvidence')}
                 </GateButton>
               )
               const report = (

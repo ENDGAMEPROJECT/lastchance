@@ -1623,5 +1623,117 @@ export default {
     "posttestInTime": "Test · 5:00",
     "posttestTimeoutDescription": "Reiniciar el post-test con el tiempo agotado y retos sin terminar",
     "posttestTimeout": "Test · 0:00"
+  },
+  "challenges": {
+    "pageTitle": "Última oportunidad de escapar - Retos",
+    "eyebrow": "Última oportunidad de escapar ",
+    "title": "Elige un reto",
+    "subtitle": "Seis retos sobre anuncios, estafas y webs fraudulentas. Juégalos en el orden que quieras.",
+    "play": "Jugar",
+    "continue": "Continuar",
+    "playAgain": "Volver a jugar",
+    "completed": "Completado",
+    "progress": "{done}/{total} completados",
+    "hub": "Retos",
+    "howToPlay": "Cómo se juega",
+    "clearedTitle": "¡Reto superado!",
+    "learnedTitle": "Lo que has aprendido",
+    "backToHub": "Volver a los retos →",
+    "finish": "Terminar ✓",
+    "language": "Idioma",
+    "bagTitle": "Tus herramientas",
+    "bagHint": "Algunos retos necesitan una herramienta. Elige la adecuada mientras juegas.",
+    "rooms": {
+      "link-district": {
+        "about": "Los estafadores crean tiendas online falsas con direcciones casi idénticas a las de verdad. Un clic en el enlace equivocado puede costarte dinero o los datos de tu tarjeta. En este reto aprenderás a leer una dirección web como un detective antes de fiarte de ella.",
+        "steps": [
+          "Llegas a un cruce con tres puertas. Cada puerta es un enlace que dice llevarte a una tienda online.",
+          "Abre cada puerta para echar un vistazo a la web y lee su dirección completa, despacio, de principio a fin.",
+          "Solo una puerta lleva a la tienda real. Bloquea los dos enlaces falsos y deja abierta la verdadera.",
+          "Después marca las señales de alarma que delataban a las falsas. Hay tres cruces, y cada uno esconde un truco distinto."
+        ],
+        "summary": "Has bloqueado todas las tiendas falsas y ya sabes comprobar una dirección web antes de fiarte de ella.",
+        "learned": [
+          "Lo que cuenta es el final de la dirección, justo antes de la primera “/”. En “lunawear.com-official.shop” la marca solo está al principio: la web que visitas de verdad es “com-official.shop”.",
+          "https y el candado solo indican que la conexión está cifrada: no demuestran que la web sea honrada. Pero una tienda que usa http:// sin la “s” es una señal de alarma.",
+          "Las letras parecidas (“rn” en vez de “m”), las faltas de ortografía y los finales raros como .xyz o .free son trucos clásicos. Si dudas, escribe tú la dirección de la tienda."
+        ]
+      },
+      "roulette-corridor": {
+        "about": "Muchas tiendas y apps usan ruletas, tiradas y premios sorpresa para que sigas jugando y comprando. Esto se llama gamificación: convertir las compras en un juego. En este reto pondrás a prueba dos ruletas de premios para descubrir si de verdad tienen algo que ver con la suerte.",
+        "steps": [
+          "Hay dos ruletas de premios, una detrás de otra. Lee lo que te promete cada una.",
+          "Gira cada ruleta al menos dos veces y fíjate en los resultados que aparecen a su lado.",
+          "Compáralos: ¿la ruleta cae en casillas distintas o siempre da el mismo resultado?",
+          "Decide si la ruleta está Trucada o No trucada y lee la explicación antes de pasar a la siguiente."
+        ],
+        "summary": "Has puesto a prueba las dos ruletas y has descubierto que ninguna dependía de la suerte.",
+        "learned": [
+          "Las ruletas se pueden programar: una siempre daba un descuento para llevarte a la tienda y la otra nunca daba los grandes premios que mostraba.",
+          "Un pequeño premio o un “casi ganas” están pensados para que te sientas con suerte y sigas girando, jugando y gastando.",
+          "Eso es la gamificación: se usan juegos para que comprar parezca divertido y urgente. Antes de girar, pregúntate quién gana de verdad."
+        ]
+      },
+      "influencer-avenue": {
+        "about": "A menudo, a los influencers les pagan o les regalan productos para que hablen de ellos. Y algunos productos de los anuncios ni siquiera existen: sus fotos están copiadas o hechas con IA. En este reto descubrirás qué publicaciones son en realidad anuncios y comprobarás si los productos son reales.",
+        "steps": [
+          "Parte 1: cada publicación de influencer tiene una nota adhesiva escrita en emojis. Selecciona una publicación, abre tu Mochila y usa la Tarjeta descodificadora de emojis para convertir los emojis en letras.",
+          "La palabra que descifras es la etiqueta de la publicación: PUBLI (le han pagado), REGALO (le han regalado el producto) o COLLAB (lo ha creado junto a la marca). El texto de la publicación también da pistas.",
+          "Parte 2: arrastra cada foto de producto al buscador para hacer una búsqueda inversa de imágenes y mira en qué otros sitios de internet aparece esa imagen.",
+          "Sella cada producto como Contenido engañoso, Generado por IA o Verificado y después confirma tus clasificaciones."
+        ],
+        "summary": "Has encontrado los anuncios escondidos entre las publicaciones de influencers y has comprobado qué productos eran reales.",
+        "learned": [
+          "Si a un influencer le pagan, le regalan productos o trabaja con una marca, la publicación es publicidad, aunque parezca una recomendación personal. Debería estar bien etiquetada.",
+          "La búsqueda inversa de imágenes muestra en qué otros sitios aparece una foto. Cientos de copias baratas o webs de arte con IA son señales de alarma.",
+          "Una foto bonita no demuestra que un producto sea real. Antes de comprar, revisa quién lo vende, las opiniones y el precio."
+        ]
+      },
+      "algorithm-room": {
+        "about": "Te presentamos a {friend}: un adolescente al que le encantan los videojuegos y los aparatos nuevos. Últimamente, cada vez que se conecta, ve el mismo anuncio: la tablet NovaPad X con un 90 % de descuento, “solo hoy”. ¿Casualidad? En este reto entrarás en el ordenador que elige los anuncios y verás, paso a paso, cómo el algoritmo construye un perfil de {friend} hasta que ese anuncio exacto aparece en su pantalla.",
+        "steps": [
+          "La sala de control está cerrada. Abre tu Mochila y lee el Informe de datos sobre {friend}: es un registro de lo que hizo en internet y de lo que dedujo el algoritmo. Los seis números en negrita son el código de la puerta.",
+          "Dentro, el sistema te hace una pregunta sobre tu privacidad. Elijas lo que elijas podrás continuar, pero lee bien la respuesta.",
+          "En el motor de segmentación, completa cada ecuación: arrastra la ficha que falta (la edad de la persona, lo que sigue o lo que le preocupa) para que el perfil explique por qué ve ese anuncio.",
+          "Tras cuatro ecuaciones, el motor muestra el perfil completo de {friend} y por qué el anuncio de la NovaPad X le estaba esperando."
+        ],
+        "summary": "Has visto cómo el algoritmo convirtió la edad, los intereses y las inseguridades de {friend} en un anuncio hecho a medida.",
+        "learned": [
+          "Todo lo que haces en internet (clics, “me gusta”, búsquedas, cuánto tiempo miras algo) se recoge y se usa para crear tu perfil publicitario.",
+          "El algoritmo combina tu edad, lo que sigues y lo que te preocupa para elegir el anuncio en el que es más probable que hagas clic.",
+          "Un anuncio que parece hecho para ti no es casualidad. Pregúntate por qué lo estás viendo y recuerda que “personalizado” significa que se recogen más datos tuyos."
+        ]
+      },
+      "ads-corridor": {
+        "about": "Los anuncios en internet suelen prometer algo increíble: un premio, una prueba gratis, dinero fácil o un aviso de que tu dispositivo está en peligro. La trampa suele esconderse en la letra pequeña, o directamente no se menciona. En este reto sacarás a la luz lo que estos anuncios no te cuentan.",
+        "steps": [
+          "Estás en un pasillo con cuatro carteles de anuncios luminosos. A primera vista, todos parecen ofertas estupendas.",
+          "Abre tu Mochila y usa la Linterna de la Verdad. Espera a que se cargue.",
+          "Pasa el haz de luz despacio por cada cartel para descubrir la verdad que hay detrás del anuncio. En cada uno se ilumina una letra en rojo: apúntala.",
+          "Lee las cuatro letras rojas de izquierda a derecha y escribe el código para abrir la salida."
+        ],
+        "summary": "Has descubierto lo que escondían cuatro anuncios tentadores: costes ocultos, robo de datos y promesas falsas.",
+        "learned": [
+          "Los premios del tipo “¡has ganado!” suelen ser una trampa para conseguir tus datos personales y los de tu tarjeta.",
+          "Una prueba “gratis” puede convertirse en una suscripción de pago que se renueva sola y es difícil de cancelar.",
+          "Los falsos avisos de virus usan el miedo para meterte prisa, y las ofertas para “hacerte rico rápido” son estafas. Los avisos de seguridad reales nunca llegan a través de un anuncio."
+        ]
+      },
+      "persuasion-room": {
+        "about": "Los anuncios no solo te enseñan un producto: usan trucos psicológicos para que lo quieras ya. Cuando sabes ponerle nombre al truco, pierde su poder sobre ti. En este reto identificarás seis técnicas de persuasión clásicas.",
+        "steps": [
+          "En el laboratorio hay seis carteles de anuncios y seis marcos. Cada marco lleva el nombre de una técnica: FOMO, Prueba social, Exageración, Recomendación de influencer, Apelación emocional y Urgencia.",
+          "Lee el titular de cada cartel y arrastra sobre él el marco con el truco que utiliza.",
+          "Cuando un marco es correcto, se rodea una letra del cartel. Consigue las seis.",
+          "Haz clic en el ordenador y escribe como contraseña las seis letras rodeadas, de izquierda a derecha."
+        ],
+        "summary": "Has puesto nombre a los seis trucos que usan los anuncios para persuadirte. Cuando sabes nombrarlos, dejan de funcionar.",
+        "learned": [
+          "El FOMO y la urgencia (“¡solo quedan 3!”, las cuentas atrás) te empujan a decidir rápido, antes de pensarlo.",
+          "La prueba social y las recomendaciones de influencers hacen que confíes en un producto porque mucha gente, o alguien famoso, parece usarlo.",
+          "La exageración y la apelación emocional prometen lo imposible o juegan con tus sentimientos. Para, ponle nombre al truco y decide con calma."
+        ]
+      }
+    }
   }
 }

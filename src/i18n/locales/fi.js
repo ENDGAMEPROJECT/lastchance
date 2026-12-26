@@ -1623,5 +1623,117 @@ export default {
     "posttestInTime": "Testi · 5:00",
     "posttestTimeoutDescription": "Aloita lopputesti uudelleen: aika loppui ennen kaikkien pulmien ratkaisemista",
     "posttestTimeout": "Testi · 0:00"
+  },
+  "challenges": {
+    "pageTitle": "Viimeinen mahdollisuus paeta - Haasteet",
+    "eyebrow": "Viimeinen mahdollisuus paeta ",
+    "title": "Valitse haaste",
+    "subtitle": "Kuusi haastetta mainoksista, huijauksista ja vilpillisistä verkkosivustoista. Pelaa ne missä järjestyksessä haluat.",
+    "play": "Pelaa",
+    "continue": "Jatka",
+    "playAgain": "Pelaa uudelleen",
+    "completed": "Suoritettu",
+    "progress": "{done}/{total} suoritettu",
+    "hub": "Haasteet",
+    "howToPlay": "Näin pelaat",
+    "clearedTitle": "Haaste suoritettu",
+    "learnedTitle": "Mitä opit",
+    "backToHub": "Takaisin haasteisiin →",
+    "finish": "Valmis ✓",
+    "language": "Kieli",
+    "bagTitle": "Työkalusi",
+    "bagHint": "Jotkin haasteet tarvitsevat työkalun. Valitse oikea pelatessasi.",
+    "rooms": {
+      "link-district": {
+        "about": "Huijarit tekevät valeverkkokauppoja, joiden osoitteet näyttävät lähes samoilta kuin oikeiden kauppojen. Yksi klikkaus väärään linkkiin voi viedä rahasi tai korttitietosi. Tässä haasteessa opit lukemaan verkko-osoitteen kuin etsivä, ennen kuin luotat siihen.",
+        "steps": [
+          "Olet risteyksessä, jossa on kolme ovea. Jokainen ovi on linkki, joka väittää vievänsä verkkokauppaan.",
+          "Avaa jokainen ovi ja kurkista sivustolle. Lue koko osoite hitaasti alusta loppuun.",
+          "Vain yksi ovi vie oikeaan kauppaan. Estä kaksi valelinkkiä ja jätä oikea auki.",
+          "Merkitse sitten varoitusmerkit, jotka paljastivat valelinkit. Risteyksiä on kolme, ja jokaisessa on eri temppu."
+        ],
+        "summary": "Estit kaikki valekaupat, ja nyt osaat tarkistaa verkko-osoitteen ennen kuin luotat siihen.",
+        "learned": [
+          "Ratkaisevaa on osoitteen loppu juuri ennen ensimmäistä “/”-merkkiä. Osoitteessa “lunawear.com-official.shop” brändin nimi on vain alussa: todellisuudessa vierailet sivustolla “com-official.shop”.",
+          "https ja lukon kuva tarkoittavat vain, että yhteys on salattu: ne eivät todista, että sivusto on rehellinen. Mutta kauppa, joka käyttää pelkkää http://-osoitetta, on varoitusmerkki.",
+          "Samannäköiset kirjaimet (“rn” eikä “m”), kirjoitusvirheet ja oudot päätteet kuten .xyz tai .free ovat tuttuja temppuja. Jos epäilet, kirjoita kaupan osoite itse."
+        ]
+      },
+      "roulette-corridor": {
+        "about": "Monet kaupat ja sovellukset käyttävät onnenpyöriä, pyöräytyksiä ja yllätyspalkintoja, jotta jatkaisit pelaamista ja ostamista. Tätä kutsutaan pelillistämiseksi: ostoksista tehdään peli. Tässä haasteessa testaat kahta onnenpyörää ja selvität, onko niillä oikeasti mitään tekemistä onnen kanssa.",
+        "steps": [
+          "Edessäsi on kaksi onnenpyörää, toinen toisensa jälkeen. Lue, mitä kumpikin lupaa.",
+          "Pyöräytä kumpaakin pyörää vähintään kahdesti ja katso tuloksia, jotka ilmestyvät sen viereen.",
+          "Vertaa niitä: pysähtyykö pyörä eri kohtiin, vai antaako se aina saman tuloksen?",
+          "Päätä, onko pyörä Manipuloitu vai Ei manipuloitu, ja lue selitys ennen kuin siirryt seuraavaan."
+        ],
+        "summary": "Testasit molemmat pyörät ja huomasit, ettei kumpikaan perustunut onneen.",
+        "learned": [
+          "Onnenpyörät voidaan ohjelmoida: toinen antoi aina alennuksen houkutellakseen sinut kauppaan, eikä toinen koskaan antanut näyttämiään isoja palkintoja.",
+          "Pieni voitto tai “melkein voitit” -tunne on suunniteltu saamaan sinut tuntemaan itsesi onnekkaaksi, jotta jatkaisit pyörittämistä, pelaamista ja rahan käyttämistä.",
+          "Tämä on pelillistämistä: pelien avulla ostamisesta tehdään hauskaa ja kiireellistä. Ennen kuin pyöräytät, mieti, kuka oikeasti voittaa."
+        ]
+      },
+      "influencer-avenue": {
+        "about": "Vaikuttajille maksetaan usein, tai he saavat tuotteita ilmaiseksi, jotta he puhuisivat niistä. Ja jotkin mainosten tuotteet eivät ole edes olemassa: niiden kuvat on kopioitu tai tehty tekoälyllä. Tässä haasteessa paljastat, mitkä julkaisut ovat oikeasti mainoksia, ja tarkistat, ovatko tuotteet aitoja.",
+        "steps": [
+          "Osa 1: jokaisessa vaikuttajan julkaisussa on emojeilla kirjoitettu muistilappu. Valitse julkaisu, avaa Reppusi ja käytä Emojien purkukorttia muuttaaksesi emojit kirjaimiksi.",
+          "Purkamasi sana on julkaisun merkintä: MAKSETTU (hänelle maksettiin), LAHJA (hän sai tuotteen ilmaiseksi) tai YHTEISTYÖ (tehty yhdessä brändin kanssa). Myös kuvateksti antaa vihjeitä.",
+          "Osa 2: vedä jokainen tuotekuva käänteiseen kuvahakuun ja katso, missä muualla verkossa sama kuva näkyy.",
+          "Leimaa jokainen tuote: Harhaanjohtava sisältö, Tekoälyn luoma tai Vahvistettu. Vahvista sitten luokittelut."
+        ],
+        "summary": "Löysit vaikuttajajulkaisujen sekaan piilotetut mainokset ja tarkistit, mitkä tuotteet olivat aitoja.",
+        "learned": [
+          "Jos vaikuttajalle maksetaan, hän saa tuotteita ilmaiseksi tai tekee yhteistyötä brändin kanssa, julkaisu on mainontaa, vaikka se näyttäisi henkilökohtaiselta suositukselta. Se pitäisi merkitä selvästi.",
+          "Käänteinen kuvahaku näyttää, missä muualla kuva esiintyy. Sadat halvat kopiot tai tekoälytaidesivustot ovat varoitusmerkkejä.",
+          "Hieno kuva ei todista, että tuote on aito. Tarkista myyjä, arvostelut ja hinta ennen kuin ostat."
+        ]
+      },
+      "algorithm-room": {
+        "about": "Tässä on {friend}: teini, joka rakastaa pelaamista ja uusia laitteita. Viime aikoina hän on nähnyt verkossa joka kerta saman mainoksen: NovaPad X -tabletti 90 % alennuksella, “vain tänään”. Sattumaa? Tässä haasteessa menet sisälle tietokoneeseen, joka valitsee mainokset, ja näet vaihe vaiheelta, miten algoritmi rakentaa {friend_elative} profiilin, kunnes juuri tuo mainos ilmestyy hänen ruudulleen.",
+        "steps": [
+          "Valvomo on lukossa. Avaa Reppusi ja lue Datakooste {friend_elative}: siinä on loki siitä, mitä hän teki verkossa ja mitä algoritmi päätteli. Kuusi lihavoitua numeroa ovat oven koodi.",
+          "Sisällä järjestelmä kysyy sinulta kysymyksen yksityisyydestäsi. Valitsitpa kumman tahansa, pääset jatkamaan, mutta lue vastaus huolellisesti.",
+          "Kohdennuskoneessa täydennä jokainen yhtälö: vedä puuttuva palikka (ihmisen ikä, mitä hän seuraa tai mikä häntä huolettaa) paikalleen, jotta profiili selittää, miksi hän näkee juuri sen mainoksen.",
+          "Neljän yhtälön jälkeen kone näyttää {friend_genitive} koko profiilin ja sen, miksi NovaPad X -mainos odotti häntä."
+        ],
+        "summary": "Näit, miten algoritmi muutti {friend_genitive} iän, kiinnostuksen kohteet ja epävarmuudet yhdeksi täsmälleen kohdennetuksi mainokseksi.",
+        "learned": [
+          "Kaikki, mitä teet verkossa (klikkaukset, tykkäykset, haut, kuinka kauan katsot jotakin), kerätään ja sitä käytetään mainosprofiilisi rakentamiseen.",
+          "Algoritmi yhdistää ikäsi, seuraamasi tilit ja huolesi valitakseen mainoksen, jota todennäköisimmin klikkaat.",
+          "Sinulle räätälöidyltä tuntuva mainos ei ole sattumaa. Kysy itseltäsi, miksi näet sen, ja muista, että “personoitu” tarkoittaa, että sinusta kerätään enemmän tietoa."
+        ]
+      },
+      "ads-corridor": {
+        "about": "Verkkomainokset lupaavat usein jotain uskomatonta: palkinnon, ilmaisen kokeilun, helppoa rahaa tai varoituksen, että laitteesi on vaarassa. Juoni on yleensä piilotettu pikkutekstiin, tai sitä ei mainita lainkaan. Tässä haasteessa tuot valoon sen, mitä nämä mainokset jättävät kertomatta.",
+        "steps": [
+          "Olet käytävällä, jossa on neljä hehkuvaa mainosjulistetta. Ensisilmäyksellä ne kaikki näyttävät loistavilta tarjouksilta.",
+          "Avaa Reppusi ja käytä Totuuslamppua. Odota, että se latautuu.",
+          "Liikuta valokeilaa hitaasti jokaisen julisteen yli paljastaaksesi totuuden mainoksen takana. Jokaisessa syttyy punaisena yksi kirjain: kirjoita se muistiin.",
+          "Lue neljä punaista kirjainta vasemmalta oikealle ja kirjoita koodi avataksesi uloskäynnin."
+        ],
+        "summary": "Paljastit, mitä neljä houkuttelevaa mainosta piilotti: piilokuluja, tietojen kalastelua ja valheellisia lupauksia.",
+        "learned": [
+          "“Olet voittanut!” -palkinnot ovat usein ansa, jolla kalastellaan henkilö- ja korttitietojasi.",
+          "“Ilmainen” kokeilu voi muuttua maksulliseksi tilaukseksi, joka uusiutuu automaattisesti ja jota on vaikea perua.",
+          "Valevirushälytykset hoputtavat sinua pelon avulla, ja “rikastu nopeasti” -tarjoukset ovat huijauksia. Oikeat tietoturvavaroitukset eivät koskaan tule mainoksen kautta."
+        ]
+      },
+      "persuasion-room": {
+        "about": "Mainokset eivät vain näytä tuotetta: ne käyttävät psykologisia temppuja, jotta haluaisit sen heti. Kun osaat nimetä tempun, se menettää valtansa sinuun. Tässä haasteessa tunnistat kuusi klassista suostuttelutekniikkaa.",
+        "steps": [
+          "Laboratoriossa on kuusi mainosjulistetta ja kuusi kehystä. Jokaisessa kehyksessä on tekniikan nimi: FOMO, Sosiaalinen todiste, Liioittelu, Vaikuttajan suositus, Tunteisiin vetoaminen ja Kiire.",
+          "Lue jokaisen julisteen otsikko ja vedä sen päälle kehys, jossa on julisteen käyttämä temppu.",
+          "Kun kehys on oikein, julisteesta ympyröidään yksi kirjain. Kerää kaikki kuusi.",
+          "Napsauta tietokonetta ja kirjoita salasanaksi kuusi ympyröityä kirjainta vasemmalta oikealle."
+        ],
+        "summary": "Nimesit kuusi temppua, joilla mainokset suostuttelevat sinua. Kun osaat nimetä ne, ne lakkaavat toimimasta.",
+        "learned": [
+          "FOMO ja kiire (“vain 3 jäljellä!”, lähtölaskennat) saavat sinut päättämään nopeasti, ennen kuin ehdit ajatella.",
+          "Sosiaalinen todiste ja vaikuttajien suositukset saavat sinut luottamaan tuotteeseen, koska moni ihminen tai joku kuuluisa näyttää käyttävän sitä.",
+          "Liioittelu ja tunteisiin vetoaminen lupaavat mahdottomia tai leikkivät tunteillasi. Pysähdy, nimeä temppu ja päätä rauhassa."
+        ]
+      }
+    }
   }
 }

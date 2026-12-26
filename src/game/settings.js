@@ -1,3 +1,5 @@
+import { READING_WAITS } from './readingWait.js'
+
 /* ============================================================
    GAME SETTINGS — tweak how the game looks and plays here.
    This is intentionally a plain, well-commented config object so
@@ -67,8 +69,13 @@ export const settings = {
      lower `holdMs` only if lines are sitting there too long after finishing.
 
      `chatMs` is the chat bubbles, which have always run faster because the
-     messages are short and the speaker is "typing" at you. */
-  typewriter: { letterMs: 25, holdMs: 1500, chatMs: 12 },
+     messages are short and the speaker is "typing" at you.
+
+     Because `holdMs` IS the reading buffer, it is what the reading-wait
+     experiment turns off on a no-wait day (readingWait.js). The typing speed
+     is left alone: a line cannot be read before it has been typed, so
+     shortening that would cut into reading rather than into waiting. */
+  typewriter: { letterMs: 25, holdMs: READING_WAITS ? 1500 : 0, chatMs: 12 },
 
   /* The portal trip (school ⇄ Physical Internet).
      video: true = play the tunnel video (PortalTunnel); the trip then lasts

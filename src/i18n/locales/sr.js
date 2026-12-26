@@ -1623,5 +1623,117 @@ export default {
     "posttestInTime": "Test · 5:00",
     "posttestTimeoutDescription": "Ponovo pokreni završni test nakon isteka vremena, sa nerešenim zagonetkama",
     "posttestTimeout": "Test · 0:00"
+  },
+  "challenges": {
+    "pageTitle": "Poslednja šansa za bekstvo - Izazovi",
+    "eyebrow": "Poslednja šansa za bekstvo ",
+    "title": "Izaberi izazov",
+    "subtitle": "Šest izazova o oglasima, prevarama i lažnim sajtovima. Igraj ih kojim god redom želiš.",
+    "play": "Igraj",
+    "continue": "Nastavi",
+    "playAgain": "Igraj ponovo",
+    "completed": "Završeno",
+    "progress": "{done}/{total} završeno",
+    "hub": "Izazovi",
+    "howToPlay": "Kako se igra",
+    "clearedTitle": "Izazov završen",
+    "learnedTitle": "Ono što si naučio/la",
+    "backToHub": "Nazad na izazove →",
+    "finish": "Završi ✓",
+    "language": "Jezik",
+    "bagTitle": "Tvoji alati",
+    "bagHint": "Nekim izazovima je potreban alat. Izaberi pravi dok igraš.",
+    "rooms": {
+      "link-district": {
+        "about": "Prevaranti prave lažne internet prodavnice sa adresama koje izgledaju skoro isto kao prave. Jedan klik na pogrešan link može da te košta novca ili podataka sa kartice. U ovom izazovu naučićeš da čitaš veb-adresu kao detektiv pre nego što joj poveruješ.",
+        "steps": [
+          "Nalaziš se na raskrsnici sa troje vrata. Svaka vrata su link koji tvrdi da vodi do internet prodavnice.",
+          "Otvori svaka vrata da zaviriš u sajt i pročitaj celu adresu, polako, od početka do kraja.",
+          "Samo jedna vrata vode do prave prodavnice. Blokiraj dva lažna linka, a prava vrata ostavi otvorena.",
+          "Zatim označi znakove upozorenja koji su otkrili lažne linkove. Postoje tri raskrsnice i svaka krije drugačiji trik."
+        ],
+        "summary": "Sve lažne prodavnice su blokirane i sada znaš kako da proveriš veb-adresu pre nego što joj poveruješ.",
+        "learned": [
+          "Važan je kraj adrese, tačno pre prve “/”. U adresi “lunawear.com-official.shop” ime brenda je samo na početku: sajt koji zaista posećuješ je “com-official.shop”.",
+          "https i katanac znače samo da je veza šifrovana: ne dokazuju da je sajt pošten. Ali prodavnica koja koristi običan http:// je znak upozorenja.",
+          "Slova koja liče jedna na druga (“rn” umesto “m”), pravopisne greške i čudni nastavci kao .xyz ili .free su poznati trikovi. Ako sumnjaš, ukucaj adresu prodavnice ručno."
+        ]
+      },
+      "roulette-corridor": {
+        "about": "Mnoge prodavnice i aplikacije koriste točkove sa nagradama, okretanja i nagrade iznenađenja da bi te navele da nastaviš da igraš i kupuješ. To se zove gejmifikacija: kupovina se pretvara u igru. U ovom izazovu testiraćeš dva točka sa nagradama da otkriješ da li oni zaista imaju veze sa srećom.",
+        "steps": [
+          "Čekaju te dva točka sa nagradama, jedan za drugim. Pročitaj šta ti svaki od njih obećava.",
+          "Zavrti svaki točak bar dva puta i pogledaj rezultate koji se pojavljuju pored njega.",
+          "Uporedi ih: da li se točak zaustavlja na različitim poljima ili uvek daje isti rezultat?",
+          "Odluči da li je točak Namešten ili Nije namešten, pa pročitaj objašnjenje pre nego što pređeš na sledeći."
+        ],
+        "summary": "Oba točka su prošla tvoju proveru: nijedan nije zavisio od sreće.",
+        "learned": [
+          "Točkovi sa nagradama mogu da se programiraju: jedan je uvek davao popust da te odvede u prodavnicu, a drugi nikad nije davao velike nagrade koje je prikazivao.",
+          "Mala nagrada ili osećaj da je pobeda bila “za dlaku” smišljeni su da se osećaš srećno, pa da nastaviš da vrtiš, igraš i trošiš.",
+          "To je gejmifikacija: igre se koriste da bi kupovina delovala zabavno i hitno. Pre nego što zavrtiš, zapitaj se ko zaista dobija."
+        ]
+      },
+      "influencer-avenue": {
+        "about": "Influenseri često dobijaju novac ili besplatne proizvode da bi pričali o njima. A neki proizvodi iz oglasa uopšte ne postoje: njihove fotografije su kopirane ili napravljene veštačkom inteligencijom. U ovom izazovu otkrićeš koje objave su zapravo reklame i proverićeš da li su proizvodi pravi.",
+        "steps": [
+          "Prvi deo: svaka objava influensera ima papirić napisan emodžijima. Izaberi objavu, otvori Torbu i iskoristi Karticu za dekodiranje emodžija da pretvoriš emodžije u slova.",
+          "Reč koju dešifruješ je oznaka objave: PLAĆENO (influenser je plaćen), GIFTED (proizvod je dobijen besplatno) ili SARADNJA (napravljeno zajedno sa brendom). Opis objave takođe daje tragove.",
+          "Drugi deo: prevuci svaku fotografiju proizvoda u obrnutu pretragu slike i pogledaj gde se još ta slika pojavljuje na internetu.",
+          "Udari pečat na svaki proizvod: Obmanjujući sadržaj, Generisano veštačkom inteligencijom ili Verifikovano. Zatim potvrdi klasifikacije."
+        ],
+        "summary": "Sada umeš da prepoznaš reklame skrivene među objavama influensera i da proveriš da li je proizvod pravi.",
+        "learned": [
+          "Ako je influenser plaćen, dobija besplatne proizvode ili sarađuje sa brendom, objava je reklama, čak i kada izgleda kao lična preporuka. Trebalo bi da bude jasno označena.",
+          "Obrnuta pretraga slike pokazuje gde se još neka fotografija pojavljuje. Stotine jeftinih kopija ili sajtovi sa slikama napravljenim veštačkom inteligencijom su znaci upozorenja.",
+          "Lepa fotografija ne dokazuje da je proizvod pravi. Pre kupovine proveri prodavca, recenzije i cenu."
+        ]
+      },
+      "algorithm-room": {
+        "about": "Upoznaj {friend_accusative}: tinejdžera koji obožava video-igre i nove uređaje. U poslednje vreme, svaki put kada je na internetu, vidi isti oglas: tablet NovaPad X sa popustom od 90%, “samo danas”. Slučajnost? U ovom izazovu ući ćeš u računar koji bira oglase i videćeš, korak po korak, kako algoritam pravi profil {friend_genitive} sve dok mu se baš taj oglas ne pojavi na ekranu.",
+        "steps": [
+          "Kontrolna soba je zaključana. Otvori Torbu i pročitaj Izveštaj o podacima za {friend_accusative}: to je zapis o tome šta je radio na internetu i šta je algoritam iz toga zaključio. Šest podebljanih brojeva čine šifru za vrata.",
+          "Unutra će te sistem pitati nešto o tvojoj privatnosti. Šta god da izabereš, moći ćeš da nastaviš, ali pažljivo pročitaj odgovor.",
+          "U mašini za targetiranje dopuni svaku jednačinu: prevuci pločicu koja nedostaje (godine osobe, šta prati ili šta je brine) tako da profil objasni zašto ta osoba vidi baš taj oglas.",
+          "Posle četiri jednačine, mašina prikazuje kompletan profil {friend_genitive} i razlog zašto ga je oglas za NovaPad X čekao."
+        ],
+        "summary": "Sada znaš kako je algoritam od godina, interesovanja i nesigurnosti {friend_genitive} napravio jedan savršeno ciljan oglas.",
+        "learned": [
+          "Sve što radiš na internetu (klikovi, lajkovi, pretrage, koliko dugo nešto gledaš) prikuplja se i koristi za pravljenje tvog reklamnog profila.",
+          "Algoritam kombinuje tvoje godine, ono što pratiš i ono što te brine da bi izabrao oglas na koji ćeš najverovatnije kliknuti.",
+          "Oglas koji izgleda kao da je napravljen baš za tebe nije slučajnost. Zapitaj se zašto ga vidiš i zapamti da “personalizovano” znači da se o tebi prikuplja više podataka."
+        ]
+      },
+      "ads-corridor": {
+        "about": "Oglasi na internetu često obećavaju nešto neverovatno: nagradu, besplatnu probu, laku zaradu ili upozorenje da ti je uređaj u opasnosti. Caka je obično skrivena u sitnim slovima ili se uopšte ne pominje. U ovom izazovu izvući ćeš na svetlo ono što ti ovi oglasi ne govore.",
+        "steps": [
+          "Nalaziš se u koridoru sa četiri svetleća reklamna plakata. Na prvi pogled, svi izgledaju kao odlične ponude.",
+          "Otvori Torbu i iskoristi Lampu istine. Sačekaj da se napuni.",
+          "Polako prelazi snopom svetlosti preko svakog plakata da otkriješ istinu iza oglasa. Na svakom se crveno osvetli jedno slovo: zapiši ga.",
+          "Pročitaj četiri crvena slova sleva nadesno i ukucaj šifru da otvoriš izlaz."
+        ],
+        "summary": "Sada znaš šta su skrivala četiri primamljiva oglasa: skrivene troškove, krađu podataka i lažna obećanja.",
+        "learned": [
+          "Lažne nagrade (“Čestitamo, osvojili ste!”) često su zamka da se dođe do tvojih ličnih podataka i podataka sa kartice.",
+          "“Besplatna” proba može da se pretvori u plaćenu pretplatu koja se sama obnavlja i koju je teško otkazati.",
+          "Lažna upozorenja o virusima koriste strah da te požure, a ponude za “brzo bogaćenje” su prevare. Prava bezbednosna upozorenja nikad ne stižu preko oglasa."
+        ]
+      },
+      "persuasion-room": {
+        "about": "Oglasi ti ne pokazuju samo proizvod: koriste psihološke trikove da bi u tebi probudili želju da ga kupiš odmah. Kada umeš da imenuješ trik, on gubi moć nad tobom. U ovom izazovu prepoznaćeš šest klasičnih tehnika ubeđivanja.",
+        "steps": [
+          "U laboratoriji se nalazi šest reklamnih plakata i šest ramova. Na svakom ramu piše ime jedne tehnike: FOMO, Društveni dokaz, Preuveličavanje, Preporuka influensera, Apelovanje na emocije i Osećaj hitnosti.",
+          "Pročitaj naslov svakog plakata i prevuci na njega ram sa trikom koji koristi.",
+          "Kada je ram tačan, jedno slovo na plakatu se zaokruži. Sakupi svih šest.",
+          "Klikni na računar i kao lozinku ukucaj šest zaokruženih slova, sleva nadesno."
+        ],
+        "summary": "Sada umeš da imenuješ šest trikova kojima te oglasi ubeđuju. Kada znaš njihova imena, prestaju da deluju.",
+        "learned": [
+          "FOMO i osećaj hitnosti (“ostalo je još samo 3!”, odbrojavanja) teraju te da odlučiš brzo, pre nego što razmisliš.",
+          "Društveni dokaz i preporuke influensera navode te da veruješ proizvodu jer izgleda da ga koristi mnogo ljudi ili neko poznat.",
+          "Preuveličavanje i apelovanje na emocije obećavaju nemoguće ili se poigravaju tvojim osećanjima. Zastani, imenuj trik i odluči smireno."
+        ]
+      }
+    }
   }
 }

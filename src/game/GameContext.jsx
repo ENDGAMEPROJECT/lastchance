@@ -18,7 +18,9 @@ import { saveRun, loadRun, clearRun, clearRoomState } from './session.js'
 import { playSound, preloadSound, playLoopFor } from './sound.js'
 import { track, OBJ, once, resetOnce, markRoomStart, roomDuration } from './xapi.js'
 
-const GameContext = createContext(null)
+/* Exported for the challenges mode (ChallengesContext.jsx), which gives the
+   same rooms, RoomFrame and useGame() its own, smaller session. */
+export const GameContext = createContext(null)
 
 /* Which district hands over each tool, so a `collected` statement is filed
    under the room that awarded it (matching the xAPI sheet). */
