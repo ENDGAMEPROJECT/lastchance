@@ -136,9 +136,13 @@ one pupil and not the next would be noise in the data and confusion in the room
 — and over a term the two arms land on roughly equal numbers of groups.
 
 `?forcewait=1` always waits and `?forcewait=0` never does, whatever the date,
-for showing both in one sitting. Every run records which arm it was in as the
-xAPI extension `ext/readingWaits` — `on`, `off`, `forced-on` or `forced-off` —
-so demonstration runs can be left out of the comparison.
+for showing both in one sitting. [Debug mode](#debug-mode) never waits either;
+`?forcewait=1` overrides that, so the waits themselves can still be debugged.
+
+Every run records which arm it was in as the xAPI extension `ext/readingWaits` —
+`on` or `off` when the calendar chose, `forced-on` or `forced-off` when a person
+did, by parameter or by debug — so demonstration runs can be left out of the
+comparison and never counted as a day's own data.
 
 Only the *waiting* is switched off. Lines still type at their normal speed: a
 line cannot be read before it has been typed, so shortening that would cut into

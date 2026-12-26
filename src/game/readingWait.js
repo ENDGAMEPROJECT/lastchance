@@ -16,17 +16,30 @@
 
    `?forcewait=1` always waits and `?forcewait=0` never does, whatever the
    date: for showing both in one sitting, and for tests that cannot spend the
-   wait. A forced run says so in its xAPI (see xapi.js), so it can be left
-   out of the comparison.
+   wait. Debug mode never waits either — nobody opens `?debug` to sit through
+   a reading gate — but `?forcewait` still wins, so the waits can be debugged
+   as well. All three say so in their xAPI (see xapi.js), so a run a person
+   steered is never counted as one the calendar chose.
 
    Decided ONCE, at load. A run that changed arm halfway would belong to
    neither.
    ============================================================ */
 
-const forced = (() => {
+const params = (() => {
   if (typeof window === 'undefined') return null
+  try { return new URLSearchParams(window.location.search) } catch { return null }
+})()
+
+/* Debug mode, read here rather than imported: settings.js imports THIS file
+   for the typewriter's hold, so importing DEBUG back would be a cycle. Kept
+   in step with settings.js by hand — the same three ways in. */
+const DEBUG = (import.meta.env && import.meta.env.VITE_DEBUG === 'true')
+  || (params ? params.has('debug') || !!params.get('screen') : false)
+
+const forced = (() => {
+  if (params === null) return null
   try {
-    const raw = new URLSearchParams(window.location.search).get('forcewait')
+    const raw = params.get('forcewait')
     if (raw === null) return null
     const value = raw.trim().toLowerCase()
     if (['1', 'true', 'yes', 'on'].includes(value)) return true
@@ -40,11 +53,13 @@ const forced = (() => {
 /* The local date, not UTC: a class is in the day it is actually living. */
 const dayOfMonth = new Date().getDate()
 
-/** True when this page load holds its feedback; false when it does not. */
-export const READING_WAITS = forced ?? dayOfMonth % 2 === 0
+/** True when this page load holds its feedback; false when it does not.
+    The parameter wins, then debug, then the calendar. */
+export const READING_WAITS = forced ?? (DEBUG ? false : dayOfMonth % 2 === 0)
 
-/** 'on' | 'off' | 'forced-on' | 'forced-off' — what the LRS records, so a
-    forced run can be told from one the calendar chose. */
-export const READING_WAITS_ARM = forced === null
+/** 'on' | 'off' | 'forced-on' | 'forced-off' — what the LRS records. The
+    forced pair covers both ways a person can decide it, the parameter and
+    debug mode, so neither is mistaken for a run the calendar chose. */
+export const READING_WAITS_ARM = (forced === null && !DEBUG)
   ? (READING_WAITS ? 'on' : 'off')
   : (READING_WAITS ? 'forced-on' : 'forced-off')
