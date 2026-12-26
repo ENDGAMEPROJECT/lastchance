@@ -21,9 +21,16 @@
    as well. All three say so in their xAPI (see xapi.js), so a run a person
    steered is never counted as one the calendar chose.
 
-   Decided ONCE, at load. A run that changed arm halfway would belong to
-   neither.
+   Decided ONCE, and then kept: the first load of a tab writes its arm to
+   sessionStorage and every later load in that tab reads it back. Without
+   that, a run started at 23:58 and refreshed at 00:01 would change arm
+   mid-game and belong to neither — and the room is played in the evening
+   often enough for that to be real. The pin expires with the tab, like the
+   run and the actor it belongs to (session.js, xapi.js), so the next class
+   on a shared machine gets its own day's arm.
    ============================================================ */
+
+import { IS_CHALLENGES } from './mode.js'
 
 const params = (() => {
   if (typeof window === 'undefined') return null
@@ -53,13 +60,38 @@ const forced = (() => {
 /* The local date, not UTC: a class is in the day it is actually living. */
 const dayOfMonth = new Date().getDate()
 
-/** True when this page load holds its feedback; false when it does not.
-    The parameter wins, then debug, then the calendar. */
-export const READING_WAITS = forced ?? (DEBUG ? false : dayOfMonth % 2 === 0)
+/* The arm this tab already started on, if it has. The whole label is stored,
+   not just on/off, so a reload that drops `?forcewait` still reports the run
+   as one a person steered rather than as the day's own data. Separate per
+   mode, like every other key, so a challenge opened beside a run does not
+   inherit it. */
+const PIN_KEY = IS_CHALLENGES ? 'er3:challenges:readingWaits' : 'er3:readingWaits'
+const ARMS = ['on', 'off', 'forced-on', 'forced-off']
 
-/** 'on' | 'off' | 'forced-on' | 'forced-off' — what the LRS records. The
-    forced pair covers both ways a person can decide it, the parameter and
-    debug mode, so neither is mistaken for a run the calendar chose. */
-export const READING_WAITS_ARM = (forced === null && !DEBUG)
-  ? (READING_WAITS ? 'on' : 'off')
-  : (READING_WAITS ? 'forced-on' : 'forced-off')
+const pinnedArm = (() => {
+  if (DEBUG) return null // a debug run neither reads the pin nor writes one
+  try {
+    const raw = sessionStorage.getItem(PIN_KEY)
+    return ARMS.includes(raw) ? raw : null
+  } catch { return null } // private mode, quota: fall back to the date
+})()
+
+/** 'on' | 'off' | 'forced-on' | 'forced-off' — what the LRS records, and what
+    decides the waits below. The parameter wins, then debug, then what this tab
+    started on, then the calendar. The forced pair covers both ways a person can
+    decide it, the parameter and debug mode, so neither is ever mistaken for a
+    run the calendar chose. */
+export const READING_WAITS_ARM = forced !== null
+  ? (forced ? 'forced-on' : 'forced-off')
+  : DEBUG
+    ? 'forced-off'
+    : pinnedArm ?? (dayOfMonth % 2 === 0 ? 'on' : 'off')
+
+/** True when this page load holds its feedback; false when it does not. */
+export const READING_WAITS = READING_WAITS_ARM === 'on' || READING_WAITS_ARM === 'forced-on'
+
+/* Remember it for the rest of the tab, so midnight cannot move the ground
+   under a run. Not for debug: that is a developer reloading, not a run. */
+if (!DEBUG) {
+  try { sessionStorage.setItem(PIN_KEY, READING_WAITS_ARM) } catch { /* ignore */ }
+}

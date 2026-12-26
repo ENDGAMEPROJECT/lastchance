@@ -5,7 +5,9 @@
 
 import { parseChallengesPath, challengesPath } from './challengeRoutes.js'
 
-const BASE = import.meta.env.BASE_URL
+/* `?.` and a fallback: the checking scripts import this file under plain Node,
+   where there is no import.meta.env to read. */
+const BASE = import.meta.env?.BASE_URL || '/'
 
 const route = typeof window !== 'undefined'
   ? parseChallengesPath(window.location.pathname, BASE)

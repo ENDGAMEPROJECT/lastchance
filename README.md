@@ -135,6 +135,12 @@ By day rather than by player: a class shares a lesson, so a room that waited for
 one pupil and not the next would be noise in the data and confusion in the room
 — and over a term the two arms land on roughly equal numbers of groups.
 
+The arm is decided on a tab's first load and then kept in `sessionStorage` for
+as long as that tab lives, so a run started at 23:58 and refreshed at 00:01
+finishes in the arm it began in rather than belonging to neither. It expires
+with the tab, like the saved run and the actor, so the next class on a shared
+machine gets its own day's arm.
+
 `?forcewait=1` always waits and `?forcewait=0` never does, whatever the date,
 for showing both in one sitting. [Debug mode](#debug-mode) never waits either;
 `?forcewait=1` overrides that, so the waits themselves can still be debugged.
