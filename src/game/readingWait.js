@@ -14,8 +14,15 @@
    and confusion in the room — and because over a term the two arms land on
    roughly equal numbers of groups.
 
+   A room can opt out of the experiment altogether: room.json `readingWaits`
+   is 'byDay' (the default, as above), 'always' or 'never'. A teacher who knows
+   their lesson has twenty minutes, or who is running the room with a class that
+   needs the time to read, should not be handed whichever arm the calendar
+   happens to be on — and those runs say so in their xAPI, so they are never
+   counted as the day's own data.
+
    `?forcewait=1` always waits and `?forcewait=0` never does, whatever the
-   date: for showing both in one sitting, and for tests that cannot spend the
+   date or the room: for showing both in one sitting, and for tests that cannot spend the
    wait. Debug mode never waits either — nobody opens `?debug` to sit through
    a reading gate — but `?forcewait` still wins, so the waits can be debugged
    as well. All three say so in their xAPI (see xapi.js), so a run a person
@@ -31,6 +38,7 @@
    ============================================================ */
 
 import { IS_CHALLENGES } from './mode.js'
+import { roomSetting } from '../content/external.js'
 
 const params = (() => {
   if (typeof window === 'undefined') return null
@@ -66,7 +74,16 @@ const dayOfMonth = new Date().getDate()
    mode, like every other key, so a challenge opened beside a run does not
    inherit it. */
 const PIN_KEY = IS_CHALLENGES ? 'er3:challenges:readingWaits' : 'er3:readingWaits'
-const ARMS = ['on', 'off', 'forced-on', 'forced-off']
+const ARMS = ['on', 'off', 'forced-on', 'forced-off', 'room-on', 'room-off']
+
+/* What the room itself asks for, if anything. Read lazily like every other
+   room setting: the bundle lands after this module is evaluated. */
+const roomArm = () => {
+  const asked = String(roomSetting('readingWaits', 'byDay') || 'byDay').trim().toLowerCase()
+  if (['always', 'on', 'true', '1'].includes(asked)) return 'room-on'
+  if (['never', 'off', 'false', '0'].includes(asked)) return 'room-off'
+  return null // 'byDay', or anything unrecognised: the calendar decides
+}
 
 const pinnedArm = (() => {
   if (DEBUG) return null // a debug run neither reads the pin nor writes one
@@ -76,18 +93,20 @@ const pinnedArm = (() => {
   } catch { return null } // private mode, quota: fall back to the date
 })()
 
-/** 'on' | 'off' | 'forced-on' | 'forced-off' — what the LRS records, and what
-    decides the waits below. The parameter wins, then debug, then what this tab
-    started on, then the calendar. The forced pair covers both ways a person can
-    decide it, the parameter and debug mode, so neither is ever mistaken for a
-    run the calendar chose.
+/** What the LRS records, and what decides the waits below:
 
-    Worked out on FIRST USE rather than when this module is evaluated, and then
-    kept: a room served with a content bundle can carry its own answer to this,
-    and a bundle is read before the first render but after every module has been
-    evaluated. Resolving it eagerly also crashed anything that reads this
-    engine's settings.js with the imports stripped — which is how the authoring
-    tool builds its room templates. */
+      'on' | 'off'                 the calendar chose, and this run counts
+      'forced-on' | 'forced-off'   a person chose, by parameter or debug mode
+      'room-on' | 'room-off'       the room itself asks for it, every run
+
+    In that order of precedence, with the tab's own pin between debug and the
+    room — so only 'on' and 'off' are ever a day's own data.
+
+    Worked out on FIRST USE, not when this module is evaluated: the room's own
+    setting lives in a content bundle, which is read before the first render but
+    after every module has been evaluated. Resolved eagerly, a room asking to
+    always wait (or never) would be read before its bundle existed and silently
+    ignored. Kept once worked out, so a run cannot change arm halfway. */
 let arm = null
 export function readingWaitsArm() {
   if (arm) return arm
@@ -95,7 +114,7 @@ export function readingWaitsArm() {
     ? (forced ? 'forced-on' : 'forced-off')
     : DEBUG
       ? 'forced-off'
-      : pinnedArm ?? (dayOfMonth % 2 === 0 ? 'on' : 'off')
+      : pinnedArm ?? roomArm() ?? (dayOfMonth % 2 === 0 ? 'on' : 'off')
   /* Remember it for the rest of the tab, so midnight cannot move the ground
      under a run. Not for debug: that is a developer reloading, not a run. */
   if (!DEBUG) {
@@ -107,5 +126,5 @@ export function readingWaitsArm() {
 /** True when this page load holds its feedback; false when it does not. */
 export function readingWaits() {
   const value = readingWaitsArm()
-  return value === 'on' || value === 'forced-on'
+  return value === 'on' || value.endsWith('-on')
 }

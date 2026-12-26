@@ -5,7 +5,7 @@
    ============================================================ */
 
 import { settings } from './settings.js'
-import { externalCodes } from '../content/external.js'
+import { externalCodes, roomSetting } from '../content/external.js'
 
 /* Same value as the countdown, so the story text always matches the timer.
    A function because a content bundle can change the countdown and it arrives
@@ -108,6 +108,50 @@ export const CHALLENGE_ART = {
 }
 
 /* Reward / inventory items (added as puzzles are solved). */
+/* ---- Which districts this room actually has ----
+
+   A room may be shorter than the whole route: a content bundle can name the
+   districts it keeps (room.json `puzzles`), for a lesson that has no time for
+   six. Anything unrecognised is ignored and the full route is played, because a
+   typo in a room file must not silently cut a district.
+
+   Always in catalogue order, never in the order they were listed: the order
+   above is the journey the map draws and the story assumes.
+
+   A function, not a constant: the bundle lands before the first render but
+   after this module is evaluated (see gameMinutes). Everything that walks the
+   route — the map, the progression, the hints, the challenges panel — reads it
+   from the game context, which calls this once per render. */
+export function nodes() {
+  const chosen = roomSetting('puzzles', null)
+  if (!Array.isArray(chosen) || !chosen.length) return NODES
+  const wanted = new Set(chosen)
+  const kept = NODES.filter((node) => wanted.has(node.id))
+  return kept.length ? kept : NODES
+}
+
+/* Each of these districts hands over a tool that a later one needs: the Emoji
+   Decoding Card reads Influencer Avenue's sticky notes, the Data Report's
+   digits open the Algorithm Control Room, and the Truth Flashlight reveals the
+   fine print behind the Ads Corridor's posters. A room that leaves a district
+   out therefore has to start with its tool already in the bag — otherwise the
+   districts that follow it cannot be solved at all. */
+export const TOOL_FROM_NODE = {
+  emojiCard: 'link-district',
+  dataReport: 'influencer-avenue',
+  truthLight: 'algorithm-room',
+}
+
+/* The tools a run begins with: none in the whole route, one per district the
+   room leaves out. */
+export function startingItems() {
+  const present = new Set(nodes().map((node) => node.id))
+  return Object.entries(TOOL_FROM_NODE)
+    .filter(([, nodeId]) => !present.has(nodeId))
+    .map(([itemId]) => ITEMS[itemId])
+    .filter(Boolean)
+}
+
 export const ITEMS = {
   emojiCard: {
     id: 'emojiCard',

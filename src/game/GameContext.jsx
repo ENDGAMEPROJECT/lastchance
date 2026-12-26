@@ -12,7 +12,7 @@ import { getNarrative } from './characters.js'
 import { NarrativeContext } from './NarrativeContext.jsx'
 import { useI18n } from '../i18n/index.jsx'
 import dictionaries from '../i18n/dictionaries.js'
-import { NODES, gameMinutes, ITEMS } from './gameData.js'
+import { nodes, gameMinutes, ITEMS, startingItems } from './gameData.js'
 import { DEBUG, DEBUG_SCREEN, DEBUG_POSTTEST_SCENARIO, DEBUG_CHARACTER } from './settings.js'
 import { saveRun, loadRun, clearRun, clearRoomState } from './session.js'
 import { playSound, preloadSound, playLoopFor } from './sound.js'
@@ -38,7 +38,7 @@ const startSeconds = () => gameMinutes() * 60
 
 function initialProgress() {
   const p = {}
-  NODES.forEach((n, i) => {
+  nodes().forEach((n, i) => {
     // Debug mode unlocks every district so any puzzle can be opened directly.
     p[n.id] = DEBUG || i === 0 ? 'available' : 'locked'
   })
@@ -60,7 +60,7 @@ function debugPosttestState(state, scenario) {
     reviewNodeId: null,
     roomStarted: false,
     hintStep: null,
-    progress: Object.fromEntries(NODES.map((node, i) => [
+    progress: Object.fromEntries(nodes().map((node, i) => [
       node.id, !timedOut || i < 2 ? 'done' : i === 2 ? 'available' : 'locked',
     ])),
     inventory: timedOut ? [ITEMS.emojiCard] : Object.values(ITEMS),
@@ -82,8 +82,16 @@ const baseInitialState = {
   reviewNodeId: null,
   roomStarted: false,
   hintStep: null,
-  progress: initialProgress(),
-  inventory: DEBUG ? Object.values(ITEMS) : [], // Item[]; debug starts with every tool.
+  /* Getters, for the same reason as timeLeft below: this object is built when
+     the module is evaluated, which is BEFORE a content bundle has been read —
+     and a bundle decides which districts the room has. Resolved at import they
+     would describe the full route in a room that only has three of it. */
+  get progress() { return initialProgress() },
+  /* Item[]. A run normally earns every tool as it goes; a room that leaves a
+     district out starts with the tool that district would have handed over, or
+     the districts after it could not be solved (gameData startingItems).
+     Debug starts with the lot. */
+  get inventory() { return DEBUG ? Object.values(ITEMS) : startingItems() },
   evidence: [], // { id, label } collected clues to use on Max
   /* A getter for the same reason, since this object is built at import time;
      spreading it (RESET, the debug post-test state) resolves it to a number. */
@@ -178,7 +186,7 @@ export function reducer(state, action) {
       action.evidence.forEach((e) => { if (!evidence.some((x) => x.id === e.id)) evidence.push(e) })
       return {
         ...state,
-        progress: Object.fromEntries(NODES.map((n) => [n.id, 'done'])),
+        progress: Object.fromEntries(nodes().map((n) => [n.id, 'done'])),
         evidence,
         inventory: Object.values(ITEMS),
       }
@@ -221,12 +229,13 @@ export function reducer(state, action) {
 
     case 'COMPLETE_NODE': {
       if (state.timedOut || ['posttest', 'win', 'lose'].includes(state.screen)) return state
-      const idx = NODES.findIndex((n) => n.id === action.id)
+      const route = nodes()
+      const idx = route.findIndex((n) => n.id === action.id)
       if (idx === -1) return state
       const progress = { ...state.progress, [action.id]: 'done' }
-      const next = NODES[idx + 1]
+      const next = route[idx + 1]
       if (next && progress[next.id] === 'locked') progress[next.id] = 'available'
-      const allDone = NODES.every((n) => progress[n.id] === 'done')
+      const allDone = route.every((n) => progress[n.id] === 'done')
       return {
         ...state,
         progress,
@@ -305,7 +314,10 @@ export function reducer(state, action) {
 }
 
 export function GameProvider({ children }) {
-  const [state, dispatch] = useReducer(reducer, initialState)
+  /* Spread once, at mount: that resolves the getters above (the countdown, the
+     progress map, the starting tools) now that the content bundle has been
+     read, and keeps their values stable for the rest of the run. */
+  const [state, dispatch] = useReducer(reducer, undefined, () => ({ ...initialState }))
   /* A run found in storage at mount. Held, not applied: the player chooses
      (see SessionDialog). Read once — re-reading after a resume would find
      the run we just restored. */
@@ -387,9 +399,9 @@ export function GameProvider({ children }) {
   }, [state.inventory])
 
   // A district turning 'done' → `completed`, with how long it took.
-  const trackedDone = useRef(new Set(NODES.filter((n) => state.progress[n.id] === 'done').map((n) => n.id)))
+  const trackedDone = useRef(new Set(nodes().filter((n) => state.progress[n.id] === 'done').map((n) => n.id)))
   useEffect(() => {
-    NODES.forEach((node) => {
+    nodes().forEach((node) => {
       if (state.progress[node.id] !== 'done' || trackedDone.current.has(node.id)) return
       trackedDone.current.add(node.id)
       track('completed', OBJ.room(node.id), {
@@ -434,7 +446,7 @@ export function GameProvider({ children }) {
      going. This is the state worth protecting: closing the window here loses
      the post-test, and with it the only post-measure of what was learned. */
   const postTestPending = (state.timedOut
-    || (NODES.every((n) => state.progress[n.id] === 'done') && state.returnTalked))
+    || (nodes().every((n) => state.progress[n.id] === 'done') && state.returnTalked))
     && !['posttest', 'win', 'lose'].includes(state.screen)
 
   useEffect(() => {
@@ -492,14 +504,14 @@ export function GameProvider({ children }) {
 
   const hasItem = useCallback((id) => state.inventory.some((i) => i.id === id), [state.inventory])
 
-  const activeNode = NODES.find((n) => n.id === state.activeNodeId) || null
-  const reviewNodeData = NODES.find((n) => n.id === state.reviewNodeId) || null
+  const activeNode = nodes().find((n) => n.id === state.activeNodeId) || null
+  const reviewNodeData = nodes().find((n) => n.id === state.reviewNodeId) || null
 
   const value = {
     ...state,
     postTestPending,
     narrative,
-    NODES,
+    NODES: nodes(),
     ITEMS,
     activeNode,
     reviewNodeData,

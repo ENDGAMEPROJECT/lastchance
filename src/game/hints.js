@@ -1,4 +1,4 @@
-import { NODES } from './gameData.js'
+import { nodes } from './gameData.js'
 
 const ROOM_HINT_KEYS = {
   'link-district': 'link',
@@ -35,9 +35,10 @@ export function getHintContext(screen, activeNodeId) {
 }
 
 export function getHintPlan(screen, activeNodeId, progress = {}) {
-  const activeNode = NODES.find((node) => node.id === activeNodeId) || null
-  const completed = NODES.filter((node) => progress[node.id] === 'done')
-  const nextNode = NODES.find((node) => progress[node.id] === 'available') || null
+  const route = nodes()
+  const activeNode = route.find((node) => node.id === activeNodeId) || null
+  const completed = route.filter((node) => progress[node.id] === 'done')
+  const nextNode = route.find((node) => progress[node.id] === 'available') || null
 
   const objectiveNode = screen === 'room'
     ? activeNode
@@ -51,7 +52,7 @@ export function getHintPlan(screen, activeNodeId, progress = {}) {
     activeNode,
     nextNode,
     completedCount: completed.length,
-    totalCount: NODES.length,
+    totalCount: route.length,
     objectiveNode,
     objectiveKey,
   }

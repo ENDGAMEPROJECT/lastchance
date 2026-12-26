@@ -83,6 +83,62 @@
         "help": "The offer countdown. settings.timerMinutes in the engine; the story text quotes it through {minutes}, so both move together."
       },
       {
+        "name": "puzzles",
+        "type": "checkboxes",
+        "options": [
+          "link-district",
+          "roulette-corridor",
+          "influencer-avenue",
+          "algorithm-room",
+          "ads-corridor",
+          "persuasion-room"
+        ],
+        "optionLabels": {
+          "link-district": "Link District",
+          "roulette-corridor": "Roulette Corridor",
+          "influencer-avenue": "Influencer Avenue",
+          "algorithm-room": "Algorithm Control Room",
+          "ads-corridor": "Ads Corridor",
+          "persuasion-room": "Persuasion Lab"
+        },
+        "optionNotes": {
+          "link-district": "Fraudulent links. Hands over the Emoji Decoding Card.",
+          "roulette-corridor": "Rigged prize wheels. Needs nothing, hands over nothing.",
+          "influencer-avenue": "Sponsorship labels and reverse image search. Needs the Emoji Decoding Card; hands over the Data Report.",
+          "algorithm-room": "Targeting and personal data. Needs the Data Report's digits; hands over the Truth Flashlight.",
+          "ads-corridor": "Deceptive ads and the fine print. Needs the Truth Flashlight.",
+          "persuasion-room": "Persuasion techniques. Needs nothing, hands over nothing."
+        },
+        "default": [
+          "link-district",
+          "roulette-corridor",
+          "influencer-avenue",
+          "algorithm-room",
+          "ads-corridor",
+          "persuasion-room"
+        ],
+        "required": true,
+        "help": "Which districts the room has. Keep them all for the full route, or pick fewer for a shorter lesson: the map is redrawn through the ones you keep, and only those are offered as single challenges. A district that hands over a tool a later one needs can be left out safely — the room then starts with that tool already in the bag. The pre-test and the post-test are always part of the room. On Escapp, the puzzles are renumbered to match, so an exported room links exactly the puzzles it has."
+      },
+      {
+        "name": "readingWaits",
+        "type": "enum",
+        "options": [
+          "byDay",
+          "always",
+          "never"
+        ],
+        "optionLabels": {
+          "byDay": "Alternate by day (recommended)",
+          "always": "Always wait",
+          "never": "Never wait"
+        },
+        "default": "byDay",
+        "help": "Most feedback is held on screen before the player can move on, so a class cannot click past the explanation that carries the lesson. Whether that is worth the time is being measured, so by default it alternates: no waits on odd days of the month, the usual waits on even ones. Fix it either way for a room whose lesson cannot spare the holds, or badly needs them — those runs are then labelled as the room's own choice rather than the day's, and never counted as the experiment's data. `?forcewait=1` / `?forcewait=0` in the address still overrides it for a single run.",
+        "noEmpty": true,
+        "_noEmptyNote": "Every run waits or does not; there is no third state, so the editor offers no blank choice."
+      },
+      {
         "name": "branding.logo",
         "type": "image",
         "profile": "branding"
@@ -107,6 +163,12 @@
         "field": "defaultLanguage",
         "of": "languages",
         "message": "Default language must be one of the room languages."
+      },
+      {
+        "kind": "minListLengthOn",
+        "field": "puzzles",
+        "min": 1,
+        "message": "A room needs at least one district."
       }
     ]
   },
@@ -328,7 +390,8 @@
           "subtree": "hints.room.link",
           "title": "Hints"
         }
-      ]
+      ],
+      "whenPuzzle": "link-district"
     },
     {
       "title": "Corridor · Roulette",
@@ -343,7 +406,8 @@
           "subtree": "hints.room.rouletteInvestigation",
           "title": "Hints"
         }
-      ]
+      ],
+      "whenPuzzle": "roulette-corridor"
     },
     {
       "title": "District 2 · Influencer Avenue",
@@ -358,7 +422,8 @@
           "subtree": "hints.room.influencer",
           "title": "Hints"
         }
-      ]
+      ],
+      "whenPuzzle": "influencer-avenue"
     },
     {
       "title": "District 3 · Algorithm Control Room",
@@ -373,7 +438,8 @@
           "subtree": "hints.room.algorithm",
           "title": "Hints"
         }
-      ]
+      ],
+      "whenPuzzle": "algorithm-room"
     },
     {
       "title": "Corridor · Ads",
@@ -388,7 +454,8 @@
           "subtree": "hints.room.ads",
           "title": "Hints"
         }
-      ]
+      ],
+      "whenPuzzle": "ads-corridor"
     },
     {
       "title": "District 4 · Persuasion Lab",
@@ -403,7 +470,8 @@
           "subtree": "hints.room.persuasion",
           "title": "Hints"
         }
-      ]
+      ],
+      "whenPuzzle": "persuasion-room"
     },
     {
       "title": "Codes & ending",

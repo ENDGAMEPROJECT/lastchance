@@ -139,7 +139,46 @@ const BOARD = { w: 1180, h: 510 }
    below (art) its centre. */
 const FIELD = { x: 139, y: 140, w: 980, h: 330 }
 
-const STATIONS = PLACES.map(([nx, ny]) => ({
+/* The board above is drawn for the whole route: Start, six districts, Final
+   Decision. A room may have fewer districts (gameData nodes()), and a map with
+   gaps in it would read as a room full of locked doors rather than a shorter
+   journey — so the remaining stations are spread along the SAME ring instead,
+   evenly between Start and the Final Decision, which keep their places.
+
+   Six districts give back exactly the hand-placed board above; anything else is
+   sampled from the path those places describe, so a three-station room still
+   drives round the same loop. */
+function placesFor(districtCount) {
+  if (districtCount === PLACES.length - 2) return PLACES
+  const first = PLACES[0]
+  const last = PLACES[PLACES.length - 1]
+  /* Leg lengths along the authored path, so the sampling follows its shape
+     rather than the straight line between its ends. */
+  const legs = []
+  let total = 0
+  for (let i = 0; i < PLACES.length - 1; i++) {
+    const len = Math.hypot(PLACES[i + 1][0] - PLACES[i][0], PLACES[i + 1][1] - PLACES[i][1])
+    legs.push(len)
+    total += len
+  }
+  const at = (fraction) => {
+    let want = fraction * total
+    for (let i = 0; i < legs.length; i++) {
+      if (want > legs[i]) { want -= legs[i]; continue }
+      const t = legs[i] ? want / legs[i] : 0
+      return [
+        PLACES[i][0] + (PLACES[i + 1][0] - PLACES[i][0]) * t,
+        PLACES[i][1] + (PLACES[i + 1][1] - PLACES[i][1]) * t,
+      ]
+    }
+    return last
+  }
+  const middle = []
+  for (let i = 1; i <= districtCount; i++) middle.push(at(i / (districtCount + 1)))
+  return [first, ...middle, last]
+}
+
+const stationsFor = (districtCount) => placesFor(districtCount).map(([nx, ny]) => ({
   x: FIELD.x + nx * FIELD.w,
   y: FIELD.y + ny * FIELD.h,
 }))
@@ -155,19 +194,19 @@ const STATIONS = PLACES.map(([nx, ny]) => ({
 const ROAD_DY = 50 // node centre → the ground the podium stands on
 const ROAD_W = 24 // width of the road, uniform along its length
 
-/* Extra curve per leg: the midpoint of leg i (station i → i+1) is pushed this
-   many px away from the middle of the board before the spline is fitted, which
-   bows that stretch outward. The long leg down the right-hand side needs it —
-   its two stations sit at the same x, so it would otherwise run dead straight. */
-const ROAD_BOW = [0, 0, 0, 60, 0, 0, 0]
+/* Extra curve on a leg whose two stations sit at the same x: it would run dead
+   straight down the side of the board otherwise. Measured rather than listed by
+   index, so it still finds the right legs when a shorter room moves them. */
+const BOW_PX = 60
+const bowFor = (a, b) => (Math.abs(a.x - b.x) < 2 ? BOW_PX : 0)
 
-const ROAD = (() => {
+const roadFor = (STATIONS) => (() => {
   const mid = { x: BOARD.w / 2, y: BOARD.h / 2 + ROAD_DY }
   const pts = []
   STATIONS.forEach((s, i) => {
     pts.push({ x: s.x, y: s.y + ROAD_DY })
-    const bow = ROAD_BOW[i]
     const next = STATIONS[i + 1]
+    const bow = next ? bowFor(s, next) : 0
     if (!bow || !next) return
     const mx = (s.x + next.x) / 2
     const my = (s.y + next.y) / 2 + ROAD_DY
@@ -215,6 +254,17 @@ const ROAD = (() => {
     right: d(right),
   }
 })()
+
+/* Both are pure functions of how many districts the room has, and the board is
+   redrawn on every render — so they are worked out once per count and kept. */
+const boards = new Map()
+function boardFor(districtCount) {
+  if (!boards.has(districtCount)) {
+    const stations = stationsFor(districtCount)
+    boards.set(districtCount, { stations, road: roadFor(stations) })
+  }
+  return boards.get(districtCount)
+}
 
 /* Phone: a wrapped label keeps its max-width even when both lines are shorter,
    leaving empty pill either side (CSS can't shrink-wrap wrapped text). Measure
@@ -308,6 +358,9 @@ function useCentred(ref, mobile, deps) {
 
 export default function GameMap() {
   const { NODES, progress, openNode, reviewNode, gotoScreen, narrative, returnTalked, reducedMotion, timedOut } = useGame()
+  /* The board this room's route needs: the authored one for the whole route,
+     a redrawn one when it has fewer districts. */
+  const { stations: STATIONS, road: ROAD } = boardFor(NODES.length)
   const t = useT()
   const vars = { friend: narrative.friend }
   const boardRef = useRef(null)

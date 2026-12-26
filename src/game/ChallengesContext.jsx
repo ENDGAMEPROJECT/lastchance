@@ -17,7 +17,7 @@ import { useReducer, useEffect, useCallback, useMemo, useRef } from 'react'
 import { GameContext } from './GameContext.jsx'
 import { NarrativeContext } from './NarrativeContext.jsx'
 import { getNarrative } from './characters.js'
-import { NODES, ITEMS } from './gameData.js'
+import { nodes, ITEMS } from './gameData.js'
 import { loadChallenges, saveChallenges, clearRoomValues } from './session.js'
 import { preloadSound } from './sound.js'
 import { challengeFromLocation, challengeUrl } from './mode.js'
@@ -46,11 +46,17 @@ const ROOM_STATE_PREFIX = {
   'persuasion-room': 'persuasion.',
 }
 
-const isNode = (id) => NODES.some((node) => node.id === id)
+/* Only the districts this room has: a link to one it left out opens the panel
+   rather than a challenge that is not part of it (gameData nodes()). */
+const isNode = (id) => nodes().some((node) => node.id === id)
 const ignore = () => {}
 
 function initialState() {
-  const { nodeId } = challengeFromLocation()
+  const { nodeId: asked } = challengeFromLocation()
+  /* A link to a district this room does not have — a shorter room, or a slug
+     from teaching materials written for the full one — opens the panel, which
+     lists what the room does have, rather than an empty challenge. */
+  const nodeId = asked && isNode(asked) ? asked : null
   return {
     screen: nodeId ? 'room' : 'hub', // 'hub' | 'room'
     // The challenge that is open, or was left half-played for the panel
@@ -168,10 +174,10 @@ export function ChallengesProvider({ children }) {
     mode: CHALLENGES_MODE,
     ...state,
     narrative,
-    NODES,
+    NODES: nodes(),
     ITEMS,
     inventory: INVENTORY,
-    activeNode: NODES.find((node) => node.id === state.activeNodeId) || null,
+    activeNode: nodes().find((node) => node.id === state.activeNodeId) || null,
     openNode,
     goHub,
     startRoom,
