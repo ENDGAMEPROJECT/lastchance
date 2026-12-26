@@ -22,7 +22,11 @@ export const TEST_ITEMS = [
   {
     // i18n title: "The Timer"
     slug: 'q1-artificial-urgency',
-    textHash: '60d27d3a54', // of the English title + the four option texts
+    /* Re-read against the options on 2 Dec 2026 after a copy edit to their
+       wording: the title is still "The Timer", each slug below still describes
+       its option, and A is still the one true statement. Same item, new words,
+       so only the hash moved. */
+    textHash: 'c6afef6497', // of the English title + the four option texts
     name: 'Spotting artificial urgency (the countdown)',
     correct: 'A',
     options: {
