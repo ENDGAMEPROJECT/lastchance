@@ -10,9 +10,11 @@
 import { createContext, useContext, useReducer, useEffect, useCallback, useRef, useMemo, useState } from 'react'
 import { getNarrative } from './characters.js'
 import { NarrativeContext } from './NarrativeContext.jsx'
+import { useI18n } from '../i18n/index.jsx'
+import dictionaries from '../i18n/dictionaries.js'
 import { NODES, GAME_MINUTES, ITEMS } from './gameData.js'
 import { DEBUG, DEBUG_SCREEN, DEBUG_POSTTEST_SCENARIO, DEBUG_CHARACTER } from './settings.js'
-import { saveRun, loadRun, clearRun } from './session.js'
+import { saveRun, loadRun, clearRun, clearRoomState } from './session.js'
 import { playSound, preloadSound, playLoopFor } from './sound.js'
 import { track, OBJ, once, resetOnce, markRoomStart, roomDuration } from './xapi.js'
 
@@ -46,7 +48,7 @@ function debugPosttestState(state, scenario) {
     screen: 'posttest',
     timedOut,
     timeLeft: timedOut ? 0 : 300,
-    running: !timedOut,
+    running: false, // the post-test is not timed (see START_POSTTEST_DECISION)
     postDecision: true,
     posttestSession: state.posttestSession + 1,
     loseReason: null,
@@ -114,8 +116,15 @@ export function reducer(state, action) {
 
     case 'START_POSTTEST_DECISION':
       if (state.screen !== 'posttest') return state
-      // Keep the remaining deadline visible throughout the assessment and retries.
-      return { ...state, postDecision: true, running: !state.timedOut && state.timeLeft > 0 }
+      /* The clock STOPS here. The post-test is the measurement — the same three
+         items as the pre-test, compared across countries — so timing it means a
+         wrong answer can no longer be told apart from a player who simply ran
+         out, and the retry would drain the same clock that the player most
+         needs in order to think. The remaining time stays on screen, frozen.
+
+         The stake is unaffected: running out DURING the puzzles still sets
+         timedOut, and the friend then buys whatever the player argues. */
+      return { ...state, postDecision: true, running: false }
 
     case 'OPEN_NODE': {
       if (['posttest', 'win', 'lose'].includes(state.screen)) return state
@@ -191,7 +200,7 @@ export function reducer(state, action) {
           posttestSession: state.posttestSession + 1,
           posttestEntry: action.fromWhite ? 'white' : null,
           postDecision: true,
-          running: state.timeLeft > 0,
+          running: false, // the post-test is not timed (see START_POSTTEST_DECISION)
           activeNodeId: null,
           reviewNodeId: null,
           roomStarted: false,
@@ -252,14 +261,20 @@ export function reducer(state, action) {
       if (!state.running) return state
       const t = state.timeLeft - 1
       if (t <= 0) {
-        // Already in the post-test → puzzles were finished in time and the
-        // retry clock just ran out. The friend stops waiting and buys.
+        /* Backstop only: the post-test now enters with the clock stopped, so
+           this should be unreachable. If a future route starts it again,
+           failing closed here beats a clock that silently never expires. */
         if (state.screen === 'posttest') {
           return { ...state, timeLeft: 0, running: false, screen: 'lose', loseReason: 'timeUp' }
         }
-        // Out of time before finishing the puzzles → still face the friend in
-        // the post-test (last chance), but flagged as timed out.
-        return { ...state, timeLeft: 0, running: false, timedOut: true, screen: 'posttest', postDecision: true, activeNodeId: null, reviewNodeId: null, roomStarted: false, hintStep: null }
+        /* Out of time before finishing the puzzles. The outcome is sealed —
+           timedOut means the friend buys whatever is argued later — but the
+           player is NOT pulled out of the room. Running out at puzzle 3 used to
+           mean never seeing puzzles 4-6, which in a classroom throws away half
+           the material over a clock. They finish at their own pace and face the
+           friend when they choose; the map's Final Decision unlocks on timedOut
+           so they can also end it at any moment. */
+        return { ...state, timeLeft: 0, running: false, timedOut: true }
       }
       return { ...state, timeLeft: t }
     }
@@ -289,7 +304,13 @@ export function GameProvider({ children }) {
      (see SessionDialog). Read once — re-reading after a resume would find
      the run we just restored. */
   const [pendingRun, setPendingRun] = useState(loadRun)
-  const narrative = useMemo(() => getNarrative(state.player.character), [state.player.character])
+  /* The characters' names are translatable (see getNarrative), so the
+     narrative has to be rebuilt when the language changes. */
+  const { locale } = useI18n()
+  const narrative = useMemo(
+    () => getNarrative(state.player.character, dictionaries[locale]?.names),
+    [state.player.character, locale],
+  )
   const runningRef = useRef(state.running)
   runningRef.current = state.running
 
@@ -402,7 +423,28 @@ export function GameProvider({ children }) {
     })
   }, [state.screen, state.timeLeft, state.evidence.length, state.loseReason])
 
-  const submitWelcome = useCallback((player) => dispatch({ type: 'SUBMIT_WELCOME', player }), [])
+  /* The final conversation is available but has not been had yet — either every
+     district is cleared, or the clock ran out and the player chose to keep
+     going. This is the state worth protecting: closing the window here loses
+     the post-test, and with it the only post-measure of what was learned. */
+  const postTestPending = (state.timedOut
+    || (NODES.every((n) => state.progress[n.id] === 'done') && state.returnTalked))
+    && !['posttest', 'win', 'lose'].includes(state.screen)
+
+  useEffect(() => {
+    if (!postTestPending) return
+    /* Browsers ignore any custom text and show their own wording, so this needs
+       no translation — preventDefault is what raises the prompt at all. */
+    const warn = (event) => { event.preventDefault(); event.returnValue = '' }
+    window.addEventListener('beforeunload', warn)
+    return () => window.removeEventListener('beforeunload', warn)
+  }, [postTestPending])
+
+  const submitWelcome = useCallback((player) => {
+    // A new run starts here: no puzzle state from an earlier run in this tab.
+    clearRoomState()
+    dispatch({ type: 'SUBMIT_WELCOME', player })
+  }, [])
   const enterInternet = useCallback(() => dispatch({ type: 'ENTER_INTERNET' }), [])
   const startGame = useCallback(() => {
     // Committing to the run: the 30-minute countdown starts here.
@@ -449,6 +491,7 @@ export function GameProvider({ children }) {
 
   const value = {
     ...state,
+    postTestPending,
     narrative,
     NODES,
     ITEMS,

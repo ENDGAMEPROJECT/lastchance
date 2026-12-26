@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useGame } from '../game/GameContext.jsx'
-import { ITEMS, EMOJI_KEY, encodeWord } from '../game/gameData.js'
+import { ITEMS, encodeWord, keyLabel, keypadFor, toKeypadWord } from '../game/gameData.js'
 import { bgUrl, assetUrl } from '../game/assets.js'
 import { useReadingGate } from '../game/readingGate.js'
 import { DEBUG } from '../game/settings.js'
@@ -15,13 +15,14 @@ import RoomFrame from '../components/RoomFrame.jsx'
 import GateButton from '../components/GateButton.jsx'
 import CloseButton from '../components/CloseButton.jsx'
 import { Draggable, DropZone } from '../components/dnd/Dnd.jsx'
+import { useStage } from '../components/Stage.jsx'
 import './InfluencerAvenue.css'
 
 /* PUZZLE 2 — Influencer Avenue.
    Two stages shown in sequence:
-     'label'  → decode the emoji sticky-notes, then type each label
-                (PAID / COLLAB / GIFTED) into the selected post using the
-                Emoji Decoding Card earned in Link District.
+     'label'  → (after a screen explaining each label) decode the emoji
+                post-its (PAID / COLLAB / GIFTED) with the Emoji Decoding
+                Card earned in Link District, then drag each onto its post.
      'verify' → run a SIMULATED reverse image search on three products,
                 then classify each (mass-produced fake / AI-generated / verified).
    Reward: the Data Report on Max (its digits open the Algorithm Room).
@@ -34,6 +35,7 @@ import './InfluencerAvenue.css'
 const POSTS = [
   {
     id: 'paid',
+    xapiNo: 1, // stable xAPI id — see postNo()
     verified: true,
     followers: '1.2M',
     hue: 'linear-gradient(135deg, #ff8fd4, #b06bff)', // the faux photo block
@@ -42,6 +44,7 @@ const POSTS = [
   },
   {
     id: 'gifted',
+    xapiNo: 2, // stable xAPI id — see postNo()
     verified: true,
     followers: '850K',
      hue: 'linear-gradient(135deg, #ff1100, #ffbf6b)', 
@@ -50,6 +53,7 @@ const POSTS = [
   },
   {
     id: 'collab',
+    xapiNo: 3, // stable xAPI id — see postNo()
     verified: false,
     followers: '670K',
      hue: 'linear-gradient(135deg, #8fe5ff, #6b93ff)', 
@@ -69,17 +73,31 @@ const POSTS = [
 
 /* Statements identify a post by its position, never by its id: the ids are
    the correct labels, so using them would leak the answer key. */
-const postNo = (id) => POSTS.findIndex((p) => p.id === id) + 1
+/* The number a post is known by in the LRS (objects/posts/<n>).
+
+   DECLARED on each post rather than taken from its position in POSTS, because
+   an activity id must always mean the same thing: deriving it from the array
+   index means reordering POSTS — or uncommenting the fourth post below —
+   silently re-points every id and invalidates data already collected, with no
+   error anywhere. The post's own `id` cannot be used: 'paid'/'gifted'/'collab'
+   are the puzzle's answers, and would leak them into the activity id.
+   `npm run check:xapi` fails if an xapiNo is missing or duplicated. */
+const postNo = (id) => POSTS.find((p) => p.id === id)?.xapiNo
+
+/* The emoji post-its sit in a column left of the posts, in an order that
+   doesn't line up with the posts (a note's id is the post it belongs to). */
+const NOTE_ORDER = ['collab', 'paid', 'gifted']
+const NOTE_INNER_W = 156 // design px of text room inside a post-it
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v))
 
 /* The word on each post's emoji sticky-note — and the answer the player
    types — is the post's label in the current language
    (rooms.influencer.labels.<id>, e.g. PAID / PAGADO / MAKSETTU / PLAĆENO).
-   The keypad only has A–Z (EMOJI_KEY), so accents are folded away
-   (COLABORACIÓN → COLABORACION, PLAĆENO → PLACENO, YHTEISTYÖ → YHTEISTYO) and
-   anything else (spaces, punctuation) is dropped. */
-const toKeypadWord = (label) =>
-  label.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/[^A-Z]/g, '')
-const KEYPAD_LETTERS = new Set(Object.values(EMOJI_KEY))
+   Each language has its own keypad (KEYPADS in gameData.js: A–Z, Finnish
+   adds Å Ä Ö, Serbian Latin has Č Ć Đ Š Ž and the digraphs DŽ LJ NJ). The fold
+   itself is toKeypadWord there too — the checker needs it, and a second copy
+   here would be the thing that drifts. */
+const shownWord = (word) => [...word].map(keyLabel).join('')
 
 /* Stable English names for analytics: the product copy is localised, so it
    cannot name the activity. Keys are PRODUCTS ids. */
@@ -92,6 +110,10 @@ const PRODUCT_NAMES = {
 /* Desktop explainer, "What should I look for?": the two example cards
    (rooms.influencer.explain.*). image = file in public/products; icon = placeholder
    for a card whose image hasn't arrived yet. */
+/* Length of one loop of the explainer's scripted reverse-search demo; the
+   "Now you try" button unlocks after one full loop. */
+const DEMO_LOOP_MS = 11500
+
 const LOOK_FOR = [
   { n: 1, icon: '🏷️', image: 'compare-prices.png', title: 'priceTitle', text: 'priceText' },
   // Two photos side by side, each captioned (the second sits 16px lower).
@@ -505,7 +527,10 @@ function ReverseSearchDemo({ phase }) {
   )
 }
 
-function CaptionPreview({ username, caption, onOpen }) {
+// full: the whole caption instead of the 2-line preview.
+// showButton: the "View publication" link after it (phone only).
+// fill: cut the caption to whatever fits the box's height (phone), not 2 lines.
+function CaptionPreview({ username, caption, onOpen, full = false, showButton = true, fill = false }) {
   const t = useT()
   const buttonLabel = t('rooms.influencer.stage1.viewPublication')
   const measureRef = useRef(null)
@@ -517,7 +542,9 @@ function CaptionPreview({ username, caption, onOpen }) {
     let active = true
     function fitCaption() {
       if (!active || !measure.clientWidth) return
-      const maxHeight = parseFloat(getComputedStyle(measure).lineHeight) * 2 + 1
+      const maxHeight = fill
+        ? measure.parentElement.clientHeight + 1
+        : parseFloat(getComputedStyle(measure).lineHeight) * 2 + 1
       const fits = (text) => {
         measureTextRef.current.textContent = text
         return measure.offsetHeight <= maxHeight
@@ -544,15 +571,15 @@ function CaptionPreview({ username, caption, onOpen }) {
       observer.disconnect()
       document.fonts.removeEventListener('loadingdone', fitCaption)
     }
-  }, [username, caption, buttonLabel])
+  }, [username, caption, buttonLabel, fill])
 
   return (
-    <div className="ia-caption ">
-      <span style={{fontWeight: "bold"}}>{username}</span>{' '}{preview}{' '}
-      <button type="button" className="ia-view-publication" aria-haspopup="dialog"
+    <div className={`ia-caption ${fill ? 'is-fill' : ''}`}>
+      <span style={{fontWeight: "bold"}}>{username}</span>{' '}{full ? caption : preview}{' '}
+      {showButton && <button type="button" className="ia-view-publication" aria-haspopup="dialog"
         onMouseDown={(event) => event.preventDefault()} onClick={onOpen}>
         {buttonLabel}
-      </button>
+      </button>}
       <span ref={measureRef} className="ia-caption-measure" aria-hidden="true">
         <span style={{fontWeight: "bold"}}>{username}</span>{' '}<span ref={measureTextRef} />{' '}
         <span className="ia-view-publication">{buttonLabel}</span>
@@ -647,6 +674,97 @@ function PublicationOverlay({ post, copy, locale, liked, onToggle, onClose }) {
   )
 }
 
+/* The products-chamber door (bg-reverse-search-door.png) in its own 1677x938
+   pixel space, cover-fitted over the scene exactly like the background image,
+   so the door hotspot lands on the pictured door. Same approach as the
+   Algorithm Room's door (DoorKeypadMap there). */
+const DOOR_ART = { w: 1677, h: 938 }
+function DoorArtMap({ children }) {
+  const ref = useRef(null)
+  const [fit, setFit] = useState(0)
+  useLayoutEffect(() => {
+    const el = ref.current
+    if (!el) return
+    // client sizes are layout px, unaffected by the stage's scale transform
+    const measure = () => setFit(Math.max(el.clientWidth / DOOR_ART.w, el.clientHeight / DOOR_ART.h))
+    measure()
+    const ro = new ResizeObserver(measure)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+  return (
+    <div className="ia-door-map" ref={ref}>
+      <div className="ia-door-art" style={{ transform: `scale(${fit})`, visibility: fit ? undefined : 'hidden' }}>
+        {children}
+      </div>
+    </div>
+  )
+}
+
+/* The three disclosure labels (#publi / #collab / #regalo) with their tells:
+   on the screen before the game and in the HUD's info (i) pop-over. */
+function LabelCards() {
+  const t = useT()
+  return (
+    <div className="ia-lf-cards">
+      {['paid', 'collab', 'gifted'].map((key) => (
+        <div key={key} className={`ia-lf-card ${key}`}>
+          <img className="ia-lf-img" src={bgUrl(`influencers/feedback/${key}.png`)} alt="" />
+          <span className="ia-lf-tag">{t(`rooms.influencer.labels.${key}`)}</span>
+          <div className="ia-lf-desc">{t(`rooms.influencer.labelFeedback.${key}Desc`)}</div>
+          <div className="ia-lf-ex t-xs">{t(`rooms.influencer.labelFeedback.${key}Example`)}</div>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+/* Body of the HUD's info (i) pop-over in this room (the HUD supplies the
+   title). step 'labels' (the label game): the label explainer. step 'search'
+   (the reverse image search): its explainer, both "what do I look for?" cards
+   and the how-to-play line. */
+export function InfluencerInfo({ step }) {
+  const t = useT()
+  if (step !== 'search') {
+    return (
+      <div className="ia-info">
+        <p className="ia-explain-body">{t('rooms.influencer.labelFeedback.intro')}</p>
+        <h4 className="ia-lookfor-title">{t('rooms.influencer.stage1.howToSpot')}</h4>
+        <LabelCards />
+      </div>
+    )
+  }
+  return (
+    <div className="ia-info">
+      <p className="ia-explain-body">{t('rooms.influencer.explain.body')}</p>
+      <h4 className="ia-lookfor-title">{t('rooms.influencer.explain.lookForTitle')}</h4>
+      <div className="ia-info-lookfor">
+      {LOOK_FOR.map((c) => (
+        <div key={c.n} className="ia-lookfor-card">
+          {c.pair ? (
+            <div className="ia-lookfor-pair">
+              {c.pair.map((p) => (
+                <figure key={p.image} className="ia-lookfor-pair-item">
+                  <img src={productUrl(p.image)} alt="" />
+                  <figcaption>{t(`rooms.influencer.explain.${p.caption}`)}</figcaption>
+                </figure>
+              ))}
+            </div>
+          ) : (
+            <div className="ia-lookfor-img has-image" aria-hidden="true"><img src={productUrl(c.image)} alt="" /></div>
+          )}
+          <div className="ia-lookfor-copy">
+            <h5 className="ia-lookfor-card-title">{t(`rooms.influencer.explain.${c.title}`)}</h5>
+            <p className="ia-lookfor-text">{t(`rooms.influencer.explain.${c.text}`)}</p>
+          </div>
+        </div>
+      ))}
+      </div>
+      <p className="ia-explain-instructions"><b className="lead-label">{t('common.howToPlay')}</b> {t('rooms.influencer.explain.instructions')}</p>
+    </div>
+  )
+}
+
 export default function InfluencerAvenue({ node }) {
   const { completeRoom, addEvidence, hasItem, setHintStep } = useGame()
   const { locale } = useI18n()
@@ -656,11 +774,12 @@ export default function InfluencerAvenue({ node }) {
      already decoded the labels comes back to the reverse-image search
      rather than to the start of the room. Everything else in here is
      transient (a held stamp, an open panel) and deliberately is not. */
-  const [stage, setStage] = useRoomState('influencer.stage', 'label') // 'label' → 'labelFeedback' → 'explain' → 'verify' → solved
+  const [stage, setStage] = useRoomState('influencer.stage', 'labelFeedback') // 'labelFeedback' (what each label means) → 'label' → 'door' → 'chamber' → 'explain' → 'verify' → solved
   const [solved, setSolved] = useRoomState('influencer.solved', false)
   // Hints follow the stage: decoding the labels, then the reverse image search.
   useEffect(() => {
-    setHintStep(stage === 'label' || stage === 'labelFeedback' ? 'labels' : 'search')
+    setHintStep(stage === 'label' || stage === 'labelFeedback' ? 'labels'
+      : stage === 'door' ? 'door' : 'search')
   }, [stage, setHintStep])
   const [demoPhase, setDemoPhase] = useState('drag') // explainer's scripted reverse-search demo
   // The label recap and the reverse-search explainer can't be skipped: their
@@ -676,7 +795,9 @@ export default function InfluencerAvenue({ node }) {
   // Steps: 1 (title + body) → [phone only: 'look', the "What should I look
   // for?" cards; desktop shows them inside step 1] → 2 (how to play + demo).
   const explainText = explainStep === 2 ? t('rooms.influencer.explain.instructions') : t('rooms.influencer.explain.body')
-  const explain = useReadingGate(explainText, stage === 'explain')
+  // Step 2's "Now you try" waits for one full loop of the demo (DEMO_LOOP_MS)
+  // rather than just the instructions' reading time.
+  const explain = useReadingGate(explainText, stage === 'explain', explainStep === 2 ? DEMO_LOOP_MS : undefined)
   // Coming back from step 2, step 1 has already been read — so its
   // Next is clickable immediately rather than re-running the wait.
   const explainStep1 = explainStep1Read ? { ...explain, ready: true } : explain
@@ -703,7 +824,7 @@ export default function InfluencerAvenue({ node }) {
       [3200, () => { stopSound('search.mp3'); playSound('twinkle.mp3'); setDemoPhase('results') }],
       [8600, () => setDemoPhase('hold')],
       [9500, () => { setDemoPhase('stamp'); playSound('stamp.mp3') }],
-      [11500, () => { setDemoPhase('drag'); setDemoRun((n) => n + 1) }],
+      [DEMO_LOOP_MS, () => { setDemoPhase('drag'); setDemoRun((n) => n + 1) }],
     ].map(([ms, fn]) => window.setTimeout(fn, ms))
     return () => { timers.forEach(window.clearTimeout); stopSound('search.mp3') }
   }, [demoVisible, demoRun])
@@ -735,23 +856,39 @@ export default function InfluencerAvenue({ node }) {
     publicationTrigger.current?.focus({ preventScroll: true })
   }
   const [answers, setAnswers] = useRoomState('influencer.answers', {}) // postId -> decoded letters
+  // noteId -> { post, x, y }: the post a post-it was stuck on, and where
+  // (design px, relative to the stage-1 body that holds the posts).
+  const [placedRaw, setPlaced] = useRoomState('influencer.placed', {})
+  const placed = useMemo(() => Object.fromEntries(
+    Object.entries(placedRaw || {}).filter(([, v]) => v && v.post)), [placedRaw])
+  const allPlaced = POSTS.every((p) => placed[p.id])
+  const [labelsChecked, setLabelsChecked] = useState(false)
+  const [placeErr, setPlaceErr] = useState('')
+  const [placeErrN, setPlaceErrN] = useState(0)
   const [selectedPostId, setSelectedPostId] = useState(null)
   const [decoderOpen, setDecoderOpen] = useState(false)
   const selectedPost = POSTS.find((post) => post.id === selectedPostId)
   const selectedAnswer = answers[selectedPostId] || ''
-  /* postId -> the word to decode, in the current language (see toKeypadWord). */
+  /* The emoji keypad for the current language, and postId -> the word to
+     decode in it (see toKeypadWord). */
+  const keypad = keypadFor(locale)
+  const keypadLetters = useMemo(() => new Set(keypad.map(([, letter]) => letter)), [keypad])
   const correctWords = useMemo(
-    () => Object.fromEntries(POSTS.map((p) => [p.id, toKeypadWord(t(`rooms.influencer.labels.${p.id}`))])),
-    [t]
+    () => Object.fromEntries(POSTS.map((p) => [p.id, toKeypadWord(t(`rooms.influencer.labels.${p.id}`), keypad)])),
+    [t, keypad]
   )
   const selectedWord = selectedPost ? correctWords[selectedPost.id] : ''
-  const canEdit = decoderOpen && selectedPost && selectedAnswer !== selectedWord
+  const allDecoded = POSTS.every((p) => answers[p.id] === correctWords[p.id])
+  // A clicked, not-yet-decoded post-it takes letters from the physical
+  // keyboard at any time; the on-screen emoji keys need the decoder open.
+  const canType = stage === 'label' && !!selectedPost && selectedAnswer !== selectedWord
+  const canEdit = decoderOpen && canType
 
   /* Emoji sticky-notes: generated from the localised word via encodeWord, so
      each language shows its own emojis. */
   const notes = useMemo(
-    () => POSTS.map((p) => ({ id: p.id, emojis: encodeWord(correctWords[p.id]) })),
-    [correctWords]
+    () => POSTS.map((p) => ({ id: p.id, emojis: encodeWord(correctWords[p.id], keypad) })),
+    [correctWords, keypad]
   )
 
   /* Both the post card and the answer button inside it select the post; they
@@ -763,16 +900,19 @@ export default function InfluencerAvenue({ node }) {
     setSelectedPostId(id)
   }
 
-  function enterLetter(letter) {
-    if (!canEdit || selectedAnswer.length >= selectedWord.length) return
-    const next = selectedAnswer + letter
+  /* `merge`: the physical keyboard typed the second half of a digraph (the J
+     of LJ/NJ, the Ž of DŽ), which replaces the letter before it. */
+  function enterLetter(letter, merge = false) {
+    if (!canType) return
+    if (!merge && selectedAnswer.length >= selectedWord.length) return
+    const next = (merge ? selectedAnswer.slice(0, -1) : selectedAnswer) + letter
     /* The decoder, not the generic "Influencers" activity: this is a letter
        typed on the emoji keypad. The response says which letter, what the
        answer now reads, and which post it is being typed for — otherwise the
        log is a row of identical selections with nothing to tell them apart. */
     track('entered', OBJ.decoder(), {
       node: node.id,
-      response: `${postNo(selectedPostId)};${letter};${next}`,
+      response: `${postNo(selectedPostId)};${keyLabel(letter)};${shownWord(next)}`,
     })
     playSound('key_press.mp3')
     if (next.length === selectedWord.length) {
@@ -782,16 +922,18 @@ export default function InfluencerAvenue({ node }) {
   }
 
   function eraseLetter() {
-    if (!canEdit) return
+    if (!canType) return
     playSound('key_press.mp3') // the erase key is a key press too
     track('unselected', OBJ.influencers(), {
-      node: node.id, response: `${selectedAnswer.slice(-1)};${selectedAnswer.slice(0, -1)}`,
+      node: node.id, response: `${keyLabel(selectedAnswer.slice(-1))};${shownWord(selectedAnswer.slice(0, -1))}`,
     })
     setAnswers((prev) => ({ ...prev, [selectedPostId]: selectedAnswer.slice(0, -1) }))
   }
 
-  /* Physical keyboard: while the decoder is open, A–Z type a letter and
-     Backspace erases, exactly like clicking the keypad. The pressed key
+  /* Physical keyboard: while the decoder is open, the keypad's letters type
+     and Backspace erases, exactly like clicking the keypad. A letter the
+     keypad lacks is folded (é → E); Serbian digraphs are typed as two keys
+     (L then J → LJ). The pressed key
      flashes with its click look (is-pressed) so the player sees which emoji
      it was. A ref keeps the listener on the latest handlers. */
   const [pressedKey, setPressedKey] = useState(null)
@@ -802,48 +944,184 @@ export default function InfluencerAvenue({ node }) {
     const tag = event.target?.tagName
     if (tag === 'INPUT' || tag === 'TEXTAREA' || event.target?.isContentEditable) return
     let pressed = null
+    let merge = false
     if (event.key === 'Backspace') {
-      if (!canEdit || !selectedAnswer) return
+      if (!canType || !selectedAnswer) return
       pressed = 'erase'
     } else {
-      const letter = event.key.length === 1 ? toKeypadWord(event.key) : ''
-      if (letter.length !== 1 || !KEYPAD_LETTERS.has(letter)) return
-      if (!canEdit || selectedAnswer.length >= selectedWord.length) return
-      pressed = letter
+      const letter = event.key.length === 1 ? toKeypadWord(event.key, keypad) : ''
+      if (letter.length !== 1 || !keypadLetters.has(letter)) return
+      if (!canType) return
+      // L + J → LJ (and N + J, D + Ž) when this keypad has that digraph.
+      const last = selectedAnswer.slice(-1)
+      const joined = last ? toKeypadWord(keyLabel(last) + event.key, keypad) : ''
+      if (joined.length === 1) {
+        pressed = joined
+        merge = true
+      } else {
+        if (selectedAnswer.length >= selectedWord.length) return
+        pressed = letter
+      }
     }
     event.preventDefault()
     if (event.repeat) return
     if (pressed === 'erase') eraseLetter()
-    else enterLetter(pressed)
+    else enterLetter(pressed, merge)
     setPressedKey(pressed)
     window.clearTimeout(pressTimer.current)
     pressTimer.current = window.setTimeout(() => setPressedKey(null), 140)
   }
   useEffect(() => {
-    if (!decoderOpen) return
+    if (!decoderOpen && !(stage === 'label' && selectedPostId)) return
     const onKey = (event) => keyHandler.current(event)
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [decoderOpen])
+  }, [decoderOpen, stage, selectedPostId])
   useEffect(() => () => window.clearTimeout(pressTimer.current), [])
 
-  useEffect(() => {
-    if (stage !== 'label' || !POSTS.every((post) => answers[post.id] === correctWords[post.id])) return
-    // Keep all three completed words visible briefly, then recap what each
-    // label means (disclosure) before moving on to the reverse-search stage.
+  /* "Check" button (enabled once all three post-its sit on a post): right →
+     keep them visible briefly, then recap what each label means before the
+     reverse search; wrong → an error notice at the top (it doesn't say which
+     ones are wrong); the post-its stay put to be moved. */
+  function checkPlacement() {
+    if (!allPlaced || labelsChecked) return
+    const wrong = POSTS.filter((p) => placed[p.id].post !== p.id).map((p) => p.id)
+    const ok = wrong.length === 0
     track('submitted', OBJ.labels(), {
       node: node.id,
-      response: POSTS.map((post) => answers[post.id]).join(';'),
-      success: true,
-      scaled: 1,
-      completion: true,
+      response: POSTS.map((p) => `${answers[p.id]}>${postNo(placed[p.id].post)}`).join(';'),
+      success: ok,
+      completion: ok,
+      ...(ok ? { scaled: 1 } : {}),
     })
-    const timer = window.setTimeout(() => {
-      setDecoderOpen(false)
-      setStage('labelFeedback')
-    }, 900)
-    return () => window.clearTimeout(timer)
-  }, [answers, stage, correctWords])
+    if (!ok) {
+      playSound('wrong.mp3')
+      setPlaceErr(t('rooms.influencer.stage1.wrongPlacement'))
+      setPlaceErrN((n) => n + 1) // replays the notice's shake on each wrong check
+      return
+    }
+    setPlaceErr('')
+    playSound('twinkle.mp3')
+    setLabelsChecked(true)
+  }
+  // Labels right: a feedback pop-over over the posts, whose Next leads to the
+  // products-chamber door.
+  const stage1Done = useReadingGate(['title', 'body'].map((key) => t(`rooms.influencer.stage1Done.${key}`)),
+    stage === 'label' && labelsChecked)
+  function leaveLabels() {
+    setDecoderOpen(false)
+    setLabelsChecked(false)
+    setStage('door')
+  }
+
+  /* ---- The products-chamber door: touching it fades to black and the
+     player steps into the chamber (whose background is bg-reverse-search). */
+  const DOOR_FADE_MS = 700
+  const [doorFading, setDoorFading] = useState(false)
+  const doorTimer = useRef(null)
+  useEffect(() => () => window.clearTimeout(doorTimer.current), [])
+  useEffect(() => { preloadSound('open_door.mp3'); preloadSound('note_stick.wav') }, [])
+  function enterDoor() {
+    if (doorFading) return
+    track('opened', OBJ.productsDoor(), { node: node.id })
+    playSound('open_door.mp3')
+    setDoorFading(true)
+    doorTimer.current = window.setTimeout(() => {
+      setDoorFading(false)
+      setStage('chamber')
+    }, DOOR_FADE_MS)
+  }
+
+  /* ---- Dragging the post-its onto the posts ----
+     Only once all three are decoded. A post-it counts as on a post when more
+     than half its area is inside it — any post, right or wrong (the Check
+     button judges). It sticks where it was dropped; dropped anywhere else it
+     goes back to the column. Stuck post-its can be dragged again. */
+  const { scale } = useStage()
+  const postRefs = useRef({})
+  const labelBodyRef = useRef(null)
+  const [noteDrag, setNoteDrag] = useState(null) // { id, sx, sy, x, y, moved }
+  const [wrongNotes, setWrongNotes] = useState([])
+  const wrongTimer = useRef(null)
+  useEffect(() => () => window.clearTimeout(wrongTimer.current), [])
+  function shakeNotes(ids) {
+    setWrongNotes(ids)
+    window.clearTimeout(wrongTimer.current)
+    wrongTimer.current = window.setTimeout(() => setWrongNotes([]), 450)
+  }
+
+  function onNotePointerDown(event, id) {
+    if (event.button !== 0) return
+    if (!allDecoded) { selectPost(id); return }
+    event.currentTarget.setPointerCapture?.(event.pointerId)
+    setNoteDrag({ id, sx: event.clientX, sy: event.clientY, x: 0, y: 0, moved: false })
+  }
+  // The post holding more than half of this post-it's area, if any.
+  function postUnder(noteEl) {
+    const note = noteEl.getBoundingClientRect()
+    let best = null
+    let bestShare = 0
+    for (const p of POSTS) {
+      const r = postRefs.current[p.id]?.getBoundingClientRect()
+      if (!r) continue
+      const w = Math.max(0, Math.min(note.right, r.right) - Math.max(note.left, r.left))
+      const h = Math.max(0, Math.min(note.bottom, r.bottom) - Math.max(note.top, r.top))
+      const share = (w * h) / (note.width * note.height)
+      if (share > bestShare) { best = p.id; bestShare = share }
+    }
+    return bestShare > 0.5 ? best : null
+  }
+  // While dragging, the post the post-it would land on lights up its border.
+  const [dropPost, setDropPost] = useState(null)
+  function onNotePointerMove(event) {
+    if (!noteDrag) return
+    const x = (event.clientX - noteDrag.sx) / scale
+    const y = (event.clientY - noteDrag.sy) / scale
+    setNoteDrag((d) => d && { ...d, x, y, moved: d.moved || Math.hypot(x, y) > 4 })
+    const el = event.currentTarget
+    // Measure after this move is painted (the translate is applied on render).
+    window.requestAnimationFrame(() => setDropPost(el.isConnected ? postUnder(el) : null))
+  }
+  function onNotePointerUp(event) {
+    const d = noteDrag
+    if (!d) return
+    setNoteDrag(null)
+    setDropPost(null)
+    if (!d.moved) return
+    const note = event.currentTarget.getBoundingClientRect()
+    const best = postUnder(event.currentTarget)
+    setPlaceErr('')
+    if (!best) {
+      // Dropped on nothing: back to the column.
+      if (placed[d.id]) setPlaced((prev) => { const next = { ...prev }; delete next[d.id]; return next })
+      return
+    }
+    track('dropped', OBJ.post(postNo(best)), { node: node.id, response: d.id })
+    playSound('note_stick.wav') // the post-it pressed onto the post
+    // Stick it where it was dropped, nudged fully inside the post.
+    const body = labelBodyRef.current.getBoundingClientRect()
+    const r = postRefs.current[best].getBoundingClientRect()
+    const nw = note.width / scale
+    const nh = note.height / scale
+    const px = (r.left - body.left) / scale
+    const py = (r.top - body.top) / scale
+    const pw = r.width / scale
+    const ph = r.height / scale
+    const x = clamp((note.left - body.left) / scale, px, px + Math.max(0, pw - nw))
+    const y = clamp((note.top - body.top) / scale, py, py + Math.max(0, ph - nh))
+    playSound('key_press.mp3')
+    setPlaced((prev) => ({ ...prev, [d.id]: { post: best, x, y } }))
+  }
+
+  /* The Emoji Decoding Card is only wanted while the labels are being decoded.
+     Stage 1 can be left without ever opening it — the labels may have been
+     explained before the game (see setStage('explain') above), or a debug skip
+     — so say the tool is done the moment the stage moves on, or the bag goes on
+     prompting for it all through the reverse-search stage. */
+  useEffect(() => {
+    if (stage === 'label') return
+    window.dispatchEvent(new CustomEvent('lastchance:tool-done', { detail: { id: 'emojiCard' } }))
+  }, [stage])
 
   /* ---- Stage 2 state ---- */
   const [activeId, setActiveId] = useState(null) // product image being uploaded/searched in the engine
@@ -855,7 +1133,7 @@ export default function InfluencerAvenue({ node }) {
   const [heldStamp, setHeldStamp] = useState(null) // the stamp-maker currently "in hand"
   const [trayIndex, setTrayIndex] = useState(0) // mobile: the one image shown in the tray carousel
   // Progress: each correctly decoded label, each stage, each reverse search.
-  useRoomProgress(`${stage}|${POSTS.filter((p) => answers[p.id] === correctWords[p.id]).length}|${Object.keys(searched).length}`)
+  useRoomProgress(`${stage}|${POSTS.filter((p) => answers[p.id] === correctWords[p.id]).length}|${Object.keys(placed).length}|${Object.keys(searched).length}`)
   const heldRef = useRef(null)
   const posRef = useRef({ x: 0, y: 0 }) // last cursor position (viewport px)
 
@@ -916,7 +1194,13 @@ export default function InfluencerAvenue({ node }) {
      If they're still unscrolled after NUDGE_MS, arrows + "Scroll down"
      appear right under the game. */
   const NUDGE_MS = 5000
-  const STAMP_UNLOCK_MS = 15000
+  /* 6s, not 15: the results carry 11-16 words, which readingGate's own ~315 wpm
+     pace puts at 2.6-3.5s, so 15s was four to five times the reading it gates —
+     and it is paid three times over, once per product. The scroll requirement
+     above is what actually evidences the results were looked at; this is only
+     a floor under it, so it needs headroom over the reading time, not a
+     multiple of it. The countdown line below fills over this value. */
+  const STAMP_UNLOCK_MS = 6000
   const resultsScrollRef = useRef(null)
   const [resultsScrolled, setResultsScrolled] = useState({}) // productId -> true
   const [resultsTimed, setResultsTimed] = useState({}) // productId -> true once open long enough
@@ -990,7 +1274,7 @@ export default function InfluencerAvenue({ node }) {
   // DEBUG ONLY: remove this function and the marked button below to restore the full first stage.
   function skipFirstStageForDebug() {
     setDecoderOpen(false)
-    setStage('explain') // land on the reverse-search instructions, not the challenge itself
+    setStage('door') // land on the products-chamber door, not the challenge itself
   }
 
   function submitVerify() {
@@ -1023,16 +1307,91 @@ export default function InfluencerAvenue({ node }) {
     setSolved(true)
   }
 
+  function renderNote(id) {
+    const note = notes.find((n) => n.id === id)
+    const label = answers[id] || ''
+    const word = correctWords[id]
+    const decoded = label === word
+    const state = label.length === word.length && !decoded ? 'bad' : ''
+    const selected = selectedPostId === id && !decoded
+    const spot = placed[id]
+    const dragging = noteDrag?.id === id
+    const draggable = allDecoded && !labelsChecked
+    return (
+      <div
+        key={id}
+        role="button"
+        tabIndex={0}
+        aria-pressed={selected}
+        className={[
+          'ia-note',
+          selected && 'is-selected',
+          decoded && 'is-decoded',
+          draggable && 'is-draggable',
+          dragging && 'is-dragging',
+          spot && 'is-placed',
+          wrongNotes.includes(id) && 'shake',
+        ].filter(Boolean).join(' ')}
+        style={{
+          ...(spot ? { left: spot.x, top: spot.y } : null),
+          ...(dragging ? { translate: `${noteDrag.x}px ${noteDrag.y}px` } : null),
+        }}
+        onMouseDown={(event) => event.preventDefault()}
+        onPointerDown={labelsChecked ? undefined : (event) => onNotePointerDown(event, id)}
+        onPointerMove={draggable ? onNotePointerMove : undefined}
+        onPointerUp={draggable ? onNotePointerUp : undefined}
+        onPointerCancel={() => { setNoteDrag(null); setDropPost(null) }}
+        onKeyDown={(event) => {
+          if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); selectPost(id) }
+        }}
+      >
+        <div className="ia-note-tape" />
+        {decoded ? (
+          // Decoded: the emojis give way to the word, written big.
+          <div className="ia-note-word"
+            style={{ fontSize: `${Math.min(24, Math.floor(NOTE_INNER_W / (shownWord(word).length * 0.72)))}px` }}>
+            {shownWord(word)}
+          </div>
+        ) : (
+          <div className="ia-note-emojis">
+            {note.emojis.map((e, i) => <span key={i}>{e}</span>)}
+          </div>
+        )}
+        {/* Only the clicked post-it shows its letters input. */}
+        {selected && (
+          <div className={`ia-note-input ${state}`} aria-live="polite">
+            <span className="ia-answer-letters" aria-hidden="true">
+              {Array.from({ length: word.length }, (_, index) => (
+                <span key={index} className={`ia-answer-letter ${index === label.length ? 'current' : ''}`}>
+                  {label[index] ? keyLabel(label[index]) : '\u00a0'}
+                </span>
+              ))}
+            </span>
+            {state === 'bad' && <span className="ia-answer-status t-xs">{t('rooms.influencer.stage1.wrong')}</span>}
+          </div>
+        )}
+      </div>
+    )
+  }
+
   return (
     <RoomFrame
       node={node}
-      bgImage={bgUrl('influencer.png')}
+      // Posts: the avenue. The door, then — once through it — the products chamber.
+      bgImage={bgUrl(stage === 'label' || stage === 'labelFeedback' ? 'influencer.png'
+        : stage === 'door' ? 'bg-reverse-search-door.png' : 'bg-reverse-search.webp')}
+      // The chamber card is a step-in, like the room's own briefing.
+      showBack={stage !== 'chamber'}
       // In the reverse search, the back arrow returns to its own explainer
       // (step 1, already read), not to the room's entry briefing.
       onBack={stage === 'verify' ? () => {
         setHeldStamp(null)
         setExplainStep(1)
         setStage('explain')
+      } : stage === 'label' ? () => {
+        // The labels game's back arrow returns to the labels explanation.
+        setDecoderOpen(false)
+        setStage('labelFeedback')
       } : undefined}
       intro={t('rooms.influencer.intro')}
       solved={solved}
@@ -1050,6 +1409,15 @@ export default function InfluencerAvenue({ node }) {
       {/* ============================ STAGE 1 ============================ */}
       {stage === 'label' && (
         <div className="ia-stage ia-label-stage fade-in">
+          {/* Wrong check: same look as Link District's error box, pinned to the top. */}
+          {placeErr && (
+            <div key={placeErrN} className="ia-place-err" role="status">
+              <span>{placeErr}</span>
+              <CloseButton className="ia-place-err-close"
+                onMouseDown={(event) => event.preventDefault()}
+                onClick={() => setPlaceErr('')} />
+            </div>
+          )}
           <div className="ia-head">
             <p className="game-prompt">
               {t('rooms.influencer.stage1.prompt')}
@@ -1066,104 +1434,92 @@ export default function InfluencerAvenue({ node }) {
             )}
           </div>
 
-          <div className="ia-posts">
-            {POSTS.map((p, idx) => {
-              const note = notes.find((n) => n.id === p.id)
-              const copy = postCopy[idx]
-              const label = answers[p.id] || ''
-              const word = correctWords[p.id]
-              const correct = label === word
-              const state = correct ? 'ok' : label.length === word.length ? 'bad' : ''
-              const selected = selectedPostId === p.id
-              return (
-                <article
-                  key={p.id}
-                  className={`ia-post ${correct ? 'solved' : ''} ${selected ? 'selected' : ''}`}
-                  onClick={() => selectPost(p.id)}
-                >
-                  {/* Social card header */}
-                  <div className="ia-card-top">
-                    <div className="ia-avatar" style={{ background: p.hue }}>
-                      {copy.username.charAt(0)}
-                    </div>
-                    <div className="ia-id">
-                      <div className="ia-name">
-                        {copy.username}
-                        {p.verified && (
-                          <span className="ia-verified" title={t('rooms.influencer.stage1.verified')}>✓</span>
-                        )}
-                      </div>
-                      <div className="ia-handle t-xs dim">
-                        @{copy.username} · {copy.followers} {t('rooms.influencer.stage1.followersSuffix')}
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="ia-photo"
-                    style={{
-                      backgroundImage: `url("${influencerImageUrl(p.id, locale)}")`,
-                      backgroundSize: 'cover',
-                    }}>
-                    <span className="ia-photo-tag mono">{copy.product}</span>
-                    <span className="ia-stats t-xs">❤️ {p.likes} · 💬 {p.comments}</span>
-                  </div>
-
-                  <CaptionPreview username={copy.username} caption={copy.caption}
-                    onOpen={(event) => {
-                      event.stopPropagation()
-                      publicationTrigger.current = event.currentTarget
-                      track('opened', OBJ.post(postNo(p.id)), { node: node.id })
-                      setPublicationIndex(idx)
-                    }} />
-
-                  {/* <PostComments comments={copy.comments} hue={p.hue}
-                    liked={commentLikes[p.id]} onToggle={(index) => toggleCommentLike(p.id, index)} /> */}
-
-                  {/* Emoji sticky-note to decode */}
-                  <div className="ia-note">
-                    <div className="ia-note-tape" />
-                    <div className="ia-note-emojis">
-                      {note.emojis.map((e, i) => (
-                        <span key={i}>{e}</span>
-                      ))}
-                    </div>
-                    {/* <div className="ia-note-cap t-xs">{t('rooms.influencer.stage1.decodeMe')}</div> */}
-                  </div>
-
-                  <button
-                    type="button"
-                    className={`ia-answer ${state}`}
-                    aria-pressed={selected}
-                    aria-label={t('rooms.influencer.stage1.selectPost', { name: copy.username })}
-                    onMouseDown={(event) => event.preventDefault()}
-                    /* The card behind this button selects the post too, so without
-                       stopPropagation one click bubbles and reports it twice. */
-                    onClick={(event) => { event.stopPropagation(); selectPost(p.id) }}
+          <div className="ia-label-body" ref={labelBodyRef}>
+            {/* The emoji post-its: decode each (click it → its letters show,
+                type with the emoji keyboard), then drag them onto the posts. */}
+            <div className="ia-notes-dock">
+              {NOTE_ORDER.map((id) => (placed[id]
+                ? <div key={id} className="ia-note-slot" aria-hidden="true" />
+                : renderNote(id)))}
+              <div className="ia-notes-check">
+                <button type="button" className="btn btn-green"
+                  disabled={!allPlaced || labelsChecked}
+                  onMouseDown={(event) => event.preventDefault()}
+                  onClick={checkPlacement}>
+                  {t('rooms.influencer.stage1.checkPlacement')}
+                </button>
+              </div>
+            </div>
+            {/* Post-its stuck on posts: a layer over the posts, so they can be
+                picked up again and dragged elsewhere. */}
+            {NOTE_ORDER.filter((id) => placed[id]).map((id) => renderNote(id))}
+            <div className="ia-posts">
+              {POSTS.map((p, idx) => {
+                const copy = postCopy[idx]
+                return (
+                  // Solid backdrop under each post, so a post at 50% shows this
+                  // colour through it rather than the busy room background.
+                  <div key={p.id} className="ia-post-backdrop">
+                  <article
+                    ref={(el) => { postRefs.current[p.id] = el }}
+                    className={`ia-post ${labelsChecked ? 'solved' : ''} ${noteDrag && dropPost === p.id ? 'is-drop-target' : ''}`}
                   >
-                    <span className="ia-answer-letters" aria-hidden="true">
-                      {Array.from({ length: word.length }, (_, index) => (
-                        <span key={index} className={`ia-answer-letter ${selected && !correct && index === label.length ? 'current' : ''}`}>
-                          {label[index] || '\u00a0'}
-                        </span>
-                      ))}
-                    </span>
-                    <span className="ia-answer-status t-xs" aria-live="polite">
-                      {state === 'bad' ? t('rooms.influencer.stage1.wrong') : null}
-                    </span>
-                  </button>
-                </article>
-              )
-            })}
+                    {/* Social card header */}
+                    <div className="ia-card-top">
+                      <div className="ia-avatar" style={{ background: p.hue }}>
+                        {copy.username.charAt(0)}
+                      </div>
+                      <div className="ia-id">
+                        <div className="ia-name">
+                          {copy.username}
+                          {p.verified && (
+                            <span className="ia-verified" title={t('rooms.influencer.stage1.verified')}>✓</span>
+                          )}
+                        </div>
+                        <div className="ia-handle t-xs dim">
+                          @{copy.username} · {copy.followers} {t('rooms.influencer.stage1.followersSuffix')}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="ia-photo"
+                      style={{
+                        backgroundImage: `url("${influencerImageUrl(p.id, locale)}")`,
+                        backgroundSize: 'cover',
+                      }}>
+                      <span className="ia-photo-tag mono">{copy.product}</span>
+                      <span className="ia-stats t-xs">❤️ {p.likes} · 💬 {p.comments}</span>
+                    </div>
+
+                    <CaptionPreview username={copy.username} caption={copy.caption} full={!mobile} fill={mobile} showButton={mobile}
+                      onOpen={(event) => {
+                        event.stopPropagation()
+                        publicationTrigger.current = event.currentTarget
+                        track('opened', OBJ.post(postNo(p.id)), { node: node.id })
+                        setPublicationIndex(idx)
+                      }} />
+
+                    {/* The comments fill the rest of the card and scroll. */}
+                    {/* Desktop only: on phones the card shows the whole caption instead. */}
+                    {!mobile && <PostComments comments={copy.comments} hue={p.hue}
+                      liked={commentLikes[p.id]} onToggle={(index) => toggleCommentLike(p.id, index)} />}
+
+                  </article>
+                  </div>
+                )
+              })}
+            </div>
+
           </div>
 
-          <div className="ia-decoder-slot">
+          <div className={`ia-decoder-slot ${decoderOpen ? 'is-open' : ''}`}>
             {decoderOpen && (
               <section className="ia-decoder" aria-label={t('rooms.influencer.decoder.title')}>
                 <div className="ia-decoder-head">
                   <strong>{t('rooms.influencer.decoder.title')}</strong>
                   <span className="ia-decoder-target mono" aria-live="polite">
                     {selectedPost
-                      ? postCopy[POSTS.indexOf(selectedPost)]?.username
+                      ? notes.find((n) => n.id === selectedPost.id)?.emojis.join(' ')
                       : t('rooms.influencer.decoder.noSelection')}
                   </span>
                   <CloseButton
@@ -1172,21 +1528,32 @@ export default function InfluencerAvenue({ node }) {
                     onClick={() => setDecoderOpen(false)}
                   />
                 </div>
-                <div className="ia-key-grid">
-                  {Object.entries(EMOJI_KEY).map(([emoji, letter]) => (
+                {/* Two rows of keys, the erase key in its own last column. The
+                    grid is in half-key columns (each key spans two), so when one
+                    row has a key less it shifts by half a key and sits centred. */}
+                <div className={`ia-key-grid ${keypad.length > 26 ? 'is-wide' : ''}`}
+                  style={{ '--key-cols': 2 * (Math.ceil(keypad.length / 2) + 1) }}>
+                  {keypad.map(([emoji, letter], index) => {
+                    const perRow = Math.ceil(keypad.length / 2)
+                    const row = index < perRow ? 1 : 2
+                    const col = row === 1 ? index : index - perRow
+                    const shift = row === 2 && keypad.length % 2 ? 1 : 0
+                    return (
                     <button
                       key={letter}
                       type="button"
+                      style={{ gridRow: row, gridColumn: `${1 + 2 * col + shift} / span 2` }}
                       className={`ia-key-cell ${pressedKey === letter ? 'is-pressed' : ''}`}
                       disabled={!canEdit || selectedAnswer.length >= selectedWord.length}
                       onMouseDown={(event) => event.preventDefault()}
                       onClick={() => enterLetter(letter)}
-                      aria-label={`${letter} ${emoji}`}
+                      aria-label={`${keyLabel(letter)} ${emoji}`}
                     >
                       <span className="ia-key-emoji" aria-hidden="true">{emoji}</span>
-                      <span className="ia-key-letter mono" aria-hidden="true">{letter}</span>
+                      <span className="ia-key-letter mono" aria-hidden="true">{keyLabel(letter)}</span>
                     </button>
-                  ))}
+                    )
+                  })}
                   <button
                     type="button"
                     className={`ia-decoder-erase ${pressedKey === 'erase' ? 'is-pressed' : ''}`}
@@ -1220,36 +1587,70 @@ export default function InfluencerAvenue({ node }) {
       )}
 
       {/* ============= FEEDBACK: what each disclosure label means ============= */}
+      {/* Stage 1 cleared: feedback pop-over over the labelled posts. */}
+      {stage === 'label' && labelsChecked && (
+        <div className="ia-pop-backdrop fade-in">
+          <section className="ia-pop panel clip panel-glow-purple" role="dialog" aria-modal="true"
+            aria-labelledby="ia-stage1-done-title">
+            <div className="ia-pop-icon" aria-hidden="true">🏷️</div>
+            <h3 id="ia-stage1-done-title" className="ia-explain-title">{t('rooms.influencer.stage1Done.title')}</h3>
+            <p className="ia-explain-body">{t('rooms.influencer.stage1Done.body')}</p>
+            <GateButton gate={stage1Done} className="btn-purple btn-lg" onClick={leaveLabels}>
+              {t('rooms.influencer.stage1Done.next')}
+            </GateButton>
+          </section>
+        </div>
+      )}
+
+      {/* ===================== THE PRODUCTS-CHAMBER DOOR ===================== */}
+      {stage === 'door' && (
+        <div className="ia-door-scene fade-in">
+          <div className="ia-door-head">
+            <p className="game-prompt">{t('rooms.influencer.door.prompt')}</p>
+          </div>
+          <DoorArtMap>
+            <button
+              type="button"
+              className="ia-door-hotspot"
+              disabled={doorFading}
+              onMouseDown={(event) => event.preventDefault()}
+              onClick={enterDoor}
+              aria-label={t('rooms.influencer.door.action')}
+            />
+          </DoorArtMap>
+          {doorFading && <div className="ia-door-fade to-black" aria-hidden="true" />}
+        </div>
+      )}
+
+      {/* Through the door: a step-in card, like each room's entry briefing. */}
+      {stage === 'chamber' && (
+        <div className="room-briefing ia-chamber fade-in">
+          <div className="ia-door-fade from-black" aria-hidden="true" />
+          <div className="briefing-card panel clip panel-glow-purple">
+            <div className="briefing-icon accent-purple">🛍️</div>
+            <p className="briefing-text">{t('rooms.influencer.door.chamberIntro')}</p>
+            <button className="btn btn-purple btn-lg briefing-begin" onClick={() => {
+              setExplainStep(1)
+              setStage('explain')
+            }}>
+              {t('common.begin')}
+            </button>
+          </div>
+        </div>
+      )}
+
       {stage === 'labelFeedback' && (
         <div className="ia-stage ia-explain fade-in">
           <div className="ia-explain-card panel clip">
             <h3 className="ia-explain-title">{t('rooms.influencer.labelFeedback.title')}</h3>
             <p className="ia-explain-body">{t('rooms.influencer.labelFeedback.intro')}</p>
 
-            <div className="ia-lf-cards">
-              <div className="ia-lf-card paid">
-                <img className="ia-lf-img" src={bgUrl('influencers/feedback/paid.png')} alt="" />
-                <span className="ia-lf-tag">{t('rooms.influencer.labels.paid')}</span>
-                <div className="ia-lf-desc">{t('rooms.influencer.labelFeedback.paidDesc')}</div>
-                <div className="ia-lf-ex t-xs">{t('rooms.influencer.labelFeedback.paidExample')}</div>
-              </div>
-              <div className="ia-lf-card collab">
-                <img className="ia-lf-img" src={bgUrl('influencers/feedback/collab.png')} alt="" />
-                <span className="ia-lf-tag">{t('rooms.influencer.labels.collab')}</span>
-                <div className="ia-lf-desc">{t('rooms.influencer.labelFeedback.collabDesc')}</div>
-                <div className="ia-lf-ex t-xs">{t('rooms.influencer.labelFeedback.collabExample')}</div>
-              </div>
-              <div className="ia-lf-card gifted">
-                <img className="ia-lf-img" src={bgUrl('influencers/feedback/gifted.png')} alt="" />
-                <span className="ia-lf-tag">{t('rooms.influencer.labels.gifted')}</span>
-                <div className="ia-lf-desc">{t('rooms.influencer.labelFeedback.giftedDesc')}</div>
-                <div className="ia-lf-ex t-xs">{t('rooms.influencer.labelFeedback.giftedExample')}</div>
-              </div>
-            </div>
+            <h4 className="ia-lookfor-title ia-lf-howto">{t('rooms.influencer.stage1.howToSpot')}</h4>
+            <LabelCards />
 
             <GateButton gate={labelFeedback} className="btn-purple btn-lg" onClick={() => {
               track('viewed', OBJ.labelsRecap(), { node: node.id })
-              setStage('explain')
+              setStage('label')
             }}>
               {t('rooms.influencer.labelFeedback.continue')}
             </GateButton>

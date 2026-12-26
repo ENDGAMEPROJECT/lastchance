@@ -1,4 +1,7 @@
+import { useState } from 'react'
 import { useGame, formatTime } from '../game/GameContext.jsx'
+import SurveyModal from './SurveyModal.jsx'
+import { useSurveyOffer } from './SurveyButton.jsx'
 import { useT } from '../i18n/index.jsx'
 import './SessionDialog.css'
 
@@ -13,8 +16,18 @@ import './SessionDialog.css'
 export default function SessionDialog() {
   const { pendingRun, resumeRun, discardRun, NODES } = useGame()
   const t = useT()
+  const survey = useSurveyOffer()
+  /* "Start over" destroys the saved run on the click — the progress, the
+     evidence, the pending survey — and sits next to Resume, so one mis-tap
+     used to end a run that was still going. Arm it first. */
+  const [confirmRestart, setConfirmRestart] = useState(false)
 
   if (!pendingRun) return null
+
+  /* In place of this dialog, not over it: the survey brings its own backdrop
+     and panel, and showing both at once reads as a modal inside a modal.
+     Closing it returns here, with the run still on offer. */
+  if (survey.open) return <SurveyModal onClose={survey.close} onSubmitted={survey.submitted} />
 
   const progress = pendingRun.progress || {}
   const done = Object.values(progress).filter((s) => s === 'done').length
@@ -33,6 +46,14 @@ export default function SessionDialog() {
   const whereId = pendingRun.activeNodeId
     || NODES.find((n) => progress[n.id] === 'available')?.id
   const where = whereId ? t(`nodes.${whereId}.title`) : null
+  /* The saved run reached the final conversation but never had it — all
+     districts cleared, or the clock gone and the player carrying on. Starting
+     over throws that away, and with it the only post-measure of what they
+     learned, so say so rather than letting the button do it quietly. */
+  const postTestPending = (pendingRun.timedOut
+    || (NODES.every((n) => progress[n.id] === 'done') && pendingRun.returnTalked))
+    && !['posttest', 'win', 'lose'].includes(pendingRun.screen)
+
   const evidence = pendingRun.evidence?.length ?? 0
   const tools = pendingRun.inventory?.length ?? 0
 
@@ -49,14 +70,48 @@ export default function SessionDialog() {
           <span>{t('hints.stats.evidence')}: {evidence}</span>
           <span>{t('hints.stats.tools')}: {tools}</span>
         </p>
-        <div className="session-actions">
-          <button type="button" className="btn btn-cyan btn-lg" onClick={resumeRun} autoFocus>
-            {t('session.resume')}
-          </button>
-          <button type="button" className="btn btn-magenta" onClick={discardRun}>
-            {t('session.restart')}
-          </button>
-        </div>
+        {postTestPending && (
+          <p className="session-pending">{t('session.postTestPending')}</p>
+        )}
+        {confirmRestart ? (
+          /* Armed: say plainly what the button is about to do, then ask again.
+             The lines above already give the specifics — districts cleared,
+             time left, the unanswered survey — so this says only what they do
+             not: that it cannot be undone. Back is the focused default,
+             because the safe action should be the easy one. */
+          <>
+            <p className="session-confirm" role="alert">{t('session.confirmRestart')}</p>
+            <div className="session-actions">
+              <button type="button" className="btn btn-cyan btn-lg" onClick={() => setConfirmRestart(false)} autoFocus>
+                {t('common.back')}
+              </button>
+              <button type="button" className="btn btn-magenta" onClick={discardRun}>
+                {t('session.restart')}
+              </button>
+            </div>
+          </>
+        ) : (
+          <div className="session-actions">
+            <button type="button" className="btn btn-cyan btn-lg" onClick={resumeRun} autoFocus>
+              {t('session.resume')}
+            </button>
+            {/* The feedback survey, from here rather than only from an ending:
+                whoever is looking at this dialog may be coming back to a run
+                they will not finish, at whatever point they left it. Gone once
+                answered, so a second refresh does not ask again. */}
+            {!survey.done && (
+              <button type="button" className="btn btn-amber" onClick={survey.show}>
+                {t('survey.bannerButton')}
+              </button>
+            )}
+            {/* Quieter when there is something to lose: the warning above says
+                what, and the default action should be the safe one. */}
+            <button type="button" className={postTestPending ? 'btn btn-ghost' : 'btn btn-magenta'}
+              onClick={() => setConfirmRestart(true)}>
+              {t('session.restart')}
+            </button>
+          </div>
+        )}
       </div>
     </div>
   )

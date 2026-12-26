@@ -326,7 +326,7 @@ export default {
     "eyebrow": "We are inside",
     "titleLead": "Welcome to the",
     "titleAccent": "PHYSICAL INTERNET",
-    "friendLine": "Alright: you've got {minutes} minutes to convince me this deal is a scam. If that clock hits zero, I'm buying the {product}.",
+    "friendLine": "Alright: you've got {minutes} minutes to convince me this deal is a scam. If that clock hits zero, I'm buying {product}.",
     "playerLine": "Yes, we have a deal. Let's uncover why this offer is a scam, and how it was built.",
     "toolsTitle": "First, the gear",
     "toolsIntro": "Two things travel with you everywhere in here. You'll find them in the bar at the top of the screen.",

@@ -4,11 +4,11 @@ import { track, OBJ } from '../../game/xapi.js'
 import { useT } from '../../i18n/index.jsx'
 import { useStage } from '../Stage.jsx'
 import { GAME_MINUTES } from '../../game/gameData.js'
-import { playSound, stopSound } from '../../game/sound.js'
+import { playSound, stopSound, setAmbience } from '../../game/sound.js'
 import { DEBUG, settings } from '../../game/settings.js'
 import { bgUrl } from '../../game/assets.js'
 import DialogNav from './DialogNav.jsx'
-import HoloTunnel from '../HoloTunnel.jsx'
+import PortalTunnel from '../PortalTunnel.jsx'
 import DialogScene, { sceneBackground } from './DialogScene.jsx'
 import './screens.css'
 import './pretest.css'
@@ -22,7 +22,7 @@ const { letterMs: LETTER_MS, holdMs: HOLD_MS } = settings.typewriter
 // Intro timeline (motion only): the coded holographic tunnel (HoloTunnel)
 // runs with the portal rings over it; in its last FLASH_MS the core swells to a whiteout; the white fades
 // to black (WHITE_MS), then the black slowly fades to the scene (BLACK_MS).
-const TUNNEL_MS = settings.portal.tunnelMs
+const TUNNEL_MS = settings.portal.video ? settings.portal.videoMs : settings.portal.tunnelMs
 const FLASH_MS = 1900
 const WHITE_MS = 1800
 const BLACK_MS = 6000
@@ -84,6 +84,8 @@ export default function EnterScreen() {
   // The whoosh rides the tunnel into the Physical Internet; stopped if the
   // player leaves mid-tunnel so it can't keep ringing.
   const tunnel = phase === 'tunnel'
+  // The Physical Internet's hum starts once the player is through the portal.
+  useEffect(() => { setAmbience(phase === 'done' ? 'internet' : null) }, [phase])
   useEffect(() => {
     if (!tunnel) return
     playSound('portal_whoosh.mp3')
@@ -171,6 +173,10 @@ export default function EnterScreen() {
   // The empty arrival scene shows until the dialogue starts (and during the HUD tour).
   const backdrop = intro || step.who === 'tour' ? 'initial' : step.who
   const name = step.who === 'player' ? narrative.player : friend
+  /* Which of the two is talking, by ID: the display name is translatable
+     (getNarrative), so comparing it to 'Mia' would silently pick the wrong
+     bubble in any language that renames the characters. */
+  const speakerId = step.who === 'player' ? narrative.character : narrative.friendId
   const glitchBackground = backdrop === 'initial'
     ? { backgroundImage: `url(${bgUrl('initial-ph-internet.png')})` }
     : sceneBackground(narrative.internetScene, backdrop)
@@ -243,7 +249,7 @@ export default function EnterScreen() {
         </div>
 
         {!intro && step.who !== 'tour' && (
-          <div key={stepIndex} className={`pretest-speech ${name === 'Mia' ? 'is-mia' : 'is-max'}`}>
+          <div key={stepIndex} className={`pretest-speech ${speakerId === 'mia' ? 'is-mia' : 'is-max'}`}>
             <div className="pretest-speech-name" data-text={name} aria-hidden="true">{name}</div>
             <p className="pretest-line" aria-label={step.text} aria-live="polite" aria-atomic="true">
               <span aria-hidden="true">
@@ -271,7 +277,7 @@ export default function EnterScreen() {
         )}
       </div>
 
-      {phase === 'tunnel' && <HoloTunnel className="enter-video-host" rampMs={TUNNEL_MS} paused={paused} />}
+      {phase === 'tunnel' && <PortalTunnel className="enter-video-host" rampMs={TUNNEL_MS} paused={paused} />}
       {phase === 'tunnel' && (
         <div className="portal-warp enter-warp is-playing" aria-hidden
           style={{ '--flash': `${FLASH_MS}ms`, '--flash-delay': `${Math.max(0, TUNNEL_MS - FLASH_MS)}ms` }}>

@@ -61,17 +61,41 @@ export const settings = {
      messages are short and the speaker is "typing" at you. */
   typewriter: { letterMs: 25, holdMs: 1500, chatMs: 12 },
 
-  /* The portal trip (school ⇄ Physical Internet): how long the coded
-     holographic tunnel (HoloTunnel) runs before the core flashes to white.
-     The tunnel loops, so any length works; it speeds up over this time. */
-  portal: { tunnelMs: 9000 },
+  /* The portal trip (school ⇄ Physical Internet).
+     video: true = play the tunnel video (PortalTunnel); the trip then lasts
+     videoMs, the clip's length. If the video can't play (blocked autoplay,
+     slow network, a stall) the coded tunnel (HoloTunnel) takes over.
+     video: false = always the coded tunnel, for tunnelMs (it loops, so any
+     length works; it speeds up over this time). */
+  portal: { video: true, videoMs: 4460, tunnelMs: 9000 },
   /* Ads Corridor: true = the room goes dark while the Truth Flashlight is on
      (only the beam lights the wall); false = the room stays lit, so the other
      glossy posters stay visible and the beam just flips the one under it. */
-  adsCorridor: { darkRoom: false, litDim: 0.25 }, // litDim: how much the lit room darkens (0–1)
+  /* Looped background sounds (public/sounds), one at a time, cross-faded:
+     internet — the Physical Internet: arrival, map, rooms, return talk.
+     school   — the pre-test and post-test conversations at school.
+     Silent in the portal tunnels and on the welcome / end screens.
+     volume 0–1 per track; fadeMs = fade in/out. */
+  ambience: {
+    fadeMs: 1500,
+    tracks: {
+      internet: { file: 'bg_sound_noise.mp3', volume: 0.4 },
+      school: { file: 'ambience_school.mp3', volume: 0.05 },
+    },
+  },
+  adsCorridor: { darkRoom: false, litDim: 0.5 }, // litDim: how much the lit room darkens (0–1)
 
-  /* Remind players to inspect their tools after BOTH thresholds are met. */
-  bagReminder: { clicks: 2, delayMs: 25000 },
+  /* Once the final conversation is available — all districts cleared, or the
+     clock gone and the player carrying on — nudge the Map button for `showMs`
+     every `everyMs`, so an unfinished post-test is not forgotten. */
+  decisionReminder: { everyMs: 90000, showMs: 6000 },
+
+  /* Remind players to inspect their tools — whichever of these comes FIRST:
+     `afterClicksMs` once they have clicked `clicks` times in the room (they
+     are clearly trying things, so prompt quickly), or `idleMs` regardless of
+     clicks (so someone who just sits there is still helped). Opening the bag
+     or making puzzle progress restarts both; using the tool stops them. */
+  bagReminder: { clicks: 2, afterClicksMs: 5000, idleMs: 20000 },
 
   /* Hints unlock one at a time: the first is open straight away, and each
      next one only becomes available `unlockDelayMs` after the previous one

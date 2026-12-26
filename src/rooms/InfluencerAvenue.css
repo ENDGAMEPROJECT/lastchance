@@ -261,7 +261,101 @@
 .ia-label-stage .ia-head { flex: none; flex-wrap: nowrap; }
 .ia-label-stage .ia-head .game-prompt { flex: 1; margin: 0; }
 
-/* ---------- Stage 1: posts row ---------- */
+/* ---------- Stage 1: post-its column + posts row ---------- */
+.ia-label-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 16px;
+  position: relative; /* stuck post-its are placed in it, over the posts */
+}
+/* 200px column on the left holding the three emoji post-its. Above the posts
+   so a post-it being dragged passes over them. */
+.ia-notes-dock {
+  flex: none;
+  width: 250px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 22px;
+  padding-top: 12px;
+  position: relative;
+  z-index: 5;
+}
+.ia-note-slot { flex: none; width: 176px; height: 0; }
+/* Check button, at the bottom of the post-its column. */
+.ia-notes-check {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+.ia-notes-check .btn {
+  /* As wide as its label, on one line, in every language (COMPROBAR
+     ETIQUETAS is long, PROVERI OZNAKE short); tighter tracking and side
+     padding than a plain .btn so the long ones still fit the column. */
+  width: max-content;
+  max-width: none;
+  white-space: nowrap;
+  letter-spacing: 0.06em;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+/* Wrong placement notice: Link District's error box (.ld-block-progress.is-error),
+   pinned over the top of the stage. */
+.ia-label-stage { position: relative; }
+.ia-place-err {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  translate: -50% 0; /* not transform: the shake animates transform */
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: max-content;
+  max-width: min(720px, 90%);
+  padding: 11px 12px 11px 15px;
+  border: 2px solid var(--red);
+  border-radius: 10px;
+  background: rgba(90, 12, 30, 0.9);
+  box-shadow: 0 0 22px rgba(255, 59, 92, 0.5), inset 0 0 18px rgba(255, 59, 92, 0.12);
+  color: #ffb8c4;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.4;
+  animation: shake 0.4s ease;
+}
+.ia-place-err > span { flex: 1; min-width: 0; }
+.ia-place-err { align-items: flex-start; }
+/* Red ✕, at the top of the notice (not centred on it). */
+.close-btn.ia-place-err-close {
+  --size: 28px;
+  flex: none;
+  align-self: flex-start;
+  margin-top: -2px;
+  border-color: var(--red);
+  background: rgba(60, 6, 20, 0.95);
+  color: #ff5c78;
+  box-shadow: 0 0 10px rgba(255, 59, 92, 0.45);
+}
+.close-btn.ia-place-err-close svg { filter: drop-shadow(0 0 3px rgba(255, 59, 92, 0.6)); }
+.close-btn.ia-place-err-close:hover {
+  color: #fff;
+  border-color: #ff5c78;
+  background: rgba(120, 14, 36, 0.95);
+  box-shadow: 0 0 14px rgba(255, 59, 92, 0.7);
+}
+@media (max-width: 1180px) {
+  .ia-place-err { font-size: calc(0.9rem * var(--text-boost, 1)); }
+  .close-btn.ia-place-err-close { --size: 40px; }
+}
+@media (prefers-reduced-motion: reduce) { .ia-place-err { animation: none; } }
+.ia-label-body .ia-posts { flex: 1; min-width: 0; margin: 0; }
 .ia-posts {
   flex: 1;
   min-height: 0;
@@ -285,11 +379,23 @@
   border: 1px solid var(--line);
   background: var(--panel);
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
-  cursor: pointer;
+  position: relative; /* a stuck post-it is placed inside it */
   transition: border-color 0.25s, box-shadow 0.25s;
 }
-.ia-post:hover { border-color: var(--cyan); }
 .ia-post > * { flex-shrink: 0; }
+/* The post-its moved out of the cards: the comments take the freed space
+   (whatever is left under the photo and caption) and scroll inside it. */
+.ia-post { overflow: hidden; }
+.ia-post > .ia-caption { margin-bottom: 0; }
+.ia-post > .ia-comments { flex: 1 1 0; height: auto; min-height: 60px; }
+/* Desktop: the cards fill the stage down to the bottom (the comments grow).
+   The keyboard's slot only takes room while it's open; the cards then get
+   shorter from the bottom (their tops, and the post-its on them, stay put). */
+@media (min-width: 1181px) {
+  .ia-posts { grid-template-rows: minmax(0, 1fr); }
+  .ia-post { height: auto; min-height: 0; }
+  .ia-decoder-slot:not(.is-open) { height: 0; }
+}
 /* Mobile (≤1180px, = settings.mobile.breakpoint): text is boosted per device
    and the keyboard below is taller, so a fixed card height would spill under
    the keyboard on some phones. Instead the cards fill exactly the row left
@@ -298,7 +404,39 @@
 @media (max-width: 1180px) {
   .ia-posts { grid-template-rows: minmax(0, 1fr); }
   .ia-post { height: auto; min-height: 0; }
-  .ia-post > .ia-photo { flex: 1 1 0; height: auto; min-height: 48px; }
+  /* Every photo the same height (a share of the card, all cards are the same
+     height), shown whole over a dark backdrop rather than cropped; the caption
+     takes the rest and is cut to the lines that fit. */
+  .ia-post > .ia-photo {
+    flex: 0 0 55%;
+    height: auto;
+    min-height: 120px;
+    background-size: contain !important;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: #08090b;
+  }
+  .ia-post > .ia-caption.is-fill { flex: 1 1 0; min-height: 1.3em; overflow: hidden; margin-bottom: 0; }
+}
+/* A post-it being dragged is more than half over this post. */
+.ia-post-backdrop {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 8px;
+  background: #1c1a2e; /* dark purple-blue-grey */
+}
+.ia-post-backdrop > .ia-post { flex: 1 1 auto; min-height: 0; }
+/* Posts sit at 30% until hovered (or a dragged post-it is over one, or the
+   keyboard is focused inside one). */
+.ia-label-stage .ia-post { opacity: 0.3; transition: opacity 0.2s, border-color 0.25s, box-shadow 0.25s; }
+.ia-label-stage .ia-post:hover,
+.ia-label-stage .ia-post.is-drop-target,
+.ia-label-stage .ia-post:has(:focus-visible) { opacity: 1; }
+.ia-post.is-drop-target {
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 1px var(--cyan), 0 0 22px rgba(22, 242, 255, 0.5), 0 10px 24px rgba(0, 0, 0, 0.45);
 }
 .ia-post.solved {
   border-color: var(--green);
@@ -384,8 +522,7 @@
   height: 80px;
   overflow-y: auto;
   overscroll-behavior: contain;
-  scrollbar-width: thin;
-  scrollbar-color: #62666e #202327;
+  --sb-thumb: #62666e; --sb-thumb-hover: #8a8f98; /* grey, like the social-app card */
   list-style: none;
   margin: 0;
   padding: 10px 8px;
@@ -474,7 +611,7 @@ button.ia-view-publication {
 }
 .ia-view-publication:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
 .ia-publication {
-  transform: scale(0.67);
+  transform: scale(0.871); /* was 0.67, +30% */
   transform-origin: center;
   width: min(1100px, 94vw);
   height: min(650px, 90dvh);
@@ -510,7 +647,9 @@ button.ia-view-publication {
 .ia-publication-author > span { font-size: 0.75rem; color: #a4aab3; }
 /* Look + size: shared .close-btn (CloseButton). Only its spot here. */
 .ia-publication-close { align-self: start; }
-.ia-publication-thread { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #62666e #202327; }
+/* Phone: half the shared mobile close-button size (78px). */
+@media (max-width: 1180px) { .close-btn.ia-publication-close { --size: 39px; } }
+.ia-publication-thread { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; --sb-thumb: #62666e; --sb-thumb-hover: #8a8f98; }
 .ia-publication-caption { font-family: var(--font-neogrotesk); 
   margin: 0; padding: 22px 20px; font-size: 0.9rem; line-height: 1.55; overflow-wrap: anywhere; 
 @media (max-width: 1180px) {
@@ -541,11 +680,13 @@ button.ia-view-publication {
   .ia-publication-footer { padding: 10px 14px; }
 }
 
-/* Emoji sticky-note */
+/* Emoji post-it: click → its letters input shows; decoded → the word, big;
+   all three decoded → draggable onto the posts. */
 .ia-note {
   position: relative;
-  align-self: center;
-  width: 82%;
+  flex: none;
+  height: 110px;
+  width: 226px;
   padding: 12px 10px 8px;
   background: linear-gradient(160deg, #FFFFFF, #fdffdc);
   color: #4a3a00;
@@ -553,6 +694,80 @@ button.ia-view-publication {
   box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
   transform: rotate(-1.4deg);
   text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;  
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+
+}
+.ia-notes-dock .ia-note:nth-child(2) { transform: rotate(1.2deg); }
+.ia-notes-dock .ia-note:hover,
+.ia-notes-dock .ia-note:focus-visible {
+  transform: rotate(0deg) scale(1.05);
+  box-shadow: 0 0 0 2px rgba(22, 242, 255, 0.55), 0 10px 22px rgba(0, 0, 0, 0.55);
+  outline: none;
+}
+.ia-note.is-selected {
+  box-shadow: 0 0 0 2px var(--cyan), 0 0 16px rgba(22, 242, 255, 0.45), 0 8px 18px rgba(0, 0, 0, 0.5);
+}
+.ia-note.is-draggable { cursor: grab; touch-action: none; }
+.ia-note.is-dragging {
+  z-index: 50;
+  cursor: grabbing;
+  transition: none;
+  transform: rotate(3deg) scale(1.06);
+  box-shadow: 0 18px 32px rgba(0, 0, 0, 0.6);
+}
+/* Stuck on its post, where it was dropped. */
+.ia-note.is-placed {
+  position: absolute;
+  z-index: 6;
+  transform: rotate(-2deg);
+}
+.ia-note.is-placed.is-dragging { z-index: 50; }
+.ia-note-word {
+  padding: 4px 0 6px;
+  font-family: var(--font-retro);
+  font-weight: 900;
+  line-height: 1.05;
+  color: #1a1400;
+  overflow-wrap: anywhere;
+}
+/* The small letters input under the emojis (only on the clicked post-it). */
+.ia-note-input {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 4px 3px;
+  border: 1px solid rgba(74, 58, 0, 0.35);
+  border-radius: 4px;
+  background: rgba(4, 8, 20, 0.85);
+  color: var(--text);
+}
+.ia-note-input.bad { border-color: var(--red); color: var(--red); }
+.ia-note-input .ia-answer-letters { gap: 3px; }
+.ia-note-input .ia-answer-letter {
+  flex: 0 1 15px;
+  width: 15px;
+  height: 20px;
+  font-size: 0.85rem;
+  line-height: 18px;
+}
+/* Phone: the letters input is 60% bigger (long words still shrink to fit). */
+@media (max-width: 1180px) {
+  .ia-note-input { padding: 6px 6px 5px; gap: 3px; }
+  .ia-note-input .ia-answer-letters { gap: 5px; }
+  .ia-note-input .ia-answer-letter {
+    flex: 0 1 24px;
+    width: 24px;
+    height: 32px;
+    font-size: 1.36rem;
+    line-height: 29px;
+  }
 }
 .ia-note-tape {
   position: absolute;
@@ -565,9 +780,23 @@ button.ia-view-publication {
   display: flex; flex-wrap: wrap; gap: 5px;
   justify-content: center;
   font-size: 1.25rem; line-height: 1;
-  padding: 0.2rem 0 0.6rem 0
+  padding: 0.2rem 0 0.6rem 0;
 }
 .ia-note-cap { margin-top: 5px; color: #7a6410; font-style: italic; }
+/* Phone: smaller post-its with smaller emojis (one line for most words), so
+   the column of three plus the Check button fits above the open keyboard. */
+@media (max-width: 1180px) {
+  /* At least the post-its' width; wider when a language's Check label needs it. */
+  .ia-notes-dock { width: max-content; min-width: 216px; gap: 10px; padding-top: 4px; }
+  .ia-note { width: 200px; height: auto; min-height: 58px; padding: 7px 3px 3px; gap: 3px; }
+  .ia-note-emojis { gap: 1px; font-size: 20px; padding: 0; } /* 15px + 30% */
+  .ia-note-tape { width: 44px; height: 12px; top: -6px; }
+  .ia-note-input { padding: 3px 3px 2px; }
+  /* Check labels: 30% smaller than the phone .btn (font, padding, width). */
+  .ia-notes-check .btn { font-size: calc(1rem * 1.33 * 0.7); padding: 11px 14px; }
+  .ia-note-input .ia-answer-letters { gap: 3px; }
+  .ia-note-input .ia-answer-letter { flex: 0 1 20px; width: 20px; height: 27px; font-size: 1.1rem; line-height: 25px; }
+}
 
 /* The selected post receives letters from the decoder keyboard. */
 .ia-answer {
@@ -663,7 +892,7 @@ button.ia-view-publication {
    30px (39px on mobile) strip — still 50% bigger on mobile, like the rest. */
 .close-btn.ia-decoder-close { --size: 30px; margin-left: 4px; }
 .ia-decoder-erase {
-  grid-column: 14;
+  grid-column: -3 / -1; /* the last key's width (two half-columns), whatever the keypad's size */
   grid-row: 1 / span 2;
   width: auto;
   height: auto;
@@ -676,7 +905,9 @@ button.ia-view-publication {
 }
 .ia-key-grid {
   display: grid;
-  grid-template-columns: repeat(14, minmax(0, 1fr));
+  /* --key-cols is set by the room, in half-key columns: (keys per row + the
+     erase key) × 2. */
+  grid-template-columns: repeat(var(--key-cols, 28), minmax(0, 1fr));
   grid-template-rows: repeat(2, 46px);
   gap: 6px;
 }
@@ -700,6 +931,14 @@ button.ia-view-publication {
   outline: 2px solid var(--cyan);
   outline-offset: 2px;
 }
+/* The keyboard's emojis and the post-its' must look the same. Buttons don't
+   inherit the page font (they fell back to Arial, i.e. the system emoji), so
+   both name the game's own emoji font first (game/emojiFont.js), with each
+   platform's colour emoji font behind it for browsers that can't paint it. */
+.ia-key-emoji,
+.ia-note-emojis {
+  font-family: 'Game Emoji', 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+}
 .ia-key-emoji { font-size: 1.25rem; line-height: 1; }
 .ia-key-letter { color: #fff; font-size: 0.9rem; font-weight: 700; }
 /* Mobile (≤1180px, = settings.mobile.breakpoint): the keyboard already spans
@@ -713,6 +952,11 @@ button.ia-view-publication {
   .ia-key-grid { grid-template-rows: repeat(2, 60px); gap: 8px; }
   .ia-key-emoji { font-size: calc(1.25rem * 1.1); }
   .ia-key-letter { font-size: calc(0.9rem * 1.3); }
+  /* Finnish and Serbian keypads have more keys, so narrower cells: the letter
+     goes under its emoji instead of beside it. */
+  .ia-key-grid.is-wide { gap: 6px; }
+  .ia-key-grid.is-wide .ia-key-cell { flex-direction: column; gap: 2px; padding: 2px; }
+  .ia-key-grid.is-wide .ia-key-letter { font-size: 0.95rem; line-height: 1; }
 }
 
 /* ---------- Stage 2: products ---------- */
@@ -1583,7 +1827,7 @@ grid-template-columns: 1fr 1fr 1fr;
   position: relative;
   flex: none;
   width: 820px;
-  height: 330px;
+  height: 360px;
   text-align: left;
   margin: 12px 0;
 
@@ -1655,7 +1899,7 @@ grid-template-columns: 1fr 1fr 1fr;
   top: 0;
   right: 0;
   bottom: 0;
-  height: 336px;
+  height: 356px;
   display: flex;
   flex-direction: column;
   border-radius: var(--radius);
@@ -1938,3 +2182,137 @@ grid-template-columns: 1fr 1fr 1fr;
 
 /* a result that is the seller's own ad (ProductArt) clips to the photo's rounded corners */
 .ia-art.ia-match-img { height: auto; }
+
+/* ---- HUD info (i) pop-over content (InfluencerInfo) ---- */
+.ia-info { display: flex; flex-direction: column; align-items: stretch; gap: 12px; text-align: left; }
+.ia-info .ia-explain-body { max-width: none; }
+.ia-info .ia-lookfor-title { margin: 4px 0 0; }
+.ia-info .ia-lookfor-img.has-image { width: 180px; min-width: 0; min-height: 0; height: auto; }
+.ia-info .ia-lookfor-img.has-image img { height: 140px; }
+.ia-info .ia-explain-instructions { margin: 0; }
+/* Desktop: the two "what to look for" cards side by side, image on top, and
+   every photo in the same-height box (phone keeps the stacked layout). */
+@media (min-width: 1181px) {
+  .ia-info-lookfor { display: flex; align-items: stretch; gap: 14px; }
+  .ia-info-lookfor .ia-lookfor-card { flex: 1 1 0; flex-direction: column; align-items: stretch; }
+  .ia-info .ia-lookfor-img.has-image { width: 100%; height: 150px; }
+  .ia-info .ia-lookfor-img.has-image img { width: 100%; height: 150px; object-fit: contain; }
+  .ia-info .ia-lookfor-pair { width: 100%; justify-content: center; gap: 12px; }
+  .ia-info .ia-lookfor-pair-item { flex: 1 1 0; width: auto; }
+  .ia-info .ia-lookfor-pair-item + .ia-lookfor-pair-item { margin-top: 0; }
+  .ia-info .ia-lookfor-pair-item img { width: 100%; border-radius: 5px; height: 110px; object-fit: contain; }
+}
+@media (max-width: 1180px) {
+  .ia-info .ia-explain-body { font-size: calc(1rem * var(--text-boost, 1)); }
+}
+
+/* ---- Stage 1 cleared: feedback pop-over over the labelled posts ---- */
+.ia-pop-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(2, 3, 10, 0.62);
+}
+.ia-pop {
+  max-width: 580px;
+  width: 100%;
+  padding: 24px 30px 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+.ia-pop-icon { font-size: 2.6rem; line-height: 1; filter: drop-shadow(0 0 14px var(--purple)); }
+.ia-pop .ia-explain-body { margin: 0 0 8px; }
+@media (max-width: 1180px) {
+  .ia-pop { max-width: 820px; }
+}
+
+/* =========================================================
+   THE PRODUCTS-CHAMBER DOOR (bg-reverse-search-door.png)
+   Same mechanics as the Algorithm Room's door: the keypad in the picture is
+   the only hotspot, aligned with the background's cover sizing.
+   ========================================================= */
+.ia-door-scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px 0 0;
+  text-align: center;
+}
+.ia-door-head {
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
+  margin: 0 16px;
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: rgba(14, 6, 24, 0.74);
+  border: 1px solid rgba(168, 85, 247, 0.45);
+  backdrop-filter: blur(2px);
+}
+.ia-door-head .game-prompt { margin: 0; }
+@media (max-width: 1180px) {
+  .ia-door-head { max-width: 760px; }
+}
+/* Match the fixed stage (scene padding included), like .ar-door-keypad-map. */
+.ia-door-map {
+  position: absolute;
+  left: calc(50% - 640px);
+  top: -12px;
+  width: 1280px;
+  height: calc(100% + 28px);
+  pointer-events: none;
+  overflow: visible;
+}
+/* the background image's own pixel box, centred; DoorArtMap scales it to cover */
+.ia-door-art {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1677px;
+  height: 938px;
+  margin: -469px 0 0 -838.5px;
+  transform-origin: 50% 50%;
+}
+/* hotspot over the pictured door (frame included), in image px */
+.ia-door-hotspot {
+  position: absolute;
+  left: 590px;
+  top: 130px;
+  width: 500px;
+  height: 685px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  outline: none;
+}
+.ia-door-hotspot:focus-visible { outline: 3px solid var(--magenta); outline-offset: 4px; }
+/* The fade through the door: to black on the door, from black in the chamber.
+   Sized like .ia-door-map so it covers the whole scene. */
+.ia-door-fade {
+  position: absolute;
+  left: calc(50% - 640px);
+  top: -12px;
+  width: 1280px;
+  height: calc(100% + 28px);
+  z-index: 70;
+  background: #000;
+  pointer-events: none;
+}
+.ia-door-fade.to-black { animation: ia-fade-in 0.7s ease-in forwards; }
+.ia-door-fade.from-black { animation: ia-fade-out 0.6s ease-out forwards; }
+@keyframes ia-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ia-fade-out { from { opacity: 1; } to { opacity: 0; } }
+
+/* Through the door: the step-in card fills the room body like the briefing. */
+.ia-chamber { position: relative; height: 100%; }
