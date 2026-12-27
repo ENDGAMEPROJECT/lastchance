@@ -12,8 +12,13 @@ import { DEBUG, settings } from '../../game/settings.js'
 
 /* Typewriter pacing lives in settings.typewriter so the narrated screens
    stay in step with each other; a line's reading time is its typing time
-   plus HOLD_MS, so it always finishes. */
-const { letterMs: LETTER_MS, holdMs: HOLD_MS } = settings.typewriter
+   plus the hold, so it always finishes.
+
+   The hold is read per line rather than destructured here: it follows the
+   room's reading-waits setting, which arrives with the content bundle after
+   this module has been evaluated. */
+const LETTER_MS = settings.typewriter.letterMs
+const holdMs = () => settings.typewriter.holdMs
 
 // Same reading pace / fade as the portal arrival (EnterScreen).
 const TUNNEL_MS = settings.portal.video ? settings.portal.videoMs : settings.portal.tunnelMs // video length, or the coded tunnel's
@@ -23,7 +28,7 @@ const WHITE_HOLD_MS = 2000 // the core's whiteout holds on white before the post
 // fades to the scene (same curve and length as EnterScreen's BLACK_MS).
 const HOLD_BLACK_MS = 1500
 const BLACK_MS = 1000
-const readingTime = (text) => text.length * LETTER_MS + HOLD_MS // type it out, then hold
+const readingTime = (text) => text.length * LETTER_MS + holdMs() // type it out, then hold
 
 /* Back in the Physical Internet after the last district: a short player/friend
    exchange, then "Go back to the real world" → the map. Its Final Decision

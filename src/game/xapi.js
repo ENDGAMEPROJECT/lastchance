@@ -32,7 +32,7 @@ import { DEBUG } from './settings.js'
 import { xapiEndpoint, xapiAuth } from '../content/config.js'
 import { roomSetting } from '../content/external.js'
 import { IS_CHALLENGES } from './mode.js'
-import { READING_WAITS_ARM } from './readingWait.js'
+import { readingWaitsArm } from './readingWait.js'
 
 /* Read per statement, not once at import: config.json next to index.html can
    point a deployed copy of this build at a different LRS, and it is loaded
@@ -348,7 +348,7 @@ export function initActor({ alias, age, character, lang, mode }) {
       // The challenges mode asks for no age: left out rather than sent as null.
       ...(age === undefined ? {} : { [EXT.playerAge]: Number.parseInt(age, 10) }),
       [EXT.lang]: lang,
-      [EXT.readingWaits]: READING_WAITS_ARM,
+      [EXT.readingWaits]: readingWaitsArm(),
       ...(mode ? { [EXT.mode]: mode } : {}),
     },
     character,

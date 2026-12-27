@@ -1,4 +1,4 @@
-import { READING_WAITS } from './readingWait.js'
+import { readingWaits } from './readingWait.js'
 
 /* ============================================================
    GAME SETTINGS — tweak how the game looks and plays here.
@@ -75,7 +75,10 @@ export const settings = {
      experiment turns off on a no-wait day (readingWait.js). The typing speed
      is left alone: a line cannot be read before it has been typed, so
      shortening that would cut into reading rather than into waiting. */
-  typewriter: { letterMs: 25, holdMs: READING_WAITS ? 1500 : 0, chatMs: 12 },
+  /* A getter for the same reason as timerMinutes: a room can ask for its
+     waits to be always on or always off, and that is read from its content
+     bundle after this module is evaluated. */
+  typewriter: { letterMs: 25, get holdMs() { return readingWaits() ? 1500 : 0 }, chatMs: 12 },
 
   /* The portal trip (school ⇄ Physical Internet).
      video: true = play the tunnel video (PortalTunnel); the trip then lasts

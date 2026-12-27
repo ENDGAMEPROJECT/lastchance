@@ -6,7 +6,7 @@ import { useStage } from '../Stage.jsx'
 import { gameMinutes } from '../../game/gameData.js'
 import { playSound, stopSound, setAmbience } from '../../game/sound.js'
 import { DEBUG, settings } from '../../game/settings.js'
-import { READING_WAITS } from '../../game/readingWait.js'
+import { readingWaits } from '../../game/readingWait.js'
 import { bgUrl } from '../../game/assets.js'
 import DialogNav from './DialogNav.jsx'
 import PortalTunnel from '../PortalTunnel.jsx'
@@ -17,8 +17,13 @@ import './enter.css'
 
 /* Typewriter pacing lives in settings.typewriter so the narrated screens
    stay in step with each other; a line's reading time is its typing time
-   plus HOLD_MS, so it always finishes. */
-const { letterMs: LETTER_MS, holdMs: HOLD_MS } = settings.typewriter
+   plus the hold, so it always finishes.
+
+   The hold is read per line rather than destructured here: it follows the
+   room's reading-waits setting, which arrives with the content bundle after
+   this module has been evaluated. */
+const LETTER_MS = settings.typewriter.letterMs
+const holdMs = () => settings.typewriter.holdMs
 
 // Intro timeline (motion only): the coded holographic tunnel (HoloTunnel)
 // runs with the portal rings over it; in its last FLASH_MS the core swells to a whiteout; the white fades
@@ -27,7 +32,7 @@ const TUNNEL_MS = settings.portal.video ? settings.portal.videoMs : settings.por
 const FLASH_MS = 1900
 const WHITE_MS = 1800
 const BLACK_MS = 6000
-const readingTime = (text) => text.length * LETTER_MS + HOLD_MS // type it out, then hold
+const readingTime = (text) => text.length * LETTER_MS + holdMs() // type it out, then hold
 
 // Fixed spark layout (percent of the art), so it is stable across renders.
 const SPARKS = Array.from({ length: 14 }, (_, i) => {
@@ -103,7 +108,7 @@ export default function EnterScreen() {
      mode always is (game/readingWait.js). This is the arrival's walkthrough of
      the Map, the Bag and the Hints. The text still types at its normal speed;
      what goes is being held here until it has finished. */
-  const noWait = !READING_WAITS
+  const noWait = !readingWaits()
   const canStart = isLast && (noWait || elapsed >= total)
   const stepRead = noWait || elapsed >= total
   const doneSteps = useRef(new Set())

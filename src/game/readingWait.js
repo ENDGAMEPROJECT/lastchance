@@ -80,18 +80,32 @@ const pinnedArm = (() => {
     decides the waits below. The parameter wins, then debug, then what this tab
     started on, then the calendar. The forced pair covers both ways a person can
     decide it, the parameter and debug mode, so neither is ever mistaken for a
-    run the calendar chose. */
-export const READING_WAITS_ARM = forced !== null
-  ? (forced ? 'forced-on' : 'forced-off')
-  : DEBUG
-    ? 'forced-off'
-    : pinnedArm ?? (dayOfMonth % 2 === 0 ? 'on' : 'off')
+    run the calendar chose.
+
+    Worked out on FIRST USE rather than when this module is evaluated, and then
+    kept: a room served with a content bundle can carry its own answer to this,
+    and a bundle is read before the first render but after every module has been
+    evaluated. Resolving it eagerly also crashed anything that reads this
+    engine's settings.js with the imports stripped — which is how the authoring
+    tool builds its room templates. */
+let arm = null
+export function readingWaitsArm() {
+  if (arm) return arm
+  arm = forced !== null
+    ? (forced ? 'forced-on' : 'forced-off')
+    : DEBUG
+      ? 'forced-off'
+      : pinnedArm ?? (dayOfMonth % 2 === 0 ? 'on' : 'off')
+  /* Remember it for the rest of the tab, so midnight cannot move the ground
+     under a run. Not for debug: that is a developer reloading, not a run. */
+  if (!DEBUG) {
+    try { sessionStorage.setItem(PIN_KEY, arm) } catch { /* ignore */ }
+  }
+  return arm
+}
 
 /** True when this page load holds its feedback; false when it does not. */
-export const READING_WAITS = READING_WAITS_ARM === 'on' || READING_WAITS_ARM === 'forced-on'
-
-/* Remember it for the rest of the tab, so midnight cannot move the ground
-   under a run. Not for debug: that is a developer reloading, not a run. */
-if (!DEBUG) {
-  try { sessionStorage.setItem(PIN_KEY, READING_WAITS_ARM) } catch { /* ignore */ }
+export function readingWaits() {
+  const value = readingWaitsArm()
+  return value === 'on' || value === 'forced-on'
 }

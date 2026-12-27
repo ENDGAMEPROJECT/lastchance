@@ -14,8 +14,13 @@ import { SCENE_SIZE } from '../../game/characters.js'
 
 /* Typewriter pacing lives in settings.typewriter so the narrated screens
    stay in step with each other; a line's reading time is its typing time
-   plus HOLD_MS, so it always finishes. */
-const { letterMs: LETTER_MS, holdMs: HOLD_MS } = settings.typewriter
+   plus the hold, so it always finishes.
+
+   The hold is read per line rather than destructured here: it follows the
+   room's reading-waits setting, which arrives with the content bundle after
+   this module has been evaluated. */
+const LETTER_MS = settings.typewriter.letterMs
+const holdMs = () => settings.typewriter.holdMs
 
 // The speech band sits 30px above the bottom (pretest.css). Lifting it by the
 // answer panel's top edge (its own bottom offset + height) minus that puts it
@@ -128,7 +133,7 @@ export default function InPersonTest({ script: p, intro, replyPose, endingPose, 
     : phase === 'endingYou' ? p.endingYou : ''
   const speechKey = `${mastery}:${phase}:${round}:${introIndex}:${line}`
   // Lines clear briskly while still leaving ~260 wpm to read.
-  const readingTime = line.length * LETTER_MS + HOLD_MS // type it out, then hold
+  const readingTime = line.length * LETTER_MS + holdMs() // type it out, then hold
   const elapsed = speechProgress.key === speechKey ? speechProgress.elapsed : 0
 
   const speechReady = phase === 'options' || elapsed >= readingTime
