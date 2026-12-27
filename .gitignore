@@ -45,3 +45,7 @@ coverage/
 
 # Design assets / reference material & scratch — kept local, not in git.
 junk/
+
+# the engine shell packaged for the authoring tool (see deploy.yml)
+engine/
+engine-*.zip

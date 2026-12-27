@@ -49,3 +49,45 @@ jobs:
           publish_dir: ./dist
           publish_branch: gh-pages
           # peaceiris adds .nojekyll automatically so Vite's assets/ folder is served as-is
+
+      # ---- The engine the authoring tool puts inside an exported room ----
+      #
+      # A teacher's room is served from wherever they put it, so this build
+      # uses the RELATIVE base (`npm run build`), unlike the one published
+      # above. Only the shell is packaged: the HTML and the hashed bundle,
+      # never the room's 40 MB of media, which an exported room loads from
+      # the site named by its content bundle (media.baseUrl).
+      #
+      # Deliberately built with no VITE_XAPI_* in the environment: Vite
+      # inlines those at build time and this zip is a public release asset.
+      # An exported room reads its LRS from config.json at run time instead.
+      # The guard below refuses to publish a zip that carries one anyway.
+      - name: Package the engine for the authoring tool
+        run: |
+          rm -rf dist engine
+          npm run build
+          mkdir engine
+          cp dist/index.html dist/favicon.svg engine/
+          cp -R dist/assets engine/assets
+          if grep -rilE "data/xAPI|Basic [A-Za-z0-9+/=]{16,}" engine >/dev/null; then
+            echo "::error::the engine shell carries something shaped like an LRS credential"
+            exit 1
+          fi
+          version=$(node -p "require('./package.json').version")
+          (cd engine && zip -qr "../engine-$version.zip" .)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          ls -lh engine-*.zip
+        id: engine
+
+      - name: Publish it as a release asset
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: engine-v${{ steps.engine.outputs.version }}
+          name: Engine ${{ steps.engine.outputs.version }}
+          body: |
+            The game itself, built with a relative base so it runs from any
+            path, and without the room's media. This is what the ENDGAME
+            authoring tool puts inside an exported room — see its
+            `npm run sync-engine`.
+          files: engine-*.zip
+          make_latest: true
