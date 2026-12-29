@@ -139,25 +139,46 @@ const BOARD = { w: 1180, h: 510 }
    below (art) its centre. */
 const FIELD = { x: 139, y: 140, w: 980, h: 330 }
 
+const PLACES_BY_COUNT = {
+  4: [
+    [0.18, 0.10], // Start
+    [0.46, -0.08],
+    [0.74, 0.10],
+    [0.74, 0.65],
+    [0.46, 0.83],
+    [0.18, 0.66], // Final Decision
+  ],
+  5: [
+    [0.18, 0.10], // Start
+    [0.35, -0.08],
+    [0.55, -0.08],
+    [0.74, 0.10],
+    [0.74, 0.65],
+    [0.46, 0.83],
+    [0.18, 0.66], // Final Decision
+  ],
+  6: PLACES,
+}
+
 /* The board above is drawn for the whole route: Start, six districts, Final
    Decision. A room may have fewer districts (gameData nodes()), and a map with
    gaps in it would read as a room full of locked doors rather than a shorter
-   journey — so the remaining stations are spread along the SAME ring instead,
-   evenly between Start and the Final Decision, which keep their places.
-
-   Six districts give back exactly the hand-placed board above; anything else is
-   sampled from the path those places describe, so a three-station room still
-   drives round the same loop. */
+   journey — so four and five districts use hand-placed layouts on the same
+   ring (avoiding crowding on the short right side), while one to three are
+   sampled along the ring in pixel distance so no two stops overlap. */
 function placesFor(districtCount) {
-  if (districtCount === PLACES.length - 2) return PLACES
+  if (PLACES_BY_COUNT[districtCount]) return PLACES_BY_COUNT[districtCount]
   const first = PLACES[0]
   const last = PLACES[PLACES.length - 1]
-  /* Leg lengths along the authored path, so the sampling follows its shape
-     rather than the straight line between its ends. */
+  /* Leg lengths in board pixels along the authored path, so the sampling
+     follows its real proportions rather than normalized fractions. */
   const legs = []
   let total = 0
   for (let i = 0; i < PLACES.length - 1; i++) {
-    const len = Math.hypot(PLACES[i + 1][0] - PLACES[i][0], PLACES[i + 1][1] - PLACES[i][1])
+    const len = Math.hypot(
+      (PLACES[i + 1][0] - PLACES[i][0]) * FIELD.w,
+      (PLACES[i + 1][1] - PLACES[i][1]) * FIELD.h,
+    )
     legs.push(len)
     total += len
   }
