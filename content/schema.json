@@ -184,6 +184,35 @@
         {
           "kind": "sameKeysAcrossLanguages",
           "message": "Some keys are missing a translation."
+        },
+        {
+          "kind": "letterInText",
+          "path": "rooms.ads.posters",
+          "letterField": "letter",
+          "textFields": [
+            "truthTitle",
+            "truth"
+          ],
+          "message": "The code letter must be one letter that is in the text of the poster."
+        },
+        {
+          "kind": "letterInText",
+          "path": "rooms.persuasion.posters",
+          "letterField": "letter",
+          "textFields": [
+            "headline",
+            "sub"
+          ],
+          "message": "The code letter must be one letter that is in the text of the poster."
+        },
+        {
+          "kind": "distinctValues",
+          "paths": [
+            "rooms.influencer.labels.paid",
+            "rooms.influencer.labels.gifted",
+            "rooms.influencer.labels.collab"
+          ],
+          "message": "The three labels must be different words."
         }
       ]
     },
@@ -225,6 +254,15 @@
           "kind": "minCount",
           "min": 1,
           "message": "A room needs at least one code."
+        },
+        {
+          "kind": "rowPattern",
+          "where": {
+            "id": "algorithmRoom"
+          },
+          "field": "value",
+          "pattern": "^[0-9]{6}$",
+          "message": "The code for the Algorithm Control Room must have exactly six digits."
         }
       ]
     },
