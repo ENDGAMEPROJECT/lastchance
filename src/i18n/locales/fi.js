@@ -1408,11 +1408,11 @@ export default {
             "result": "KIINNOSTUNUT"
           },
           {
-            "text": "Hän pysyi tuotesivulla 2 minuuttia.",
+            "text": "Hän pysyi tuotesivulla {door_digit_1} min.",
             "result": "KIINNOSTUNUT"
           },
           {
-            "text": "Hän näki 7 uutta arvostelua.",
+            "text": "Nähtyjä uusia arvosteluja: {door_digit_2}.",
             "result": "KIINNOSTUNUT"
           },
           {
@@ -1424,15 +1424,15 @@ export default {
             "result": "PERUUTUMINEN"
           },
           {
-            "text": "Käyttäjä selaa 4 minuuttia.",
+            "text": "Käyttäjä selaa {door_digit_3} min.",
             "result": "ETSII LISÄÄ"
           },
           {
-            "text": "Lisäsi 1 tuotteen ostoskoriin.",
+            "text": "Ostoskoriin lisättyjä tuotteita: {door_digit_4}.",
             "result": "KIINNOSTUKSEN MERKKI"
           },
           {
-            "text": "Hän vietti samalla sivulla 8 minuuttia.",
+            "text": "Hän vietti samalla sivulla {door_digit_5} min.",
             "result": "EPÄRÖINTI"
           },
           {
@@ -1440,7 +1440,7 @@ export default {
             "result": "KONVERSIO"
           },
           {
-            "text": "Hän osti 1 tuotteen.",
+            "text": "Ostettuja tuotteita: {door_digit_6}.",
             "result": "OSTOS"
           }
         ]

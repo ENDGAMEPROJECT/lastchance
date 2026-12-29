@@ -1408,11 +1408,11 @@ export default {
             "result": "ZAINTERESOVAN"
           },
           {
-            "text": "Ostao je na stranici proizvoda 2 minuta.",
+            "text": "Ostao je na stranici proizvoda {door_digit_1} min.",
             "result": "ZAINTERESOVAN"
           },
           {
-            "text": "Video je 7 novih recenzija.",
+            "text": "Pregledanih novih recenzija: {door_digit_2}.",
             "result": "ZAINTERESOVAN"
           },
           {
@@ -1424,15 +1424,15 @@ export default {
             "result": "POVRATAK"
           },
           {
-            "text": "Korisnik skroluje 4 minuta.",
+            "text": "Korisnik skroluje {door_digit_3} min.",
             "result": "TRAŽI JOŠ"
           },
           {
-            "text": "Dodao je 1 artikl u korpu.",
+            "text": "Artikala dodato u korpu: {door_digit_4}.",
             "result": "SIGNAL INTERESOVANJA"
           },
           {
-            "text": "Proveo je 8 minuta na istoj stranici.",
+            "text": "Proveo je {door_digit_5} min na istoj stranici.",
             "result": "OKLEVANJE"
           },
           {
@@ -1440,7 +1440,7 @@ export default {
             "result": "KONVERZIJA"
           },
           {
-            "text": "Kupio je 1 artikl.",
+            "text": "Kupljenih artikala: {door_digit_6}.",
             "result": "KUPOVINA"
           }
         ]

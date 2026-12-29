@@ -1408,11 +1408,11 @@ export default {
             "result": "INTERESTED"
           },
           {
-            "text": "Stayed on the project page for 2 minutes.",
+            "text": "Stayed on the project page for {door_digit_1} min.",
             "result": "INTERESTED"
           },
           {
-            "text": "Saw 7 new reviews.",
+            "text": "New reviews seen: {door_digit_2}.",
             "result": "INTERESTED"
           },
           {
@@ -1424,15 +1424,15 @@ export default {
             "result": "BACKTRACK"
           },
           {
-            "text": "User scrolls for 4 minutes.",
+            "text": "User scrolls for {door_digit_3} min.",
             "result": "LOOKING FOR MORE"
           },
           {
-            "text": "Added 1 item to cart.",
+            "text": "Items added to cart: {door_digit_4}.",
             "result": "INTEREST SIGNAL"
           },
           {
-            "text": "Spent 8 minutes on the same page.",
+            "text": "Spent {door_digit_5} min on the same page.",
             "result": "HESITATION"
           },
           {
@@ -1440,7 +1440,7 @@ export default {
             "result": "CONVERSION"
           },
           {
-            "text": "Bought 1 item.",
+            "text": "Items bought: {door_digit_6}.",
             "result": "PURCHASE"
           }
         ]

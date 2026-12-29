@@ -1408,11 +1408,11 @@ export default {
             "result": "INTERESADO"
           },
           {
-            "text": "Permaneció 2 minutos en la página del producto.",
+            "text": "Permaneció {door_digit_1} min en la página del producto.",
             "result": "INTERESADO"
           },
           {
-            "text": "Vio 7 reseñas nuevas.",
+            "text": "Reseñas nuevas vistas: {door_digit_2}.",
             "result": "INTERESADO"
           },
           {
@@ -1424,15 +1424,15 @@ export default {
             "result": "RETROCESO"
           },
           {
-            "text": "El usuario navega durante 4 minutos.",
+            "text": "El usuario navega durante {door_digit_3} min.",
             "result": "BUSCA MÁS"
           },
           {
-            "text": "Añadió 1 artículo al carrito.",
+            "text": "Artículos añadidos al carrito: {door_digit_4}.",
             "result": "SEÑAL DE INTERÉS"
           },
           {
-            "text": "Pasó 8 minutos en la misma página.",
+            "text": "Pasó {door_digit_5} min en la misma página.",
             "result": "DUDA"
           },
           {
@@ -1440,7 +1440,7 @@ export default {
             "result": "CONVERSIÓN"
           },
           {
-            "text": "Compró 1 artículo.",
+            "text": "Artículos comprados: {door_digit_6}.",
             "result": "COMPRA"
           }
         ]
