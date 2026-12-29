@@ -25,7 +25,7 @@ export default {
     "agePlaceholder": "e.g. 14",
     "languageLabel": "Kieli",
     "start": "Aloita",
-    "privacyNote": "Nimimerkkisi, ikäsi ja se, mitä teet tässä huoneessa, lähetetään ENDGAME-hankkeen tutkimuspalvelimelle, jotta voidaan tutkia, miten luokat oppivat huijauksista ja mainoksista. Käytä nimimerkkiä, älä oikeaa nimeäsi.",
+    "privacyNote": "Nimimerkkisi, ikäsi ja se, mitä teet tässä huoneessa, lähetetään ENDGAME-hankkeen tutkimuspalvelimelle, jotta voidaan tutkia, miten luokat oppivat huijauksista ja mainoksista.",
     "aliasError": "Syötä nimimerkki jatkaaksesi.",
     "ageError": "Syötä kelvollinen ikä (1–120).",
     "characterError": "Valitse hahmo",

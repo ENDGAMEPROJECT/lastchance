@@ -25,7 +25,7 @@ export default {
     "agePlaceholder": "npr. 14",
     "languageLabel": "Jezik",
     "start": "Uđi",
-    "privacyNote": "Tvoj nadimak, tvoje godine i ono što radiš u ovoj sobi šalju se na istraživački server projekta ENDGAME, radi proučavanja kako odeljenja uče o prevarama i reklamama. Koristi nadimak, ne svoje pravo ime.",
+    "privacyNote": "Tvoj nadimak, tvoje godine i ono što radiš u ovoj sobi šalju se na istraživački server projekta ENDGAME, radi proučavanja kako odeljenja uče o prevarama i reklamama.",
     "aliasError": "Unesi nadimak da bi nastavio/la.",
     "ageError": "Unesi ispravan broj godina (1–120).",
     "characterError": "Izaberi lika",
