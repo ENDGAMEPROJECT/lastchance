@@ -72,7 +72,7 @@ export default {
       "titleAccent": "EI OSTANUT SITÄ",
       "tag": "Tarjous päättyi, aikaa jäi {time}",
       "heading": "Sait perustelut läpi",
-      "body": "Fyysisestä internetistä keräämilläsi todisteilla osoitit {friend_allative}, että ‘NovaPad X’ -tabletin mainos oli todennäköisesti huijaus.",
+      "body": "Fyysisestä internetistä keräämilläsi todisteilla osoitit {friend_allative}, että ‘{product}’ -tabletin mainos oli todennäköisesti huijaus.",
       "evidenceHeading": "Esitetyt todisteet",
       "posttest": "Lopputesti: puhu {friend_allative} uudelleen. Mitä opit huijausten tunnistamisesta, mainosmerkinnöistä ja siitä, miksi \"liian hyvää ollakseen totta\" yleensä on?",
       "again": "↻ Pelaa uudelleen",
@@ -523,7 +523,7 @@ export default {
             "items": [
               "Vedä jokainen tuotekuva hakukoneeseen ja odota tuloksia. Leimaa sitten kuva sopivalla leimalla: Harhaanjohtava sisältö, Tekoälyn luoma tai Vahvistettu.",
               "Satoja halpoja tukkukopioita tarkoittaa, ettei tuote ole sitä, mitä väitetään. Tekoälytaidesivustot ja faktantarkistukset tarkoittavat, että kuva on tekoälyn luoma. Muutama virallinen kauppa samanlaisilla hinnoilla tarkoittaa, että tuote on aito.",
-              "Muki: Harhaanjohtava sisältö. NovaPad X: Tekoälyn luoma. Bluetooth-kaiutin: Vahvistettu. Paina sitten “Vahvista luokittelut”."
+              "Muki: Harhaanjohtava sisältö. {product}: Tekoälyn luoma. Bluetooth-kaiutin: Vahvistettu. Paina sitten “Vahvista luokittelut”."
             ]
           },
           "door": {
@@ -987,7 +987,7 @@ export default {
           "hint": "Tuote on massatuotettu ja myydään käsintehtynä."
         },
         {
-          "name": "NovaPad X -mainoskuva",
+          "name": "{product} -mainoskuva",
           "art": {
             "price": "49€",
             "urgency": "Kiirehdi! Tarjous päättyy pian!",
@@ -997,7 +997,7 @@ export default {
           "matches": [
             {
               "site": "fullfact.org",
-              "title": "NovaPad X: onko tämä viraali tablettitarjous liian hyvä ollakseen totta?"
+              "title": "{product}: onko tämä viraali tablettitarjous liian hyvä ollakseen totta?"
             },
             {
               "site": "promptgallery.art",
@@ -1005,11 +1005,11 @@ export default {
             },
             {
               "site": "fakedetector-ads-news.org",
-              "title": "SE ON VÄÄRENNÖS! - Varo NovaPad X:ää, jota LunaWears muka sponsoroi"
+              "title": "SE ON VÄÄRENNÖS! - Varo tuotetta {product}, jota LunaWears muka sponsoroi"
             },
             {
               "site": "lunawear.com-official.shop/",
-              "title": "Rajoitettu tarjous - NovaPad LunaWearsin sponsoroimana vain 49 €"
+              "title": "Rajoitettu tarjous - {product} LunaWearsin sponsoroimana vain {price_now}"
             },
             {
               "site": "mediamarket.shop",
@@ -1119,9 +1119,9 @@ export default {
         "profileB1": "{friend_genitive} iän",
         "profileP2": "(teini-ikäinen),",
         "profileB2": "kiinnostukset",
-        "profileP3": "(pelaaminen, uusi teknologia ja NovaPad X -haut) ja",
+        "profileP3": "(pelaaminen, uusi teknologia ja {product} -haut) ja",
         "profileB3": "epävarmuudet",
-        "profileP4": "(halu kuulua joukkoon, pelko menettää tarjous). Ulos tuli täydellisesti kohdennettu mainos: juuri se NovaPad X:n ”-90 %” -tarjous. Ei ollut sattumaa, että {friend} näki sen.",
+        "profileP4": "(halu kuulua joukkoon, pelko menettää tarjous). Ulos tuli täydellisesti kohdennettu mainos: juuri se tuotteen {product} ”-90 %” -tarjous. Ei ollut sattumaa, että {friend} näki sen.",
         "logEvidence": "Kirjaa tämä todiste ✓",
         "nextBtn": "Seuraava yhtälö →",
         "lastBtn": "Katso {friend_genitive} profiili →"
@@ -1448,12 +1448,12 @@ export default {
         ]
       },
       "algorithm-room": {
-        "about": "Tässä on {friend}: teini, joka rakastaa pelaamista ja uusia laitteita. Viime aikoina hän on nähnyt verkossa joka kerta saman mainoksen: NovaPad X -tabletti 90 % alennuksella, “vain tänään”. Sattumaa? Tässä haasteessa menet sisälle tietokoneeseen, joka valitsee mainokset, ja näet vaihe vaiheelta, miten algoritmi rakentaa {friend_elative} profiilin, kunnes juuri tuo mainos ilmestyy hänen ruudulleen.",
+        "about": "Tässä on {friend}: teini, joka rakastaa pelaamista ja uusia laitteita. Viime aikoina hän on nähnyt verkossa joka kerta saman mainoksen: {product} -tabletti 90 % alennuksella, “vain tänään”. Sattumaa? Tässä haasteessa menet sisälle tietokoneeseen, joka valitsee mainokset, ja näet vaihe vaiheelta, miten algoritmi rakentaa {friend_elative} profiilin, kunnes juuri tuo mainos ilmestyy hänen ruudulleen.",
         "steps": [
           "Valvomo on lukossa. Avaa Reppusi ja lue Datakooste {friend_elative}: siinä on loki siitä, mitä hän teki verkossa ja mitä algoritmi päätteli. Kuusi lihavoitua numeroa ovat oven koodi.",
           "Sisällä järjestelmä kysyy sinulta kysymyksen yksityisyydestäsi. Valitsitpa kumman tahansa, pääset jatkamaan, mutta lue vastaus huolellisesti.",
           "Kohdennuskoneessa täydennä jokainen yhtälö: vedä puuttuva palikka (ihmisen ikä, mitä hän seuraa tai mikä häntä huolettaa) paikalleen, jotta profiili selittää, miksi hän näkee juuri sen mainoksen.",
-          "Neljän yhtälön jälkeen kone näyttää {friend_genitive} koko profiilin ja sen, miksi NovaPad X -mainos odotti häntä."
+          "Neljän yhtälön jälkeen kone näyttää {friend_genitive} koko profiilin ja sen, miksi {product} -mainos odotti häntä."
         ],
         "summary": "Näit, miten algoritmi muutti {friend_genitive} iän, kiinnostuksen kohteet ja epävarmuudet yhdeksi täsmälleen kohdennetuksi mainokseksi.",
         "learned": [

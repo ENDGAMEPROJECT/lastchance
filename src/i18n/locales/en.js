@@ -72,7 +72,7 @@ export default {
       "titleAccent": "DIDN'T BUY IT",
       "tag": "Offer expired with {time} to spare",
       "heading": "You made the case",
-      "body": "Using the evidence you gathered from across the physical internet, you showed {friend} that the advert for the ‘NovaPad X’ tablet was likely to be a scam.",
+      "body": "Using the evidence you gathered from across the physical internet, you showed {friend} that the advert for the ‘{product}’ tablet was likely to be a scam.",
       "evidenceHeading": "Evidence presented",
       "posttest": "Post-test: talk to {friend} again. What did you learn about spotting scams, disclosure, and why \"too good to be true\" usually is?",
       "again": "↻ Play again",
@@ -523,7 +523,7 @@ export default {
             "items": [
               "Drag each product photo into the search engine and wait for the results. Then stamp the photo with the label that fits: Misleading Content, AI-generated or Verified.",
               "Hundreds of cheap wholesale copies mean the product is not what it claims to be. AI art sites and fact-checks mean the image is AI-generated. A few official stores with similar prices mean it is real.",
-              "Mug: Misleading Content. NovaPad X: AI-generated. Bluetooth speaker: Verified. Then press “Confirm classifications”."
+              "Mug: Misleading Content. {product}: AI-generated. Bluetooth speaker: Verified. Then press “Confirm classifications”."
             ]
           },
           "door": {
@@ -987,7 +987,7 @@ export default {
           "hint": "The product is massproduced and sold as handmade."
         },
         {
-          "name": "NovaPad X promo shot",
+          "name": "{product} promo shot",
           "art": {
             "price": "49€",
             "urgency": "Be quick! Offer ends in limited time!",
@@ -997,7 +997,7 @@ export default {
           "matches": [
             {
               "site": "fullfact.org",
-              "title": "NovaPad X: Is This Viral Tablet Deal Too Good to Be True?"
+              "title": "{product}: Is This Viral Tablet Deal Too Good to Be True?"
             },
             {
               "site": "promptgallery.art",
@@ -1005,11 +1005,11 @@ export default {
             },
             {
               "site": "fakedetector-ads-news.org",
-              "title": "IT'S FAKE! - Be careful with the NovaPad X supposedly sponsored by LunaWears"
+              "title": "IT'S FAKE! - Be careful with the {product} supposedly sponsored by LunaWears"
             },
             {
               "site": "lunawear.com-official.shop/",
-              "title": "Limited Time Offer - NovaPad Sponsored By LunaWears For Only €49"
+              "title": "Limited Time Offer - {product} Sponsored By LunaWears For Only {price_now}"
             },
             {
               "site": "mediamarket.shop",
@@ -1119,9 +1119,9 @@ export default {
         "profileB1": "{friend}’s age",
         "profileP2": "(a teenager),",
         "profileB2": "interests",
-        "profileP3": "(gaming, new tech and searches for the NovaPad X) and",
+        "profileP3": "(gaming, new tech and searches for the {product}) and",
         "profileB3": "insecurities",
-        "profileP4": "(fitting in, fear of missing the deal). Out came one perfectly-aimed ad: the exact NovaPad X “90% off” offer. It was never a coincidence {friend} saw it.",
+        "profileP4": "(fitting in, fear of missing the deal). Out came one perfectly-aimed ad: the exact {product} “90% off” offer. It was never a coincidence {friend} saw it.",
         "logEvidence": "Log this evidence ✓",
         "nextBtn": "Next equation →",
         "lastBtn": "See {friend}’s profile →"
@@ -1448,12 +1448,12 @@ export default {
         ]
       },
       "algorithm-room": {
-        "about": "Meet {friend}: a teenager who loves gaming and new gadgets. Lately, every time he goes online, he sees the same ad: the NovaPad X tablet, 90% off, “today only”. Coincidence? In this challenge you’ll go inside the computer that chooses the ads and see, step by step, how the algorithm builds a profile of {friend} until that exact ad appears on his screen.",
+        "about": "Meet {friend}: a teenager who loves gaming and new gadgets. Lately, every time he goes online, he sees the same ad: the {product} tablet, 90% off, “today only”. Coincidence? In this challenge you’ll go inside the computer that chooses the ads and see, step by step, how the algorithm builds a profile of {friend} until that exact ad appears on his screen.",
         "steps": [
           "The control room is locked. Open your Bag and read the Data Report on {friend}: a log of what he did online and what the algorithm concluded. The six numbers in bold are the door code.",
           "Inside, the system asks you a question about your privacy. Whatever you choose, you can carry on, but read the answer carefully.",
           "In the targeting engine, complete each equation: drag the missing tile (a person’s age, what they follow or what worries them) so that the profile explains why they see that ad.",
-          "After four equations, the engine shows {friend}’s complete profile and why the NovaPad X ad was waiting for him."
+          "After four equations, the engine shows {friend}’s complete profile and why the {product} ad was waiting for him."
         ],
         "summary": "You saw how the algorithm turned {friend}’s age, interests and insecurities into one perfectly aimed ad.",
         "learned": [

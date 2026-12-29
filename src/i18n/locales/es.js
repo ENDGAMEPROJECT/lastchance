@@ -72,7 +72,7 @@ export default {
       "titleAccent": "NO LO HA COMPRADO",
       "tag": "La oferta ha expirado con {time} de margen.",
       "heading": "Has presentado tu caso",
-      "body": "Utilizando las pruebas que reuniste en el Internet físico, le demostraste a {friend} que el anuncio de la tablet ‘NovaPad X’ probablemente era una estafa.",
+      "body": "Utilizando las pruebas que reuniste en el Internet físico, le demostraste a {friend} que el anuncio de la tablet ‘{product}’ probablemente era una estafa.",
       "evidenceHeading": "Pruebas recopiladas",
       "posttest": "Test final: vuelve a hablar con {friend}. ¿Qué has aprendido sobre cómo reconocer estafas, qué es la publicidad encubierta y por qué una oferta increíble puede ser un timo?",
       "again": "↻ Jugar de nuevo",
@@ -523,7 +523,7 @@ export default {
             "items": [
               "Arrastra cada foto de producto al buscador y espera los resultados. Después sella la foto con la etiqueta adecuada: Contenido engañoso, Generado por IA o Verificado.",
               "Si hay cientos de copias baratas, el producto no es lo que dice ser. Si aparece en webs de arte con IA y la han verificado agencias de periodistas, la imagen la ha creado una IA. Si hay pocas tiendas oficiales con precios parecidos, es de verdad.",
-              "Taza: Contenido engañoso. NovaPad X: Generado por IA. Altavoz Bluetooth: Verificado. Después pulsa “Confirmar clasificaciones”."
+              "Taza: Contenido engañoso. {product}: Generado por IA. Altavoz Bluetooth: Verificado. Después pulsa “Confirmar clasificaciones”."
             ]
           },
           "door": {
@@ -987,7 +987,7 @@ export default {
           "hint": "El producto está fabricado en masa y se vende como artesanal."
         },
         {
-          "name": "Foto promocional de la NovaPad X",
+          "name": "Foto promocional de la {product}",
           "art": {
             "price": "49€",
             "urgency": "¡Date prisa! ¡La oferta acaba en poco tiempo!",
@@ -997,7 +997,7 @@ export default {
           "matches": [
             {
               "site": "fullfact.org",
-              "title": "NovaPad X: ¿Es esta oferta viral demasiado buena para ser verdad?"
+              "title": "{product}: ¿Es esta oferta viral demasiado buena para ser verdad?"
             },
             {
               "site": "promptgallery.art",
@@ -1005,11 +1005,11 @@ export default {
             },
             {
               "site": "fakedetector-ads-news.org",
-              "title": "¡ES FALSO! - Cuidado con la NovaPad X supuestamente patrocinada por LunaWears"
+              "title": "¡ES FALSO! - Cuidado con la {product} supuestamente patrocinada por LunaWears"
             },
             {
               "site": "lunawear.com-official.shop/",
-              "title": "Oferta por tiempo limitado - NovaPad patrocinada por LunaWears por solo 49 €"
+              "title": "Oferta por tiempo limitado - {product} patrocinada por LunaWears por solo {price_now}"
             },
             {
               "site": "mediamarket.shop",
@@ -1119,9 +1119,9 @@ export default {
         "profileB1": "la edad de {friend}",
         "profileP2": "(adolescente),",
         "profileB2": "intereses",
-        "profileP3": "(videojuegos, tecnología nueva y búsquedas de el NovaPad X) e",
+        "profileP3": "(videojuegos, tecnología nueva y búsquedas de {product}) e",
         "profileB3": "inseguridades",
-        "profileP4": "(encajar, miedo a perderse la oferta). Del análisis salió un anuncio personalizado: justo la oferta del «90% de descuento» en el NovaPad X. Que {friend} lo viera nunca fue casualidad.",
+        "profileP4": "(encajar, miedo a perderse la oferta). Del análisis salió un anuncio personalizado: justo la oferta del «90% de descuento» en el {product}. Que {friend} lo viera nunca fue casualidad.",
         "logEvidence": "Registrar esta prueba ✓",
         "nextBtn": "Siguiente ecuación →",
         "lastBtn": "Ver el perfil de {friend} →"
@@ -1448,12 +1448,12 @@ export default {
         ]
       },
       "algorithm-room": {
-        "about": "Te presentamos a {friend}: un adolescente al que le encantan los videojuegos y los aparatos nuevos. Últimamente, cada vez que se conecta, ve el mismo anuncio: la tablet NovaPad X con un 90 % de descuento, “solo hoy”. ¿Casualidad? En este reto entrarás en el ordenador que elige los anuncios y verás, paso a paso, cómo el algoritmo construye un perfil de {friend} hasta que ese anuncio exacto aparece en su pantalla.",
+        "about": "Te presentamos a {friend}: un adolescente al que le encantan los videojuegos y los aparatos nuevos. Últimamente, cada vez que se conecta, ve el mismo anuncio: la tablet {product} con un 90 % de descuento, “solo hoy”. ¿Casualidad? En este reto entrarás en el ordenador que elige los anuncios y verás, paso a paso, cómo el algoritmo construye un perfil de {friend} hasta que ese anuncio exacto aparece en su pantalla.",
         "steps": [
           "La sala de control está cerrada. Abre tu Mochila y lee el Informe de datos sobre {friend}: es un registro de lo que hizo en internet y de lo que dedujo el algoritmo. Los seis números en negrita son el código de la puerta.",
           "Dentro, el sistema te hace una pregunta sobre tu privacidad. Elijas lo que elijas podrás continuar, pero lee bien la respuesta.",
           "En el motor de segmentación, completa cada ecuación: arrastra la ficha que falta (la edad de la persona, lo que sigue o lo que le preocupa) para que el perfil explique por qué ve ese anuncio.",
-          "Tras cuatro ecuaciones, el motor muestra el perfil completo de {friend} y por qué el anuncio de la NovaPad X le estaba esperando."
+          "Tras cuatro ecuaciones, el motor muestra el perfil completo de {friend} y por qué el anuncio de la {product} le estaba esperando."
         ],
         "summary": "Has visto cómo el algoritmo convirtió la edad, los intereses y las inseguridades de {friend} en un anuncio hecho a medida.",
         "learned": [
