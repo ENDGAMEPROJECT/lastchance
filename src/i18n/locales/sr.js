@@ -25,14 +25,14 @@ export default {
     "agePlaceholder": "npr. 14",
     "languageLabel": "Jezik",
     "start": "Uđi",
-    "privacyNote": "Tvoj nadimak, tvoje godine i ono što radiš u ovoj sobi šalju se na istraživački server projekta ENDGAME, radi proučavanja kako odeljenja uče o prevarama i reklamama.",
     "aliasError": "Unesi nadimak da bi nastavio/la.",
     "ageError": "Unesi ispravan broj godina (1–120).",
     "characterError": "Izaberi lika",
     "languageError": "Izaberi jezik",
     "characterLabel": "Izaberi svog lika",
     "characterMia": "Mila",
-    "characterMax": "Marko"
+    "characterMax": "Marko",
+    "privacyNote": "Tvoj nadimak, tvoje godine i ono što radiš u ovoj sobi šalju se na istraživački server projekta ENDGAME, radi proučavanja kako odeljenja uče o prevarama i reklamama."
   },
   "rotate": {
     "title": "Rotiraj telefon",

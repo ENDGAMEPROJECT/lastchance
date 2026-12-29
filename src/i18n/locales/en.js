@@ -25,14 +25,14 @@ export default {
     "agePlaceholder": "e.g. 14",
     "languageLabel": "Language",
     "start": "Enter",
-    "privacyNote": "Your alias, your age and what you do in this room are sent to the ENDGAME project’s research server, to study how classes learn about scams and ads.",
     "aliasError": "Enter an alias to continue.",
     "ageError": "Enter a valid age (1–120).",
     "characterError": "Choose a character",
     "languageError": "Choose a language",
     "characterLabel": "Choose your character",
     "characterMia": "Mia",
-    "characterMax": "Max"
+    "characterMax": "Max",
+    "privacyNote": "Your alias, your age and what you do in this escape room are sent to the ENDGAME project’s research server, to study how players learn about scams and ads."
   },
   "rotate": {
     "title": "Turn your phone",

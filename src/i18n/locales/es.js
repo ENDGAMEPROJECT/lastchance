@@ -25,14 +25,14 @@ export default {
     "agePlaceholder": "p. ej. 14",
     "languageLabel": "Idioma",
     "start": "Entrar",
-    "privacyNote": "Tu alias, tu edad y lo que haces en esta sala se envían al servidor de investigación del proyecto ENDGAME, para estudiar cómo aprenden las clases sobre estafas y anuncios.",
     "aliasError": "Introduce un nombre para continuar.",
     "ageError": "Introduce una edad válida (1–120).",
     "characterError": "Elige un personaje",
     "languageError": "Elige un idioma",
     "characterLabel": "Elige tu personaje",
     "characterMia": "María",
-    "characterMax": "Marcos"
+    "characterMax": "Marcos",
+    "privacyNote": "Tu alias, tu edad y lo que haces en este juego se envían al servidor de investigación del proyecto ENDGAME, para estudiar cómo aprenden los jugadores sobre estafas y anuncios."
   },
   "rotate": {
     "title": "Gira tu móvil",
