@@ -271,7 +271,6 @@ const BUILT_IN_CODES = {
   algorithmRoom: '274181', // shown on the Data Report, entered in Puzzle 3
   adsCorridor: 'SAVE', // revealed under the ad poster
   persuasion: 'FOOLED', // formed from revealed letters in Puzzle 4
-  final: '072025',
 }
 
 export const CODES = {}
