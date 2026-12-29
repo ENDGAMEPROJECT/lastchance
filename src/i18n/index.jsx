@@ -15,6 +15,7 @@ import { createContext, useContext, useMemo, useState, useCallback } from 'react
 import LOCALES from './dictionaries.js'
 import { useNarrative } from '../game/NarrativeContext.jsx'
 import { characterVars, mapText, interpolate } from './characterText.js'
+import { roomVars } from './roomText.js'
 import { loadLocale, saveLocale } from '../game/session.js'
 import { roomDefaultLanguage, roomLanguages } from '../content/external.js'
 
@@ -101,6 +102,15 @@ export function useI18n() {
   return ctx
 }
 
+function mergeVars(base, overrides) {
+  if (!overrides) return base
+  const merged = { ...base }
+  for (const [k, v] of Object.entries(overrides)) {
+    if (v !== undefined) merged[k] = v
+  }
+  return merged
+}
+
 /* Convenience hook: const t = useT() */
 export function useT() {
   const { locale } = useI18n()
@@ -110,7 +120,7 @@ export function useT() {
     const templates = LOCALES[locale] || LOCALES[base]
     const fallback = LOCALES[base]
     // templates first: characterVars reads the declined name forms out of it.
-    const vars = characterVars(narrative, templates)
+    const vars = { ...roomVars(templates, fallback), ...characterVars(narrative, templates) }
     return { vars, templates, fallback, bound: mapText(templates, (text) => interpolate(text, vars)), boundFallback: mapText(fallback, (text) => interpolate(text, vars)) }
   }, [locale, narrative])
 
@@ -120,8 +130,8 @@ export function useT() {
       if (import.meta?.env?.DEV) console.warn(`[i18n] missing key: ${key}`)
       return key
     }
-    if (typeof template === 'string') return interpolate(template, { ...translations.vars, ...vars })
-    if (vars) return mapText(template, (text) => interpolate(text, { ...translations.vars, ...vars }))
+    if (typeof template === 'string') return interpolate(template, mergeVars(translations.vars, vars))
+    if (vars) return mapText(template, (text) => interpolate(text, mergeVars(translations.vars, vars)))
     return lookup(translations.bound, key) ?? lookup(translations.boundFallback, key)
   }, [translations])
 }

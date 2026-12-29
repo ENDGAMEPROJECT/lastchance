@@ -20,7 +20,7 @@ export function interpolate(value, vars = {}) {
       const gender = vars[`${who}_gender`]
       return gender === 'F' ? feminine : gender === 'M' ? masculine : `${masculine}/${feminine}`
     })
-    .replace(/\{(\w+)\}/g, (match, name) => name in vars ? String(vars[name]) : match)
+    .replace(/\{(\w+)\}/g, (match, name) => (name in vars && vars[name] !== undefined ? String(vars[name]) : match))
 }
 
 // Map recursively because conversations and reports return entire arrays/objects.
@@ -37,7 +37,6 @@ export function characterVars(narrative, dict) {
   const vars = {
     friend: narrative.friend,
     player: narrative.player,
-    product: narrative.product,
     player_gender: narrative.playerGender,
     friend_gender: narrative.friendGender,
   }
