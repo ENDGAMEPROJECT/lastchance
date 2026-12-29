@@ -28,6 +28,14 @@
   text-shadow: var(--glow-cyan);
   animation: pulse-glow 2.4s ease-in-out infinite;
 }
+.welcome-logo {
+  max-height: 64px;
+  max-width: 220px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
 .welcome-title {
   font-family: var(--font-display);
   font-weight: 900;

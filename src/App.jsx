@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { useGame } from './game/GameContext.jsx'
 import { preloadGameAssets } from './game/preloadAssets.js'
 import { useI18n } from './i18n/index.jsx'
+import { roomDefaultLanguage, roomSetting } from './content/external.js'
 import Stage from './components/Stage.jsx'
 import { IS_PHONE } from './game/device.js'
 import { setAmbience } from './game/sound.js'
@@ -45,6 +46,16 @@ export default function App() {
   useEffect(() => {
     document.body.classList.toggle('reduced-motion', reducedMotion)
   }, [reducedMotion])
+
+  useEffect(() => {
+    const raw = roomSetting('title', null)
+    if (!raw) return
+    const fallback = roomDefaultLanguage('en')
+    const title = typeof raw === 'string'
+      ? raw
+      : (raw[locale] || raw[fallback] || Object.values(raw).find(Boolean) || '')
+    if (title) document.title = title
+  }, [locale])
 
   // Background sound: the Physical Internet's hum on the map and in the rooms,
   // the school's ambience in the pre-test and post-test, nothing on the

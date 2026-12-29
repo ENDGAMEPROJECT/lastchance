@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useGame } from '../../game/GameContext.jsx'
 import { useI18n, useT, localeName } from '../../i18n/index.jsx'
-import { bgUrl } from '../../game/assets.js'
+import { bgUrl, assetUrl } from '../../game/assets.js'
+import { roomSetting } from '../../content/external.js'
 import { preloadGameAssets } from '../../game/preloadAssets.js'
 import { IS_PHONE } from '../../game/device.js'
 import { initActor, track, OBJ } from '../../game/xapi.js'
@@ -69,6 +70,9 @@ export default function WelcomeScreen() {
       <form className="welcome-card panel clip panel-glow-cyan fade-in" onSubmit={onSubmit}>
         {/* <div className="welcome-glyph">◉</div>
         <div className="eyebrow">{t('welcome.eyebrow')}</div> */}
+        {roomSetting('branding.logo', '') && (
+          <img className="welcome-logo" src={assetUrl(roomSetting('branding.logo', ''))} alt="" draggable={false} />
+        )}
         <h1 className="welcome-title">
           {t('welcome.titleLead')} <span className="grad">{t('welcome.titleAccent')}</span>
         </h1>
