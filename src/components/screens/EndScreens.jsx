@@ -179,7 +179,7 @@ export function WinScreen() {
   const t = useT()
   const [reportOpen, setReportOpen] = useState(false)
   const [restartOpen, setRestartOpen] = useState(false)
-  const vars = { friend: narrative.friend, product: narrative.product, time: formatTime(timeLeft) }
+  const vars = { friend: narrative.friend, time: formatTime(timeLeft) }
   // Large buttons on desktop (>1180px); regular size on phones (≤1180px,
   // = settings.mobile.breakpoint). Re-renders when the window crosses it.
   const btnClass = useMobileView() ? 'btn' : 'btn btn-lg'
@@ -222,7 +222,7 @@ export function LoseScreen() {
   const t = useT()
   const [reportOpen, setReportOpen] = useState(false)
   const [restartOpen, setRestartOpen] = useState(false)
-  const vars = { friend: narrative.friend, product: narrative.product }
+  const vars = { friend: narrative.friend }
   const btnClass = useMobileView() ? 'btn' : 'btn btn-lg' // as on the win screen
 
   // Per-outcome heading/body, falling back to the generic time-up copy. The

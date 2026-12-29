@@ -59,7 +59,7 @@ export default function EnterScreen() {
   const t = useT()
   const { scale, viewRect } = useStage()
   const friend = narrative.friend
-  const vars = { friend, product: narrative.product, minutes: gameMinutes() }
+  const vars = { friend, minutes: gameMinutes() }
 
   const steps = [
     { who: 'friend', text: t('enter.friendLine', vars) },

@@ -15,7 +15,6 @@ export const gameMinutes = () => settings.timerMinutes
 export const NARRATIVE = {
   friend: 'Max',
   player: 'Mia',
-  product: '"NovaPad X" tablet',
   hook:
     'Your friend Max just found a viral deal on the NovaPad X — 90% off, "today only". ' +
     'It looks incredible… which is exactly why you think it is a scam.',

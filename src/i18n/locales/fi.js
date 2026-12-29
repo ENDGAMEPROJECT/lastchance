@@ -165,19 +165,10 @@ export default {
   },
   "story": {
     "product": {
-      "handle": "luna.deals",
-      "sponsored": "Mainos",
-      "url": "tech-bargalns.com",
       "name": "NovaPad X",
-      "saleBadge": "⚡ PIKATARJOUS",
       "wasPrice": "€600",
       "nowPrice": "€49",
-      "offerLabel": "{minutes} minuutin tarjous",
-      "endsIn": "Päättyy",
-      "offerUrgency": "Kiirehdi, ennen kuin se loppuu!",
-      "buy": "OSTA NYT",
-      "caption": "OMG ne pudottivat NovaPad X:n hintaan 49 €?! 😱🔥 Nappaa ennen kuin se loppuu! #tarjous #mainos",
-      "likes": "12,4 t. tykkäystä"
+      "offerLabel": "{minutes} minuutin tarjous"
     },
     "roundLabel": "Kierros {n} · {title}",
     "respondPrompt": "Vastaa {friend_allative}",
@@ -278,7 +269,7 @@ export default {
       "eyebrow": "Tarjous",
       "debugTag": "Alkutesti",
       "title": "Viesti {friend_ablative}",
-      "opening": "Katso tätä! Seuraamani vaikuttaja julkaisi juuri pikatarjouksen: €600 maksava NovaPad X nyt vain €49! Laskurissa on enää {minutes} minuuttia. Syötän korttitietojani juuri nyt.",
+      "opening": "Katso tätä! Seuraamani vaikuttaja julkaisi juuri pikatarjouksen: {price_old} maksava {product} nyt vain {price_now}! Laskurissa on enää {minutes} minuuttia. Syötän korttitietojani juuri nyt.",
       "responses": [
         "Oli syy mikä tahansa, en halua jäädä paitsi ennen kuin kello nollautuu! Ja hän on valtava vaikuttaja: ei hän mitä tahansa julkaisisi. Outoa on se, mistä tämä mainos tiesi, että halusin tabletin. Se ilmestyi suoraan syötteeni kärkeen.",
         "Kuule, algoritmeista ja tileistä on miljoona teoriaa, mutta katson juuri nyt itse kaupan sivua. Siinä on virallinen brändilogo, loistavat arvostelut ja turvallinen kassa."
@@ -831,10 +822,7 @@ export default {
         "brand": "LUNA WEARS"
       },
       "lunaAd3": {
-        "headline": "Nova-tabletti",
         "headlineSecond": "Pikatarjous!!",
-        "oldPrice": "€600",
-        "discount": "€49",
         "text": "Kiirehdi! Tarjous päättyy pian.",
         "cta": "OSTA NYT!!",
         "timePressure": "Vain {minutes} min jäljellä!!"

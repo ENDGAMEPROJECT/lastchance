@@ -165,19 +165,10 @@ export default {
   },
   "story": {
     "product": {
-      "handle": "luna.deals",
-      "sponsored": "Sponzorisano",
-      "url": "tech-bargalns.com",
       "name": "NovaPad X",
-      "saleBadge": "⚡ BRZA RASPRODAJA",
       "wasPrice": "€600",
       "nowPrice": "€49",
-      "offerLabel": "Ponuda traje {minutes} minuta",
-      "endsIn": "Ističe za",
-      "offerUrgency": "Požuri pre nego što nestane!",
-      "buy": "KUPI ODMAH",
-      "caption": "OMG, spustili su cenu NovaPad X na samo €49?! 😱🔥 Ugrabi ga pre nego što nestane! #ponuda #oglas",
-      "likes": "12,4k lajkova"
+      "offerLabel": "Ponuda traje {minutes} minuta"
     },
     "roundLabel": "Runda {n} · {title}",
     "respondPrompt": "Odgovori {friend_dative}",
@@ -278,7 +269,7 @@ export default {
       "eyebrow": "Ponuda",
       "debugTag": "Pre-test",
       "title": "Poruka od {friend_accusative}",
-      "opening": "Pogledaj ovo! Influenserka koju pratim upravo je objavila brzu rasprodaju: NovaPad X koji košta €600 sada je samo €49! Odbrojavanje pokazuje da je ostalo još samo {minutes} minuta. Upravo unosim podatke svoje kartice.",
+      "opening": "Pogledaj ovo! Influenserka koju pratim upravo je objavila brzu rasprodaju: {product} koji košta {price_old} sada je samo {price_now}! Odbrojavanje pokazuje da je ostalo još samo {minutes} minuta. Upravo unosim podatke svoje kartice.",
       "responses": [
         "Kakav god da je razlog za sve ovo, ne želim da propustim ponudu pre nego što odbrojavanje dođe do nule! Osim toga, ona je poznata influenserka, ne bi objavila nešto nasumično. Ali čudno je kako je ovaj oglas uopšte znao da želim tablet. Pojavio se odmah na vrhu mog fid-a.",
         "Slušaj, postoji milion teorija o tome kako algoritmi i nalozi prikazuju oglase, ali ja upravo gledam stranicu prodavnice. Ima zvanični logo brenda, odlične recenzije i bezbedno plaćanje."
@@ -831,10 +822,7 @@ export default {
         "brand": "LUNA WEARS"
       },
       "lunaAd3": {
-        "headline": "Tablet Nova",
         "headlineSecond": "Brza rasprodaja!!",
-        "oldPrice": "€600",
-        "discount": "€49",
         "text": "Požuri! Ponuda ističe za kratko vreme.",
         "cta": "KUPI ODMAH!!",
         "timePressure": "Ostalo je samo {minutes} min!!"

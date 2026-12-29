@@ -10,10 +10,10 @@ export default function LunaOfferAd() {
   const t = useT()
   return (
     <div className="luna-ad-copy">
-      <div className="luna-ad-3-headline">{t('rooms.link.lunaAd3.headline')}</div>
+      <div className="luna-ad-3-headline">{t('story.product.name')}</div>
       <div className="luna-ad-3-prices">
-        <span className="luna-ad-3-discount">{t('rooms.link.lunaAd3.discount')}</span>
-        <span className="luna-ad-3-oldprice">{t('rooms.link.lunaAd3.oldPrice')}</span>
+        <span className="luna-ad-3-discount">{t('story.product.nowPrice')}</span>
+        <span className="luna-ad-3-oldprice">{t('story.product.wasPrice')}</span>
       </div>
       <div className="luna-ad-3-flash" style={{ transform: 'rotate(-5deg)' }}>
         <div className="luna-ad-3-second-headline">{t('rooms.link.lunaAd3.headlineSecond')}</div>

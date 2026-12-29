@@ -165,19 +165,10 @@ export default {
   },
   "story": {
     "product": {
-      "handle": "luna.deals",
-      "sponsored": "Sponsored",
-      "url": "tech-bargalns.com",
       "name": "NovaPad X",
-      "saleBadge": "⚡ FLASH SALE",
       "wasPrice": "€600",
       "nowPrice": "€49",
-      "offerLabel": "{minutes}-minute deal",
-      "endsIn": "Ends in",
-      "offerUrgency": "Hurry before it's gone!",
-      "buy": "BUY NOW",
-      "caption": "OMG they dropped the NovaPad X to €49?! 😱🔥 Grab it before it’s gone! #deal #ad",
-      "likes": "12.4k likes"
+      "offerLabel": "{minutes}-minute deal"
     },
     "roundLabel": "Round {n} · {title}",
     "respondPrompt": "Respond to {friend}",
@@ -278,7 +269,7 @@ export default {
       "eyebrow": "The Deal",
       "debugTag": "Pre-test",
       "title": "A message from {friend}",
-      "opening": "Look at this! An influencer I follow just posted a flash sale: the €600 NovaPad X for only €49! There are just {minutes} minutes left on the countdown. I'm entering my card info right now.",
+      "opening": "Look at this! An influencer I follow just posted a flash sale: the {price_old} {product} for only {price_now}! There are just {minutes} minutes left on the countdown. I'm entering my card info right now.",
       "responses": [
         "Whatever the reason for the setup, I don't want to miss out before the clock hits zero! Plus, she's a massive influencer: she wouldn't post something random. But the weird part is how this ad even knew I wanted a tablet. It popped up right at the top of my feed.",
         "Look, there are a million theories about how algorithms and accounts handle ads, but I'm looking at the actual store page right now. It has the official brand logo, great reviews, and a secure checkout."
@@ -831,10 +822,7 @@ export default {
         "brand": "LUNA WEARS"
       },
       "lunaAd3": {
-        "headline": "Tablet Nova",
         "headlineSecond": "Flash Sale!!",
-        "oldPrice": "€600",
-        "discount": "€49",
         "text": "Hurry up! Offer ends in limited time.",
         "cta": "BUY NOW!!",
         "timePressure": "Only {minutes} mins left!!"

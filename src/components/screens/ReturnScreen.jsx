@@ -39,7 +39,6 @@ export default function ReturnScreen() {
   const t = useT()
   const vars = {
     friend: narrative.friend,
-    product: narrative.product,
     minutes: Math.ceil(timeLeft / 60),
     time: formatTime(timeLeft),
   }
