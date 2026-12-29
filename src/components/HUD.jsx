@@ -185,7 +185,6 @@ export default function HUD() {
   const hintContext = getHintContext(screen, activeNodeId)
   const hintPlan = getHintPlan(screen, activeNodeId, progress)
   const objectiveNode = hintPlan.objectiveNode
-  const objectiveKey = hintPlan.objectiveKey
   const nodeObjectiveKey = objectiveNode ? `nodes.${objectiveNode.id}` : null
   // The room's briefing text, so it can be re-read after "Step inside".
   const roomIntroKey = screen === 'room' ? getRoomIntroKey(activeNodeId) : null
@@ -526,7 +525,6 @@ export default function HUD() {
        
         {showTimer && (
           <div className={`hud-timer ${low ? 'low' : ''} ${critical ? 'critical pulse' : ''}`}>
-            {/* <span className="hud-timer-label mono">{t('hud.tminus')}</span> */}
             <span className="hud-timer-val mono">{formatTime(timeLeft)}</span>
           </div>
         )}
@@ -632,11 +630,6 @@ export default function HUD() {
             <>
               <h4>{t(`${nodeObjectiveKey}.title`)}</h4>
               <p>{t(`${nodeObjectiveKey}.blurb`)}</p>
-            </>
-          ) : objectiveKey ? (
-            <>
-              <h4>{t(`hints.objectives.${objectiveKey}.title`)}</h4>
-              <p>{t(`hints.objectives.${objectiveKey}.text`)}</p>
             </>
           ) : (
             <p>{t('hints.noTarget')}</p>

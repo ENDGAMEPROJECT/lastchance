@@ -1719,27 +1719,11 @@ export default function InfluencerAvenue({ node }) {
               </>
             })()}
 
-            {/* Two everyday uses: find where to buy something you like, and verify a claim. */}
-            {/* <div className="ia-explain-uses">
-              <div className="ia-explain-use">
-                <span className="ia-explain-use-icon" aria-hidden>🛍️</span>
-                <span>{t('rooms.influencer.explain.useShop')}</span>
-              </div>
-              <div className="ia-explain-use">
-                <span className="ia-explain-use-icon" aria-hidden>🔎</span>
-                <span>{t('rooms.influencer.explain.useVerify')}</span>
-              </div>
-            </div> */}
-
             {/* Scripted demo of the next challenge, in the same UI. */}
             {demoVisible && <>
                 <p className="ia-explain-instructions"><b className="lead-label">{t('common.howToPlay')}</b> {t('rooms.influencer.explain.instructions')}</p>
             <ReverseSearchDemo phase={demoPhase} />
             </>}
-{/* 
-            <div className="learn ia-explain-learn">
-              <b className="lead-label">{t('rooms.influencer.explain.takeawayLabel')}</b> {t('rooms.influencer.explain.takeaway')}
-            </div> */}
 
             {/* Phone, step 1: Next to the "look for" cards. */}
             {mobile && explainStep === 1 && <div className="ia-explain-actions">
@@ -2068,9 +2052,7 @@ export default function InfluencerAvenue({ node }) {
             )}
             {verifyErr
               ? <div className="banner wrong shake ia-banner">{verifyErr}</div>
-              : <span className="game-prompt">
-                {/* {t('rooms.influencer.stage2.hint')} */}
-                </span>}
+              : <span className="game-prompt" />}
             <button className="btn btn-purple btn-lg ia-confirm" onClick={submitVerify}>
               {t('rooms.influencer.stage2.confirm')}
             </button>

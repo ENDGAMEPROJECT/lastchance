@@ -28,9 +28,6 @@ export function getHintContext(screen, activeNodeId) {
   if (screen === 'room' && ROOM_HINT_KEYS[activeNodeId]) {
     return `room.${ROOM_HINT_KEYS[activeNodeId]}`
   }
-  if (screen === 'pretest' || screen === 'posttest') return screen
-  if (screen === 'map') return screen
-  if (screen === 'win' || screen === 'lose') return `end.${screen}`
   return 'map'
 }
 
@@ -46,14 +43,11 @@ export function getHintPlan(screen, activeNodeId, progress = {}) {
       ? nextNode
       : null
 
-  const objectiveKey = screen === 'pretest' || screen === 'posttest' ? screen : null
-
   return {
     activeNode,
     nextNode,
     completedCount: completed.length,
     totalCount: route.length,
     objectiveNode,
-    objectiveKey,
   }
 }

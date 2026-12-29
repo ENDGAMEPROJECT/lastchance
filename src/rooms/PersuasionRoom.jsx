@@ -593,7 +593,6 @@ export default function PersuasionRoom({ node }) {
 
                 {allPlaced ? (
                   <>
-                   {/*<p className="pl-term-prompt mono">{t('rooms.persuasion.termPrompt')}</p>*/}
                     <div className="pl-term-input row">
                       <span className="pl-term-caret mono">&gt;</span>
                       <input

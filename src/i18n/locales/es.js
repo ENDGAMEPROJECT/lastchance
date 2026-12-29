@@ -3,12 +3,8 @@ export default {
   "common": {
     "continue": "Continuar →",
     "begin": "▶ Comenzar",
-    "submit": "Enviar",
-    "enter": "Comenzar",
     "next": "Siguiente",
-    "locked": "Bloqueado",
     "cleared": "✓ Sala Desbloqueada",
-    "enterNode": "Entrar",
     "back": "Atrás",
     "close": "Cerrar",
     "howToPlay": "Cómo jugar:"
@@ -40,7 +36,6 @@ export default {
   "hud": {
     "logo": "ÚLTIMA OPORTUNIDAD DE ESCAPAR",
     "expires": "la oferta termina en",
-    "tminus": "T-menos",
     "map": "🗺 Mapa",
     "bag": "🎒 Mochila",
     "muteSound": "Sin sonido",
@@ -90,17 +85,11 @@ export default {
       "tag": "La cuenta atrás llegó a cero.",
       "heading": "La oferta ha llegado antes",
       "body": "Antes de que pudieras reunir todas las pruebas, la cuenta atrás falsa de \"solo hoy\" surtió efecto y {friend} compró {product}. Esa urgencia era la clave del timo.",
-      "lessonLabel": "Lección:",
-      "lesson": "La urgencia artificial (\"¡Solo quedan 3!\", \"La oferta termina en 5:00\") está diseñada para impedir que pienses. Tómate tu tiempo: mañana habrá una buena oferta.",
       "again": "↻ Inténtalo de nuevo",
       "reasons": {
         "timeUp": {
           "heading": "No pudo resistirse a la oferta",
           "body": "Antes de que terminaras de convencer a {friend}, la falsa cuenta atrás de \"solo hoy\" llegó a cero, y {friend} compró {product}. Esa urgencia era todo el truco."
-        },
-        "choseBuy": {
-          "heading": "Sin argumentos",
-          "body": "Te quedaste sin formas de convencer a {friend}. Sin estar {friend:convencido|convencida}, {friend} decidió lanzarse y compró {product}."
         },
         "notEnoughEvidenceConvincing": {
           "heading": "Convincente, pero sin pruebas suficientes",
@@ -143,10 +132,8 @@ export default {
       "nowPrice": "€49",
       "offerLabel": "Oferta de {minutes} minutos"
     },
-    "roundLabel": "Ronda {n} · {title}",
     "respondPrompt": "Responde a {friend}",
     "you": "Tú",
-    "diagnosticNote": "Aquí no hay respuestas incorrectas; simplemente dime qué piensas.",
     "rounds": [
       {
         "title": "El temporizador",
@@ -240,7 +227,6 @@ export default {
     ],
     "pretest": {
       "eyebrow": "La oferta",
-      "debugTag": "Pre-test",
       "title": "Un mensaje de {friend}",
       "opening": "¡Mira esto! Una influencer que sigo acaba de publicar una oferta flash: ¡la {product} de {price_old} por solo {price_now}! Quedan solo {minutes} minutos para poder comprarla a ese precio. Estoy metiendo los datos de mi tarjeta ahora mismo.",
       "responses": [
@@ -253,7 +239,6 @@ export default {
     },
     "posttest": {
       "eyebrow": "La decisión final",
-      "debugTag": "Post-test",
       "title": "{friend} se lo está replanteando",
       "opening": "Has vuelto. Sigo mirando la página de pago. Antes de comprar, cuéntame qué has aprendido sobre esta oferta.",
       "friend": {
@@ -276,14 +261,8 @@ export default {
       ],
       "convinced": "Me has convencido. Ahora entiendo las señales de alerta y cómo esta oferta intentaba influir en mí. No voy a comprar la tablet.",
       "endingFriend": "Uf, me has dado mucho que pensar, pero tengo que decidir ahora mismo: el temporizador está a punto de llegar a cero. Con todo lo que hemos visto, dímelo claro: ¿cierro esta pestaña y protejo mis datos, o me arriesgo y la compro?",
-      "choiceClose": "Cierra la pestaña. Es una estafa.",
-      "choiceBuy": "Dale a comprar. Arriesguémonos.",
       "retryFriend": "No me has dado suficientes razones para no comprarla... Todavía puedes intentarlo de nuevo: explícame los puntos sobre los que aún no me has convencido.",
-      "retryAgain": "Intenta convencer a {friend} otra vez",
-      "retryGiveUp": "Dejar que {friend} compre la tablet"
-    },
-    "mastery": {
-      "banner": "Una vez más: sigo sin estar {friend:convencido|convencida}. Dame la razón más fuerte de cada una."
+      "retryAgain": "Intenta convencer a {friend} otra vez"
     }
   },
   "enter": {
@@ -292,8 +271,6 @@ export default {
     "titleAccent": "INTERNET FÍSICO",
     "friendLine": "Muy bien: tienes {minutes} minutos para convencerme de que esta oferta es una estafa. Si ese reloj llega a cero, compro la {product}.",
     "playerLine": "Sí, trato hecho. Vamos a descubrir por qué esta oferta es una estafa y cómo está montada.",
-    "toolsTitle": "Primero, el equipo",
-    "toolsIntro": "Dos cosas te acompañan a todas partes aquí dentro. Las encontrarás en la barra superior de la pantalla.",
     "clock": "⏱ {minutes}:00 empieza en cuanto echemos a andar",
     "mission": "¡Tendremos que explorar los distritos, reunir pruebas de cómo funciona la estafa y volver al instituto antes de que termine la oferta!",
     "mapText": "Tu ruta por el Internet Físico. Viaja de distrito en distrito: completa los retos de cada uno para desbloquear el siguiente, hasta la decisión final.",
@@ -311,50 +288,42 @@ export default {
     "start": {
       "title": "Inicio",
       "subtitle": "Pre-test · El mensaje de {friend}",
-      "blurb": "Donde empezó todo: {friend} te envió la oferta y te preguntó qué opinas.",
-      "kind": "gate"
+      "blurb": "Donde empezó todo: {friend} te envió la oferta y te preguntó qué opinas."
     },
     "link-district": {
       "title": "Distrito de \"Los Enlaces\"",
       "subtitle": "Reto 1 · Enlaces fraudulentos",
-      "blurb": "Delante de ti, tres puertas. Solo una dirección web lleva a la tienda real: bloquea las falsas.",
-      "kind": "puzzle"
+      "blurb": "Delante de ti, tres puertas. Solo una dirección web lleva a la tienda real: bloquea las falsas."
     },
     "roulette-corridor": {
       "title": "Pasillo de la Ruleta",
       "subtitle": "Pasillo · Cebo gamificado",
-      "blurb": "Felici",
-      "kind": "corridor"
+      "blurb": "Felici"
     },
     "influencer-avenue": {
       "title": "Avenida de los Influencers",
       "subtitle": "Reto 2 · Etiquetas y falsificaciones",
-      "blurb": "Descifra las etiquetas de publicidad y comprueba qué productos son realmente auténticos.",
-      "kind": "puzzle"
+      "blurb": "Descifra las etiquetas de publicidad y comprueba qué productos son realmente auténticos."
     },
     "algorithm-room": {
       "title": "Sala de Control del Algoritmo",
       "subtitle": "Reto 3 · Personalización",
-      "blurb": "Resuelve las siguiente ecuaciones para ver cómo el algoritmo perfila a una persona.",
-      "kind": "puzzle"
+      "blurb": "Resuelve las siguiente ecuaciones para ver cómo el algoritmo perfila a una persona."
     },
     "ads-corridor": {
       "title": "Pasillo de los Anuncios",
       "subtitle": "Pasillo · La verdad detrás",
-      "blurb": "Enfoca la Linterna de la Verdad sobre los carteles para leer lo que dice realmente el anuncio.",
-      "kind": "corridor"
+      "blurb": "Enfoca la Linterna de la Verdad sobre los carteles para leer lo que dice realmente el anuncio."
     },
     "persuasion-room": {
       "title": "Laboratorio de Persuasión",
       "subtitle": "Reto 4 · Técnicas de persuasión",
-      "blurb": "Une cada anuncio con el truco que utiliza. Descubre las letras y forma la contraseña.",
-      "kind": "puzzle"
+      "blurb": "Une cada anuncio con el truco que utiliza. Descubre las letras y forma la contraseña."
     },
     "final-decision": {
       "title": "Salida",
       "subtitle": "Convence a {friend}",
-      "blurb": "Presenta tus pruebas antes de que acabe la cuenta atrás de la oferta.",
-      "kind": "final"
+      "blurb": "Presenta tus pruebas antes de que acabe la cuenta atrás de la oferta."
     }
   },
   "items": {
@@ -391,7 +360,6 @@ export default {
     "title": "Comparte tu opinión",
     "opinionTitle": "¿Cuál es tu opinión general sobre la escape room?",
     "opinionRange": "1 = Muy mala, 2 = Mala, 3 = Neutral, 4 = Buena, 5 = Muy buena",
-    "rateTitle": "Califica las siguientes afirmaciones en una escala del 1 al 7.",
     "rateRange": "1 = Totalmente en desacuerdo, 2 = En desacuerdo, 3 = Ligeramente en desacuerdo, 4 = Neutral, 5 = Ligeramente de acuerdo, 6 = De acuerdo, 7 = Totalmente de acuerdo.",
     "learningTitle": "¿Cuánto has aprendido?",
     "learningItems": [
@@ -454,20 +422,7 @@ export default {
   "hints": {
     "title": "Pistas",
     "defaultPrompt": "Todavía no sé cómo usar esta pista.",
-    "briefLabel": "Estado de la misión",
-    "progressLabel": "Progreso de la misión",
-    "brief": {
-      "welcome": "Prepara tu carrera",
-      "pretest": "Lee la oferta antes de entrar en la red.",
-      "map": "Elige el siguiente distrito.",
-      "room": "Resuelve el enigma del distrito y registra tus hallazgos.",
-      "posttest": "Usa tus pruebas para proteger a {friend}.",
-      "win": "Ejecución completada: revisa qué te protegió",
-      "lose": "Tiempo agotado: revisa las señales de advertencia."
-    },
     "stats": {
-      "time": "Tiempo restante",
-      "districts": "Distritos",
       "tools": "Herramientas",
       "evidence": "Evidencia"
     },
@@ -476,29 +431,6 @@ export default {
     "mapObjective": {
       "title": "Abierto {district}",
       "text": "Esta es la siguiente sala disponible en la investigación. Accede a ella desde el mapa cuando estés {player:listo|lista} para comenzar el desafío."
-    },
-    "objectives": {
-      "pretest": {
-        "title": "Completa la conversación previa a la prueba.",
-        "text": "Lee el mensaje de {friend}, elige la respuesta que mejor explique tu primera impresión y usa el último botón para entrar en Internet."
-      },
-      "posttest": {
-        "title": "Toma la decisión final",
-        "text": "Utiliza la información que has recopilado para explicar las señales de advertencia y decidir si {friend} debería cerrar la pestaña."
-      }
-    },
-    "pretest": {
-      "context": "Hazte una primera idea del tema antes de que empiece el juego.",
-      "prompts": [
-        "No sé cómo reconocer la presión en esta oferta.",
-        "No sé qué hace que un influencer o una página sean dignos de confianza.",
-        "No sé qué dudas debería llevar conmigo a la investigación."
-      ],
-      "items": [
-        "Fíjate en la cuenta atrás, el enorme descuento y la promesa de una oferta por tiempo limitado.",
-        "Pregúntate si la presencia del influencer, los comentarios y una web atractiva son suficientes para demostrar que la oferta es segura.",
-        "Recuerda tus primeras sospechas. Los distritos que tienes por delante te darán pistas para comprobarlas."
-      ]
     },
     "map": {
       "context": "Elige un distrito desbloqueado y sigue el rastro de las pruebas.",
@@ -511,19 +443,6 @@ export default {
         "Una estación iluminada está lista para ser explorada; una estación oscura aún permanece bloqueada.",
         "Los distritos están diseñados como una cadena, por lo que al completar uno se desbloquea el siguiente.",
         "Revisa tu mochila después de resolver cada distrito: las nuevas herramientas te ayudarán con los puzles posteriores."
-      ]
-    },
-    "posttest": {
-      "context": "Utiliza lo que has descubierto para ayudar a {friend:tu amigo|tu amiga} a tomar la decisión final.",
-      "prompts": [
-        "No sé cómo distinguir las pruebas de verdad de los adornos para convencerme.",
-        "No sé cuáles son las señales de advertencia más importantes.",
-        "No sé cómo explicar el riesgo antes de elegir."
-      ],
-      "items": [
-        "Descubre qué ofertas te meten prisa a propósito y cuáles son ofertas reales.",
-        "Recuerda que un creador conocido o una web atractiva y cuidada no son prueba de seguridad.",
-        "Utiliza los elementos que tienes en tu mochila para ayudarte a jugar."
       ]
     },
     "room": {
@@ -681,24 +600,6 @@ export default {
           "Las dos ruletas están trucadas. MEGA GIRO siempre cae en un cupón y FIEBRE DEL ORO nunca te da premio. Elige Trucada en las dos y lee cada explicación."
         ]
       }
-    },
-    "end": {
-      "win": {
-        "context": "Lo lograste. Revisa las pruebas que cambiaron la decisión.",
-        "items": [
-          "Menciona las señales de alerta que más te importaron.",
-          "Sigue revisando las URL, las divulgaciones, la segmentación y la urgencia.",
-          "Hacer una pausa antes de comprar es una poderosa herramienta de seguridad."
-        ]
-      },
-      "lose": {
-        "context": "El temporizador se agotó, pero la lección aún está disponible.",
-        "items": [
-          "La urgencia interrumpe el pensamiento crítico.",
-          "Una cuenta atrás no convierte una oferta en confiable.",
-          "Haz una pausa y verifica la información a través de una fuente fiable."
-        ]
-      }
     }
   },
   "rooms": {
@@ -706,12 +607,8 @@ export default {
       "intro": "Una sala con tres puertas. Cada una es un enlace que dice ser una tienda. Cierra las fraudulentas.",
       "solvedTitle": "Distrito de \"Los Enlaces\" superado · Tarjeta descodificadora de emojis obtenida 🔑",
       "solvedText": "Bloqueaste todas las falsas y aprendiste qué hace sospechosa a una URL. La tarjeta desbloquea las etiquetas de la Avenida de los Influencers.",
-      "routerBadge": "Cruce {current} / {total}",
       "peek": "🔍 Mirar dentro de la puerta",
       "closeDoor": "✕ Cerrar puerta",
-      "doorHelp": "Abre una puerta para ver el sitio por dentro · lee la dirección · usa “Bloquear” para cerrar las fraudulentas",
-      "tapToBlock": "Toca una puerta para bloquear el enlace · toca otra vez para desbloquear",
-      "addressHint": "El candado y “https” significan que la conexión es privada, NO que el sitio sea de fiar.",
       "linkTip": "Un enlace: solo puedes comprobar su seguridad real cuando lo abres",
       "barNotSecure": "No es seguro",
       "barLookalike": "⚠ Letras parecidas",
@@ -719,15 +616,10 @@ export default {
       "insecureConn": "No es seguro: conexión http sin cifrar",
       "blockThis": "🔒 Bloquear enlace",
       "unblock": "↺ Desbloquear",
-      "inspect": "Inspecciona la dirección y la vista previa.",
-      "realStore": "↧ tienda real",
       "blocked": "BLOQUEADO",
-      "hint": "Recuerda: bloquea las falsas y deja abierta la única puerta real.",
       "nextRouter": "Avanzar al siguiente cruce→",
       "finalRouter": "Avanzar al siguiente cruce→",
       "reviewTitle": "¿Por qué esas puertas?",
-      "errStillOpenOld": "Todavía hay al menos un enlace fraudulento abierto. Bloquea todas las falsas antes de continuar.",
-      "errBlockedSafeOld": "Algunas puertas bloqueadas no son correctas. Bloquea los dos enlaces fraudulentos para continuar.",
       "justifyLeadLabel": "¿Por qué has cerrado esas puertas?",
       "justifyLead": "Haz clic en las señales de alerta",
       "justifyErrWrong": "HTTPS, un candado o un nombre que parece familiar no son por sí solos señales de alerta, pero ninguno demuestra que un sitio sea seguro. Un nombre familiar puede esconder una errata o una letra parecida: comprueba el dominio completo buscando esas diferencias concretas.",
@@ -737,16 +629,11 @@ export default {
       "errStillOpen": "Enlace{plural} bloqueados: {count}. Bloquea los dos enlaces fraudulentos para continuar.",
       "submitReasoning": "Enviar razonamiento",
       "preview": {
-        "newArrivals": "NOVEDADES",
-        "storeCaption": "Estilo sin esfuerzo, cada día.",
-        "megaSale": "⚠ MEGAOFERTA: ¡SOLO HOY! ⚠",
-        "shopNow": "¡COMPRA YA!",
         "shopBar": "DISCOUNT SHOPZ ▤",
         "limited": "⚠ ¡¡¡TIEMPO LIMITADO!!! ⚠"
       },
       "rounds": [
         {
-          "category": "Sufijos habituales",
           "prompt": "Una es la tienda real. Las otras dos son falsas: lee con atención para descubrir cuáles.",
           "notes": {
             "a": "El dominio auténtico: lunawear.com",
@@ -755,7 +642,6 @@ export default {
           }
         },
         {
-          "category": "HTTP frente a HTTPS",
           "prompt": "Fíjate en el principio de cada dirección. ¿Qué conexión es realmente segura?",
           "notes": {
             "a": "https:// → una conexión cifrada, y la tienda es real.",
@@ -764,7 +650,6 @@ export default {
           }
         },
         {
-          "category": "Intentos de phishing",
           "prompt": "Parecen casi idénticas a la tienda real. Inspecciónalas carácter a carácter.",
           "notes": {
             "a": "La auténtica magnumshop.com.",
@@ -809,7 +694,6 @@ export default {
       "shoesAd2": {
         "headline": "Rompe las reglas.",
         "headlineSecond": "Sé tú mismo.",
-        "text": "Precios especiales la 1ª semana",
         "cta": "No te lo pierdas, consigue las tuyas ya",
         "brand": "THE SHOE FACTORY"
       },
@@ -914,29 +798,16 @@ export default {
       "evidenceLabel": "Las publicaciones escondían publicidad pagadas, y la foto del producto estaba generada por IA, sin ningún resultado real.",
       "stage1": {
         "howToSpot": "¿Cómo sé qué tipo de publicación estoy viendo?",
-        "badge": "Fase 1 / 2",
-        "tag": "Etiquetado de contenido",
         "prompt": "Pega el post-it con la etiqueta correcta en cada publicación",
-        "openDecoder": "🔑 Abrir tarjeta descodificadora",
         "verified": "Verificado",
         "viewPublication": "Ver publicación",
         "followersSuffix": "seguidores",
-        "cluesTitle": "Pistas de divulgación",
-        "decodeMe": "descodifícame →",
-        "trayTitle": "Arrastra una etiqueta a cada publicación",
-        "dropPlaceholder": "suelta la etiqueta",
-        "correct": "✓ {label}",
         "wrong": "✗ etiqueta incorrecta",
-        "learnLabel": "Por qué importa:",
-        "learn": "el contenido publicitario debe estar claramente etiquetado. Un #publi, un #gifted, un enlace de afiliado o un código de descuento son todos señales de que es publicidad, incluso cuando parecen una recomendación personal sincera.",
-        "hint": "Toca o arrastra una etiqueta y suéltala sobre la publicación que corresponda.",
         "commentsTitle": "Comentarios",
         "commentCount": "{count} comentarios",
         "likeComment": "Dar me gusta al comentario de {name}",
         "checkPlacement": "Comprobar etiquetas",
-        "wrongPlacement": "Algunas etiquetas están en la publicación equivocada. Muévelas y vuelve a comprobar.",
-        "selectPost": "Seleccionar publicación",
-        "answerProgress": "{count} / {total}"
+        "wrongPlacement": "Algunas etiquetas están en la publicación equivocada. Muévelas y vuelve a comprobar."
       },
       "stage1Done": {
         "title": "¡Anuncios al descubierto!",
@@ -981,11 +852,6 @@ export default {
               "username": "Fortnight",
               "text": "Es Minecrafd 2"
             }
-          ],
-          "clues": [
-            "Código de descuento “MIRA20” en el pie de foto",
-            "Enlace de afiliado en la bio",
-            "Embajadora de marca pagada a largo plazo"
           ]
         },
         {
@@ -1014,11 +880,6 @@ export default {
               "username": "setupqueen",
               "text": "¡Compáralos con tus auriculares antiguos, porfa!"
             }
-          ],
-          "clues": [
-            "Etiquetó a la marca como socio creativo",
-            "Diseñaron juntos el sabor",
-            "“#publicidad” → trabajaron juntos en el lanzamiento"
           ]
         },
         {
@@ -1047,34 +908,21 @@ export default {
               "username": "gymtom",
               "text": "Te veo ready para el verano, preciosa!"
             }
-          ],
-          "clues": [
-            "Recibió el producto gratis",
-            "Sin pago, sin código de descuento",
-            "Aviso de “regalado” en la esquina"
           ]
         }
       ],
       "stage2": {
-        "stage1Cleared": "Fase 1 superada ✓",
-        "badge": "Fase 2 / 2",
-        "tag": "Legitimidad del producto",
         "prompt": "Haz una búsqueda inversa de cada foto y luego clasifica lo que realmente es con los sellos de abajo.",
-        "runSearch": "🔍 Ejecutar búsqueda inversa",
         "engineBar": "reverse-image-search.io",
         "engineDrop": "Arrastra aquí una imagen de producto para hacer una búsqueda inversa de imagen",
         "trayLabel": "Tus imágenes guardadas",
         "classifyPrompt": "Entonces este producto es…",
         "searching": "Buscando en la web",
         "matchesTitle": "Coincidencias encontradas",
-        "resultTitle": "Resultado de la búsqueda",
         "errRunAll": "Haz la búsqueda inversa de todos los productos antes de clasificarlos.",
         "errClassifyAll": "Clasifica primero los tres productos.",
         "classifyCount": "Productos clasificados: {count} / {total}",
         "errWrong": "Una o más clasificaciones son incorrectas. Vuelve a leer lo que devolvió cada búsqueda.",
-        "learnLabel": "Herramienta real, hábito real:",
-        "learn": "una búsqueda inversa de imágenes comprueba si la foto de un producto «artesanal», «único» o «real» está en realidad robada, fabricada en masa en decenas de tiendas online o generada por IA. Que no aparezca ningún resultado también puede significar que la imagen es falsa.",
-        "hint": "Busca primero y luego clasifica los tres.",
         "confirm": "Confirmar clasificaciones →",
         "lookFirst": "Mira los resultados para tomar una decisión.",
         "scrollDown": "Compara los resultados",
@@ -1092,15 +940,8 @@ export default {
         "title": "Más allá del anuncio: ¿qué hay del producto?",
         "body": "¿Es un producto real y fiable? Una búsqueda inversa de imágenes te ayuda a comprobarlo. ¿Cómo funciona? Fácil, buscas con una foto y encuentras esa misma imagen u otras parecidas que aparecen en internet, para que verifiques si la imagen es de verdad lo que el vendedor afirma.",
         "instructions": "Primero haz la búsqueda inversa de la imagen. Después, mira los resultados para juzgar la autenticidad del producto. Finalmente, añade el sello que corresponda",
-        "useShop": "¿Te encanta una prenda que viste en una publicación? Haz una búsqueda inversa de la foto para encontrar dónde comprarla de manera segura y oficial.",
-        "useVerify": "¿No estás {player:seguro|segura} de que el producto de un influencer sea auténtico? Haz una búsqueda inversa de la foto para ver si es realmente único o el mismo artículo fabricado en masa que vende todo el mundo.",
-        "searchLabel": "búsqueda inversa de imágenes",
         "searching": "Buscando en la web…",
         "dragHint": "↓ Arrastra la foto del vendedor y haz una búsqueda inversa de imágenes",
-        "queryCaption": "El vendedor dice: «chaqueta artesanal única» · 180 €",
-        "resultsLabel": "La misma foto encontrada en:",
-        "takeawayLabel": "La trampa:",
-        "takeaway": "Esa chaqueta “artesanal” y “única” es la misma que fabrican masivamente en una fábrica y que miles de tiendas online venden por 9-14 €.",
         "continue": "Ahora inténtalo tú →"
       },
       "products": [
@@ -1222,8 +1063,6 @@ export default {
       },
       "decoder": {
         "title": "🔑 Tarjeta descodificadora de emojis",
-        "noCard": "Normalmente habrías conseguido esta tarjeta en el Distrito de los Enlaces; aquí la tienes de todos modos.",
-        "help": "Haz coincidir cada emoji del post-it con su letra para leer la etiqueta oculta.",
         "noSelection": "Ninguna publicación seleccionada",
         "erase": "Borrar la última letra"
       },
@@ -1246,12 +1085,9 @@ export default {
       "evidence": "El anuncio fue elegido por un algoritmo usando la edad, los intereses y las inseguridades de {friend}.",
       "unlock": {
         "badge": "ACCESO · Sala de Control del Algoritmo",
-        "prompt": "Introduce el código de seis dígitos.",
-        "error": "Acceso denegado: el código no es correcto.",
-        "submit": "Desbloquear →"
+        "prompt": "Introduce el código de seis dígitos."
       },
       "choice": {
-        "badge": "Pregunta del sistema · privacidad a cambio de comodidad",
         "prompt": "¿Qué futuro quieres?",
         "optionATag": "Opción A",
         "optionABefore": "Ver",
@@ -1270,16 +1106,13 @@ export default {
       },
       "equations": {
         "feedbackTitle": "Ecuación resuelta: ¿por qué este anuncio?",
-        "badge": "Motor de segmentación · resuelve todas las ecuaciones",
         "prompt": "Rellena el hueco que falta para completar el anuncio que le llegará a cada persona.",
         "adTitle": "Anuncio",
         "adFlag": "ANUNCIO EXPUESTO",
         "slotPlaceholder": "coloca la ficha",
-        "stepBadge": "Ecuación {n} / {total}",
         "profileBadge": "Perfil completo",
         "dragHint": "Arrastra el elemento que falta a la ecuación: el que encaja con esta persona concreta.",
         "wrongHint": "Ese dato no encaja con esta persona. Fíjate en lo que el anuncio vende en realidad.",
-        "navTerminal": "Terminal de anuncios",
         "terminalTitle": "TERMINAL DE SALIDA DE ANUNCIOS",
         "profileTitle": "▚ PERFIL RECONSTRUIDO ▚",
         "profileP1": "El motor juntó",
@@ -1290,8 +1123,6 @@ export default {
         "profileB3": "inseguridades",
         "profileP4": "(encajar, miedo a perderse la oferta). Del análisis salió un anuncio personalizado: justo la oferta del «90% de descuento» en el NovaPad X. Que {friend} lo viera nunca fue casualidad.",
         "logEvidence": "Registrar esta prueba ✓",
-        "finalLessonTitle": "Lo que has aprendido",
-        "finalLesson": "Los anuncios personalizados combinan tu actividad, tus intereses y tus inseguridades para dirigirse a ti.",
         "nextBtn": "Siguiente ecuación →",
         "lastBtn": "Ver el perfil de {friend} →"
       },
@@ -1407,7 +1238,6 @@ export default {
         ]
       },
       "door": {
-        "badge": "Sala de control · Sellada",
         "prompt": "La sala de control del algoritmo está cerrada. Encuentra los seis dígitos y utiliza el teclado para introducir el código.",
         "action": "Usar el teclado →"
       }
@@ -1416,28 +1246,12 @@ export default {
       "intro": "Un pasillo lleno de anuncios luminosos y ofertas tentadoras. Pero… ¿son tan buenas como parecen?",
       "solvedTitle": "Reto superado: has leído la letra pequeña",
       "solvedText": "Este tipo de anuncios capta tu atención inmediatamente con cosas gratis, promesas de enriquecerse, peligro inminente... Sospecha de cualquier contenido que te cree una reacción emocional demasiado intensa.",
-      "pickup": "Recoges la Linterna de la Verdad 🔦",
-      "torchCharging": "🔦 Cargando…",
-      "torchOn": "🔦 Linterna ENCENDIDA",
-      "torchOff": "🔦 Linterna de la Verdad",
-      "hintCharging": "La linterna barata parpadea al despertar: a los anuncios cebo les encanta hacerte perder un momento…",
-      "hintOn": "Barre el haz por la pared oscura: cada cartel se ilumina y revela la verdad.",
-      "hintOff": "Enciéndela y luego barre el haz sobre los carteles para revelar lo que dicen de verdad.",
       "glossyCta": "TOCA PARA RECLAMAR →",
       "fineprint": "* se aplican términos y condiciones",
-      "truthTag": "LA VERDAD",
-      "codeFragment": "letra oculta:",
-      "shineRevealed": "✓ Revelado",
-      "shineReady": "🔦 Ilumina aquí",
-      "shineOff": "Enciende primero la linterna",
-      "codeAssembled": "CÓDIGO DE ACCESO formado:",
-      "codeLetters": "C-E-B-O",
       "exitLabel": "Introduce el código de 4 letras para desbloquear la salida",
       "exitPlaceholder": "????",
       "exitButton": "Salir →",
       "errCode": "Ese no es el código. Ilumina los cuatro carteles y lee las letras escondidas en la letra pequeña.",
-      "learnLabel": "Lee la letra pequeña.",
-      "learn": "Los anuncios que gritan «gratis», «has ganado» o «0 € hoy» suelen esconder el coste real en letra diminuta más abajo: lee siempre a qué estás accediendo antes de tocar.",
       "evidence": "Detrás del anuncio de «prueba gratuita» había una suscripción oculta de 59 €/mes con renovación automática.",
       "posters": [
         {
@@ -1478,20 +1292,9 @@ export default {
       "intro": "Una galería de anuncios llamativos. Cada uno representa una estrategia de persuasión de la publicidad: únelos arrastrando la estrategia al cartel.",
       "solvedTitle": "Laboratorio de Persuasión superado: contraseña {persuasion_code}",
       "solvedText": "En cuanto sabes nombrar el truco (FOMO, urgencia, recomendación de influencer...) puedes reconocerlo la próxima vez y quizá deje de tener efecto en ti.",
-      "learn": {
-        "lead": "Detecta el truco.",
-        "body": "Los anuncios persuaden con técnicas que tienen nombre: FOMO (miedo a perderse algo), prueba social («todo el mundo lo compra»), exageración, recomendación de influencers, apelación emocional y urgencia. Las campañas reales suelen utilizar varias a la vez."
-      },
-      "trayLabel": "MARCOS DE TÉCNICAS",
       "hints": {
-        "start": "Arrastra y suelta cada estrategia publicitaria sobre el cartel que le corresponde.",
-        "allDone": "Has conseguido unirlos todos: ahora las letras forman una contraseña. Haz clic en el ordenador para escribirla.",
-        "correct": "Correcto: una letra ha aparecido. Continua con el resto",
-        "wrong": "Esa técnica no encaja con este anuncio. Prueba con otra.",
-        "wrongSpecific": "No del todo. Míralo otra vez: {clue}"
+        "start": "Arrastra y suelta cada estrategia publicitaria sobre el cartel que le corresponde."
       },
-      "dragHint": "Arrástralo a su cartel",
-      "count": "Unidos {matched} / {total}",
       "posters": [
         {
           "headline": "¡SOLO QUEDAN 3 EN STOCK!",
@@ -1532,20 +1335,14 @@ export default {
         "emotional": "Apelación emocional",
         "urgency": "Urgencia"
       },
-      "passwordLearn": {
-        "lead": "Nombrado y desarmado.",
-        "body": "Seis carteles, seis estrategias. Las letras que escondían, leídas de izquierda a derecha, son la contraseña de salida: la prueba de que los viste venir todos."
-      },
       "openComputer": "Usar el ordenador →",
       "closeComputer": "Cerrar la pantalla",
       "termBar": "LAB-PERSUASIÓN · TERMINAL DE SALIDA",
-      "termPrompt": "> Introduce la contraseña formada por las letras reveladas:",
       "termLocked": "Enmarca los seis carteles para revelar las letras de la contraseña.",
       "termPlaceholder": "escribe la contraseña",
       "termInputLabel": "Contraseña de salida",
       "unlock": "Desbloquear →",
       "pwError": "Acceso denegado. Lee las letras brillantes en el orden de los carteles e inténtalo otra vez.",
-      "hiddenLetter": "letra oculta {letter}",
       "evidence": "Cada cartel usaba un truco de persuasión con nombre propio: FOMO, prueba social, urgencia y más.",
       "info": {
         "button": "Técnicas de persuasión",

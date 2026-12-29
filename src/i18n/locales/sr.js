@@ -3,12 +3,8 @@ export default {
   "common": {
     "continue": "Nastavi →",
     "begin": "▶ Uđi unutra",
-    "submit": "Pošalji",
-    "enter": "Unesi",
     "next": "Dalje",
-    "locked": "Zaključano",
     "cleared": "✓ Završeno",
-    "enterNode": "Uđi",
     "back": "Nazad",
     "close": "Zatvori",
     "howToPlay": "Kako se igra:"
@@ -40,7 +36,6 @@ export default {
   "hud": {
     "logo": "POSLEDNJA ŠANSA ZA BEKSTVO",
     "expires": "ponuda ističe za",
-    "tminus": "ODBROJAVANJE",
     "map": "🗺 Mapa",
     "bag": "🎒 Torba",
     "muteSound": "Isključi zvuk",
@@ -90,17 +85,11 @@ export default {
       "tag": "Odbrojavanje je stiglo do nule",
       "heading": "Ponuda je bila brža",
       "body": "Pre nego što si {player:uspeo|uspela} da prikupiš sve dokaze, lažno odbrojavanje „samo danas“ je odradilo svoje i {friend} je {friend:kupio|kupila} {product}. Cela fora bila je u stvaranju osećaja hitnosti.",
-      "lessonLabel": "Pouka:",
-      "lesson": "Veštački stvoren osećaj hitnosti („ostala su samo 3 komada!“, „ponuda ističe za 5:00“) osmišljen je tako da te spreči da razmisliš. Uspori, prava ponuda će biti tu i sutra.",
       "again": "↻ Pokušaj ponovo",
       "reasons": {
         "timeUp": {
           "heading": "Ponuda je bila brža",
           "body": "Pre nego što si {player:uspeo|uspela} da ubediš {friend_accusative}, lažno odbrojavanje „samo danas“ stiglo je do nule: i {friend} je {friend:kupio|kupila} {product}. Taj osećaj hitnosti bio je cela fora."
-        },
-        "choseBuy": {
-          "heading": "Ponestalo ti je argumenata",
-          "body": "Ponestalo ti je načina da ubediš {friend_accusative}. I dalje {friend:neubeđen|neubeđena}, {friend} je {friend:odlučio|odlučila} da rizikuje i {friend:kupio|kupila} {product}."
         },
         "notEnoughEvidenceConvincing": {
           "heading": "Ubedljivo, ali bez dovoljno dokaza",
@@ -143,10 +132,8 @@ export default {
       "nowPrice": "€49",
       "offerLabel": "Ponuda traje {minutes} minuta"
     },
-    "roundLabel": "Runda {n} · {title}",
     "respondPrompt": "Odgovori {friend_dative}",
     "you": "Ti",
-    "diagnosticNote": "Ovde nema pogrešnih odgovora, samo reci šta misliš.",
     "rounds": [
       {
         "title": "Tajmer",
@@ -240,7 +227,6 @@ export default {
     ],
     "pretest": {
       "eyebrow": "Ponuda",
-      "debugTag": "Pre-test",
       "title": "Poruka od {friend_accusative}",
       "opening": "Pogledaj ovo! Influenserka koju pratim upravo je objavila brzu rasprodaju: {product} koji košta {price_old} sada je samo {price_now}! Odbrojavanje pokazuje da je ostalo još samo {minutes} minuta. Upravo unosim podatke svoje kartice.",
       "responses": [
@@ -253,7 +239,6 @@ export default {
     },
     "posttest": {
       "eyebrow": "Konačna odluka",
-      "debugTag": "Post-test",
       "title": "{friend} se predomišlja",
       "opening": "{player:Vratio|Vratila} si se. Još gledam stranicu za plaćanje. Pre nego što kupim, reci mi šta si {player:saznao|saznala} o ovoj ponudi.",
       "friend": {
@@ -276,14 +261,8 @@ export default {
       ],
       "convinced": "{player:Ubedio|Ubedila} si me. Sada razumem znake upozorenja i kako je ova ponuda pokušala da utiče na mene. Neću kupiti tablet.",
       "endingFriend": "Uh, {player:dao|dala} si mi mnogo toga o čemu treba da razmislim, ali moram odmah da odlučim: tajmer samo što nije stigao do nule. Na osnovu svega što smo pogledali, reci mi direktno: da li da zatvorim ovu karticu i zaštitim svoje podatke ili da rizikujem i kupim?",
-      "choiceClose": "Zatvori karticu. Ovo je prevara.",
-      "choiceBuy": "Klikni na kupovinu. Hajde da rizikujemo.",
       "retryFriend": "Nisi mi {player:dao|dala} dovoljno razloga da ne kupim tablet, pa ću ga kupiti. Još ima vremena da pokušaš ponovo: objasni mi ono u šta me još nisi {player:ubedio|ubedila}.",
-      "retryAgain": "Pokušaj ponovo da ubediš {friend_accusative}",
-      "retryGiveUp": "Pusti {friend_dative} da kupi tablet"
-    },
-    "mastery": {
-      "banner": "Još jednom: još uvek nisam {friend:ubeđen|ubeđena}. Daj mi najjači razlog za svaku opciju."
+      "retryAgain": "Pokušaj ponovo da ubediš {friend_accusative}"
     }
   },
   "enter": {
@@ -292,8 +271,6 @@ export default {
     "titleAccent": "FIZIČKI INTERNET",
     "friendLine": "U redu, imaš {minutes} minuta da me ubediš da je ova ponuda prevara. Ako odbrojavanje stigne do nule, kupiću {product}.",
     "playerLine": "Da, dogovoreno. Hajde da otkrijemo zašto je ova ponuda prevara i kako je napravljena.",
-    "toolsTitle": "Prvo, oprema",
-    "toolsIntro": "Dve stvari putuju sa tobom svuda po ovom prostoru. Naći ćeš ih u sekciji na vrhu ekrana.",
     "clock": "⏱ {minutes}:00 počinje onog trenutka kada krenemo da hodamo",
     "mission": "Moraćemo da istražimo okruge, prikupimo dokaze o tome kako prevara funkcioniše i vratimo se u školu pre nego što ponuda istekne!",
     "mapText": "Tvoja ruta kroz Fizički internet. Putuj od okruga do okruga: završi jedan da bi otključao/la sledeći, sve do konačne odluke.",
@@ -311,50 +288,42 @@ export default {
     "start": {
       "title": "Počni",
       "subtitle": "Pre-test · Poruka od {friend_accusative}",
-      "blurb": "Gde je sve počelo: {friend} ti je poslao/la ponudu i pitao/la šta misliš.",
-      "kind": "gate"
+      "blurb": "Gde je sve počelo: {friend} ti je poslao/la ponudu i pitao/la šta misliš."
     },
     "link-district": {
       "title": "Okrug sa linkovima",
       "subtitle": "Zagonetka 1 · Lažni linkovi",
-      "blurb": "Blok sa vratima na ruteru. Samo jedan URL vodi do prave prodavnice: blokiraj lažne.",
-      "kind": "puzzle"
+      "blurb": "Blok sa vratima na ruteru. Samo jedan URL vodi do prave prodavnice: blokiraj lažne."
     },
     "roulette-corridor": {
       "title": "Koridor ruleta",
       "subtitle": "Koridor · Mamac kroz igru",
-      "blurb": "Dva točka sa primamljivim ponudama. Istraži kako svaki pokušava da utiče na tebe.",
-      "kind": "corridor"
+      "blurb": "Dva točka sa primamljivim ponudama. Istraži kako svaki pokušava da utiče na tebe."
     },
     "influencer-avenue": {
       "title": "Avenija influensera",
       "subtitle": "Zagonetka 2 · Oznake i lažne tvrdnje",
-      "blurb": "Razotkrij oznake sponzorstava, a zatim proveri koji proizvodi su zaista stvarni.",
-      "kind": "puzzle"
+      "blurb": "Razotkrij oznake sponzorstava, a zatim proveri koji proizvodi su zaista stvarni."
     },
     "algorithm-room": {
       "title": "Kontrolna soba algoritma",
       "subtitle": "Zagonetka 3 · Personalizacija",
-      "blurb": "Unesi jednačine za targetiranje i pogledaj kako algoritam pravi profil korisnika.",
-      "kind": "puzzle"
+      "blurb": "Unesi jednačine za targetiranje i pogledaj kako algoritam pravi profil korisnika."
     },
     "ads-corridor": {
       "title": "Koridor oglasa",
       "subtitle": "Koridor · Istina iza",
-      "blurb": "Osvetli plakate Svetlom istine da bi pročitao/la šta oglas zaista poručuje.",
-      "kind": "corridor"
+      "blurb": "Osvetli plakate Svetlom istine da bi pročitao/la šta oglas zaista poručuje."
     },
     "persuasion-room": {
       "title": "Laboratorija ubeđivanja",
       "subtitle": "Zagonetka 4 · Tehnike ubeđivanja",
-      "blurb": "Upari svaki oglas sa trikom koji koristi. Otkrij slova i sastavi lozinku.",
-      "kind": "puzzle"
+      "blurb": "Upari svaki oglas sa trikom koji koristi. Otkrij slova i sastavi lozinku."
     },
     "final-decision": {
       "title": "Izlaz",
       "subtitle": "Ubedi {friend_accusative}",
-      "blurb": "Predstavi svoje dokaze pre nego što odbrojavanje ponude istekne.",
-      "kind": "final"
+      "blurb": "Predstavi svoje dokaze pre nego što odbrojavanje ponude istekne."
     }
   },
   "items": {
@@ -391,7 +360,6 @@ export default {
     "title": "Podelite svoje povratne informacije",
     "opinionTitle": "Kakvo je vaše opšte mišljenje o escape room-u?",
     "opinionRange": "1 = Veoma loše, 2 = Loše, 3 = Neutralno, 4 = Dobro, 5 = Veoma dobro",
-    "rateTitle": "Ocenite sledeće tvrdnje na skali od 1–7",
     "rateRange": "1 = Uopšte se ne slažem, 2 = Ne slažem se, 3 = Delimično se ne slažem, 4 = Neutralno, 5 = Delimično se slažem, 6 = Slažem se, 7 = U potpunosti se slažem",
     "learningTitle": "Koliko si naučio/naučila?",
     "learningItems": [
@@ -454,20 +422,7 @@ export default {
   "hints": {
     "title": "Saveti za misiju",
     "defaultPrompt": "Još ne znam kako da upotrebim ovaj trag.",
-    "briefLabel": "Status misije",
-    "progressLabel": "Napredak misije",
-    "brief": {
-      "welcome": "Pripremi se za igru",
-      "pretest": "Pročitaj ponudu pre nego što uđeš u mrežu",
-      "map": "Izaberi sledeći okrug u nizu dokaza",
-      "room": "Reši zagonetku u okrugu i zabeleži šta si otkrio/la",
-      "posttest": "Iskoristi svoje dokaze da zaštitiš {friend_accusative}",
-      "win": "Igra završena: pogledaj šta te je zaštitilo",
-      "lose": "Vreme je isteklo: pogledaj znakove upozorenja"
-    },
     "stats": {
-      "time": "Preostalo vreme",
-      "districts": "Okruzi",
       "tools": "Alati",
       "evidence": "Dokazi"
     },
@@ -476,29 +431,6 @@ export default {
     "mapObjective": {
       "title": "Otvori {district}",
       "text": "Ovo je sledeća dostupna prostorija u istrazi. Uđi u nju sa mape kada budeš spreman/na da započneš izazov."
-    },
-    "objectives": {
-      "pretest": {
-        "title": "Završi razgovor pre testa",
-        "text": "Pročitaj poruku od {friend_accusative}, izaberi odgovor koji najbolje opisuje tvoj prvi utisak i poslednjim dugmetom uđi u fizički internet."
-      },
-      "posttest": {
-        "title": "Donesi konačnu odluku",
-        "text": "Iskoristi prikupljene dokaze da objasniš znake upozorenja i odluči da li {friend} treba da zatvori karticu."
-      }
-    },
-    "pretest": {
-      "context": "Formiraj prvi utisak pre nego što istraga počne.",
-      "prompts": [
-        "Ne znam kako da prepoznam pritisak u ovoj ponudi.",
-        "Ne znam zbog čega su influenser ili stranica pouzdani.",
-        "Ne znam koje nedoumice treba da imam na umu tokom istrage."
-      ],
-      "items": [
-        "Obrati pažnju na odbrojavanje, ogroman popust i obećanje da je ponuda vremenski ograničena.",
-        "Zapitaj se da li su influenser, komentari i profesionalno uređena stranica dovoljni da dokažu da je ponuda bezbedna.",
-        "Imaj na umu svoje prve nedoumice. Okruzi koji slede pružiće ti dokaze kojima možeš da ih proveriš."
-      ]
     },
     "map": {
       "context": "Izaberi otključani okrug i prati trag dokaza.",
@@ -511,19 +443,6 @@ export default {
         "Osvetljena stanica je spremna za istraživanje; zatamnjena stanica je i dalje zaključana.",
         "Okruzi su povezani u niz, tako da završetak jednog otključava sledeći.",
         "Proveri svoju Torbu nakon svakog završenog okruga: novi alati će ti pomoći u kasnijim zagonetkama."
-      ]
-    },
-    "posttest": {
-      "context": "Iskoristi ono što si otkrio/la da pomogneš prijatelju da donese konačnu odluku.",
-      "prompts": [
-        "Ne znam kako da razlikujem stvarne dokaze od uverljivih ukrasa.",
-        "Ne znam koji znakovi upozorenja su najvažniji.",
-        "Ne znam kako da objasnim rizik pre nego što donesem odluku."
-      ],
-      "items": [
-        "Razlikuj veštački stvoren osećaj hitnosti od zaista dobre ponude.",
-        "Zapamti da poznati kreator ili profesionalno uređena stranica nisu dokaz bezbednosti.",
-        "Iskoristi dokaze iz svoje Torbe da objasniš rizik pre nego što doneseš odluku."
       ]
     },
     "room": {
@@ -681,24 +600,6 @@ export default {
           "Oba točka su nameštena. MEGA VRTEŠKA uvek staje na kuponu, a ZLATNA GROZNICA ti nikad ne daje nagradu. Izaberi Namešten za oba i pročitaj objašnjenja."
         ]
       }
-    },
-    "end": {
-      "win": {
-        "context": "Uspeo/la si. Pogledaj dokaze koji su promenili odluku.",
-        "items": [
-          "Navedi znakove upozorenja koji su bili najvažniji.",
-          "Nastavi da proveravaš URL adrese, napomene o sponzorstvu, targetiranje i osećaj hitnosti.",
-          "Zastati pre kupovine moćan je alat za bezbednost."
-        ]
-      },
-      "lose": {
-        "context": "Vreme je isteklo, ali lekcija je i dalje dostupna.",
-        "items": [
-          "Osećaj hitnosti ometa pažljivo razmišljanje.",
-          "Odbrojavanje ne znači da je ponuda pouzdana.",
-          "Zastani i proveri informacije putem nezavisnog izvora."
-        ]
-      }
     }
   },
   "rooms": {
@@ -706,12 +607,8 @@ export default {
       "intro": "Ruter sa troja vrata. Svaka su link koji vodi do prodavnice. Zatvori lažna.",
       "solvedTitle": "Okrug sa linkovima završen · Dobijena kartica za dešifrovanje emodžija 🔑",
       "solvedText": "Blokirao/la si sve lažne linkove i naučio/la šta čini URL sumnjivim. Kartica otključava oznake u Aveniji influensera.",
-      "routerBadge": "Raskrsnica {current} / {total}",
       "peek": "🔍 Otvori da zaviriš unutra",
       "closeDoor": "✕ Zatvori vrata",
-      "doorHelp": "Otvori vrata da zaviriš na stranicu · pročitaj adresu · koristi „Blokiraj“ da zatvoriš lažna vrata",
-      "tapToBlock": "Dodirni vrata da blokiraš link · dodirni ponovo da ga odblokiraš",
-      "addressHint": "Katanac i „https“ znače da je veza privatna: NE da je stranica pouzdana.",
       "linkTip": "Link: tek kada ga otvoriš možeš da proveriš njegovu stvarnu bezbednost",
       "barNotSecure": "Nije bezbedno",
       "barLookalike": "⚠ Slova sličnog izgleda",
@@ -719,15 +616,10 @@ export default {
       "insecureConn": "Nije bezbedno: nešifrovana http veza",
       "blockThis": "🔒 Blokiraj ovaj link",
       "unblock": "↺ Odblokiraj",
-      "inspect": "Proveri adresu i pregled stranice.",
-      "realStore": "↧ prava prodavnica",
       "blocked": "BLOKIRANO",
-      "hint": "Zapamti: blokiraj lažne linkove, a prava vrata ostavi otvorena.",
       "nextRouter": "Pređi na sledeću raskrsnicu →",
       "finalRouter": "Pređi na sledeću raskrsnicu →",
       "reviewTitle": "Zašto baš ta vrata?",
-      "errStillOpenOld": "Bar jedan lažni link je i dalje otvoren. Blokiraj sve lažne pre nego što nastaviš.",
-      "errBlockedSafeOld": "Neka blokirana vrata nisu tačna. Blokiraj dva lažna linka da nastaviš.",
       "justifyLeadLabel": "Zašto si zaključao/la ta vrata?",
       "justifyLead": "Klikni na znake upozorenja",
       "justifyErrWrong": "HTTPS, katanac ili ime koje deluje poznato sami po sebi nisu znaci upozorenja, ali nijedan ne dokazuje da je sajt bezbedan. Poznato ime može da krije grešku u kucanju ili slovo koje liči na drugo: proveri ceo domen upravo zbog tih razlika.",
@@ -737,16 +629,11 @@ export default {
       "errStillOpen": "Blokirano linkova{plural}: {count}. Blokiraj dva lažna linka da nastaviš.",
       "submitReasoning": "Pošalji obrazloženje",
       "preview": {
-        "newArrivals": "NOVO U PONUDI",
-        "storeCaption": "Jednostavan stil, svakog dana.",
-        "megaSale": "⚠ MEGA RASPRODAJA: SAMO DANAS! ⚠",
-        "shopNow": "KUPI ODMAH!",
         "shopBar": "DISCOUNT SHOPZ ▤",
         "limited": "⚠ VREMENSKI OGRANIČENA PONUDA!!! ⚠"
       },
       "rounds": [
         {
-          "category": "Uobičajeni sufiksi",
           "prompt": "Jedna je prava prodavnica. Ostale kriju svoj pravi domen iza imena koje deluje poznato: pročitaj celu adresu.",
           "notes": {
             "a": "Pravi domen: lunawear.com",
@@ -755,7 +642,6 @@ export default {
           }
         },
         {
-          "category": "HTTP naspram HTTPS",
           "prompt": "Pogledaj sam početak svake adrese. Koja veza je zaista bezbedna?",
           "notes": {
             "a": "https:// → šifrovana veza i prava prodavnica.",
@@ -764,7 +650,6 @@ export default {
           }
         },
         {
-          "category": "Pokušaji phishinga",
           "prompt": "Izgledaju gotovo identično kao prava prodavnica. Pregledaj ih znak po znak.",
           "notes": {
             "a": "Prava magnumshop.com.",
@@ -809,7 +694,6 @@ export default {
       "shoesAd2": {
         "headline": "Prekrši pravila.",
         "headlineSecond": "Budi svoj/a.",
-        "text": "Specijalne cene prve nedelje",
         "cta": "Ne propusti, nabavi svoje odmah",
         "brand": "THE SHOE FACTORY"
       },
@@ -914,29 +798,16 @@ export default {
       "evidenceLabel": "Objave su skrivale plaćene promocije, a fotografija proizvoda je generisana pomoću veštačke inteligencije bez ikakvih stvarnih rezultata.",
       "stage1": {
         "howToSpot": "Kako da znam koju vrstu objave gledam?",
-        "badge": "Faza 1 / 2",
-        "tag": "Označavanje sadržaja",
         "prompt": "Na svaku objavu zalepite belešku sa odgovarajućom oznakom.",
-        "openDecoder": "🔑 Otvori karticu za dešifrovanje",
         "verified": "Potvrđeno",
         "viewPublication": "Pogledaj objavu",
         "followersSuffix": "pratilaca",
-        "cluesTitle": "Tragovi oznake",
-        "decodeMe": "dešifruj me →",
-        "trayTitle": "Prevuci oznaku na svaku objavu",
-        "dropPlaceholder": "prevuci oznaku",
-        "correct": "✓ {label}",
         "wrong": "✗ pogrešna oznaka",
-        "learnLabel": "Zašto je važno:",
-        "learn": "sponzorisani sadržaj mora biti jasno označen. #oglas, poklonjeni proizvod, partnerski link ili kod za popust ukazuju na oglašavanje: čak i kada je predstavljeno kao lična preporuka.",
-        "hint": "Dodirni ili prevuci oznaku, a zatim je postavi na odgovarajuću objavu.",
         "commentsTitle": "Komentari",
         "commentCount": "Komentari: {count}",
         "likeComment": "Označi da ti se sviđa komentar korisnika {name}",
         "checkPlacement": "Proveri oznake",
-        "wrongPlacement": "Neke oznake su na pogrešnoj objavi. Pomeri ih i proveri ponovo.",
-        "selectPost": "Izaberi objavu",
-        "answerProgress": "{count} / {total}"
+        "wrongPlacement": "Neke oznake su na pogrešnoj objavi. Pomeri ih i proveri ponovo."
       },
       "stage1Done": {
         "title": "Skriveni dogovori razotkriveni!",
@@ -981,11 +852,6 @@ export default {
               "username": "gymtom",
               "text": "Upravo sam naručio uz tvoj kod!"
             }
-          ],
-          "clues": [
-            "Kod za popust „MIRA20“ u opisu",
-            "Afilijacijski link u biografiji",
-            "Dugoročni plaćeni ambasador brenda"
           ]
         },
         {
@@ -1014,11 +880,6 @@ export default {
               "username": "setupqueen",
               "text": "Molim te uporedi ih sa starim slušalicama!"
             }
-          ],
-          "clues": [
-            "Označio brend kao kreativnog partnera",
-            "Zajedno osmislili ukus",
-            "„#ad“: zajedno radili na lansiranju"
           ]
         },
         {
@@ -1047,34 +908,21 @@ export default {
               "username": "gymtom",
               "text": "Čekaj, upravo sam naručio/la ono drugo, mogu li da kombinujem? Lol."
             }
-          ],
-          "clues": [
-            "Dobio/la proizvod besplatno",
-            "Bez plaćanja, bez koda za popust",
-            "Oznaka „poklon“ u uglu"
           ]
         }
       ],
       "stage2": {
-        "stage1Cleared": "Faza 1 završena ✓",
-        "badge": "Faza 2 / 2",
-        "tag": "Legitimnost proizvoda",
         "prompt": "Uradi obrnutu pretragu svake slike, pa klasifikuj šta zaista jeste pomoću pečata ispod.",
-        "runSearch": "🔍 Pokreni obrnutu pretragu slike",
         "engineBar": "reverse-image-search.io",
         "engineDrop": "Prevuci sliku proizvoda ovde za obrnutu pretragu",
         "trayLabel": "Tvoje sačuvane slike proizvoda",
         "classifyPrompt": "Dakle, ovaj proizvod je…",
         "searching": "Pretraga veba",
         "matchesTitle": "Pronađena poklapanja",
-        "resultTitle": "Rezultat pretrage",
         "errRunAll": "Uradi obrnutu pretragu za svaki proizvod pre klasifikacije.",
         "errClassifyAll": "Prvo klasifikuj sva tri proizvoda.",
         "classifyCount": "Klasifikovani proizvodi: {count} / {total}",
         "errWrong": "Jedna ili više klasifikacija nisu tačne. Ponovo pročitaj šta je svaka pretraga vratila.",
-        "learnLabel": "Pravi alat, prava navika:",
-        "learn": "obrnuta pretraga slike proverava da li je fotografija „ručno rađenog“, „jedinstvenog“ ili „pravog“ proizvoda zapravo ukradena, masovno proizvedena u desetinama dropshipping prodavnica ili generisana veštačkom inteligencijom. Ako nema nijednog rezultata, slika može biti lažna.",
-        "hint": "Prvo pretraži, pa klasifikuj sva tri.",
         "confirm": "Potvrdi klasifikacije →",
         "lookFirst": "Prvo pogledaj rezultate da bi doneo odluku.",
         "scrollDown": "Prvo pogledaj rezultate",
@@ -1092,15 +940,8 @@ export default {
         "title": "Pored oglasa - šta je sa proizvodom?",
         "body": "Da li je proizvod ono što tvrde? Obrnuta pretraga slike ti pomaže da proveriš: pretražuješ pomoću fotografije, a ona pronalazi baš tu sliku ili slične koje postoje na internetu, pa možeš da potvrdiš da li je slika zaista ono što prodavac tvrdi.",
         "instructions": "Prvo uradi obrnutu pretragu slike. Zatim pogledaj rezultate da proceniš autentičnost proizvoda.",
-        "useShop": "Dopao ti se komad odeće sa neke objave? Uradi obrnutu pretragu fotografije da nađeš gde zaista možeš da ga kupiš.",
-        "useVerify": "Nisi siguran/na da je proizvod nekog influensera pravi? Uradi obrnutu pretragu da vidiš da li je zaista jedinstven - ili isti masovni proizvod koji svi prodaju.",
-        "searchLabel": "obrnuta pretraga slike",
         "searching": "Pretraga veba…",
         "dragHint": "↓ Prevuci prodavčevu fotografiju u obrnutu pretragu slike",
-        "queryCaption": "Prodavac kaže: „jedinstvena ručno rađena jakna“ · 20,000RSD",
-        "resultsLabel": "Ista fotografija pronađena na:",
-        "takeawayLabel": "Kvaka:",
-        "takeaway": "Ta „jedinstvena ručno rađena“ jakna je isti masovno proizveden komad koji se prodaje za 1000–1500 RSD u desetinama dropshipping prodavnica. Fotografija ju je odala.",
         "continue": "Sada probaj sam/a →"
       },
       "products": [
@@ -1222,8 +1063,6 @@ export default {
       },
       "decoder": {
         "title": "🔑 Kartica za dekodiranje emodžija",
-        "noCard": "Inače bi ovu karticu zaradio/la još u Okrugu linkova - evo je svejedno.",
-        "help": "Poveži svaki emodži sa lepljive beleške sa njegovim slovom da pročitaš skrivenu oznaku.",
         "noSelection": "Nijedna objava nije izabrana",
         "erase": "Obriši poslednje slovo"
       },
@@ -1246,12 +1085,9 @@ export default {
       "evidence": "Oglas je algoritam odabrao na osnovu godina, interesovanja i nesigurnosti {friend_accusative}.",
       "unlock": {
         "badge": "PRISTUP · Kontrolna soba algoritma",
-        "prompt": "Unesi šestocifreni kod.",
-        "error": "Pristup odbijen - taj kod nije ispravan.",
-        "submit": "Otključaj →"
+        "prompt": "Unesi šestocifreni kod."
       },
       "choice": {
-        "badge": "Sistemsko pitanje · kompromis privatnosti",
         "prompt": "Koju budućnost želiš?",
         "optionATag": "Opcija A",
         "optionABefore": "Vidi",
@@ -1270,16 +1106,13 @@ export default {
       },
       "equations": {
         "feedbackTitle": "Jednačina rešena: zašto ovaj oglas?",
-        "badge": "Mehanizam za targetiranje · reši svaku jednačinu",
         "prompt": "Popuni polje koje nedostaje da dovršiš oglas za svaku osobu.",
         "adTitle": "Oglas",
         "adFlag": "OGLAS PRIKAZAN",
         "slotPlaceholder": "prevuci pločicu",
-        "stepBadge": "Jednačina {n} / {total}",
         "profileBadge": "Profil završen",
         "dragHint": "Prevuci faktor koji nedostaje u jednačinu: onaj koji odgovara baš ovoj osobi.",
         "wrongHint": "Taj faktor ne odgovara ovoj osobi. Pogledaj šta oglas zaista prodaje.",
-        "navTerminal": "Terminal za oglase",
         "terminalTitle": "TERMINAL ZA IZLAZ OGLASA",
         "profileTitle": "▚ PROFIL REKONSTRUISAN ▚",
         "profileP1": "Mehanizam je uporedio",
@@ -1290,8 +1123,6 @@ export default {
         "profileB3": "nesigurnosti",
         "profileP4": "(uklapanje, strah da će propustiti ponudu). Rezultat je bio jedan savršeno ciljani oglas: upravo ona ponuda za NovaPad X „90% popusta“. Nije slučajno što je {friend} video taj oglas.",
         "logEvidence": "Zabeleži ovaj dokaz ✓",
-        "finalLessonTitle": "Ono što si naučio/la",
-        "finalLesson": "Personalizovani oglasi kombinuju tvoje aktivnosti, interesovanja i nesigurnosti kako bi te targetirali.",
         "nextBtn": "Sledeća jednačina →",
         "lastBtn": "Pogledaj profil {friend_accusative} →"
       },
@@ -1407,7 +1238,6 @@ export default {
         ]
       },
       "door": {
-        "badge": "Kontrolna soba · Zapečaćena",
         "prompt": "Kontrolna soba algoritma je zaključana. Pronađi šest cifara, a zatim pomoću tastature unesi šifru.",
         "action": "Koristi tastaturu →"
       }
@@ -1416,28 +1246,12 @@ export default {
       "intro": "Neonski servisni tunel oblepljen sa četiri svetleća reklamna postera. Deluju velikodušno. Nisu.",
       "solvedTitle": "Koridor očišćen: pročitali ste sitna slova",
       "solvedText": "Ovi oglasi vam odmah privlače pažnju besplatnim stvarima, obećanjima o brzom bogaćenju, upozorenjima na neposrednu opasnost... Budite oprezni sa svakim sadržajem koji u vama izaziva veoma snažnu emotivnu reakciju.",
-      "pickup": "Uzimate baterijsku lampu Istine 🔦",
-      "torchCharging": "🔦 Punjenje…",
-      "torchOn": "🔦 Lampa UKLJUČENA",
-      "torchOff": "🔦 Baterijska lampa Istine",
-      "hintCharging": "Jeftina lampa treperi i pali se: primamljivi oglasi vole da vam uzmu trenutak vremena…",
-      "hintOn": "Pređite snopom svetlosti preko mračnog zida: svaki poster će zasvetleti i otkriti istinu.",
-      "hintOff": "Uključite je, zatim pređite snopom preko postera da otkrijete šta zaista piše.",
       "glossyCta": "DODIRNI DA PREUZMEŠ →",
       "fineprint": "* primenjuju se odredbe i uslovi",
-      "truthTag": "ISTINA",
-      "codeFragment": "skriveno slovo:",
-      "shineRevealed": "✓ Otkriveno",
-      "shineReady": "🔦 Osvetli ovde",
-      "shineOff": "Prvo uključi svetlo",
-      "codeAssembled": "PRISTUPNI KOD sastavljen:",
-      "codeLetters": "T-R-I-K",
       "exitLabel": "Unesi kod od 4 slova da otvoriš izlaz",
       "exitPlaceholder": "????",
       "exitButton": "Otvori izlaz →",
       "errCode": "To nije kod. Osvetlite sva četiri postera i pročitajte slova skrivena u sitnim slovima.",
-      "learnLabel": "Pročitajte sitna slova.",
-      "learn": "Oglasi koji viču „besplatno“, „osvojili ste“ ili „0 RSD danas“ obično kriju stvarnu cenu u sitnim slovima ispod: uvek pročitajte na šta zapravo pristajete pre nego što kliknete.",
       "evidence": "Iza oglasa „besplatna proba“ krila se pretplata od 7,000RSD mesečno koja se automatski obnavlja.",
       "posters": [
         {
@@ -1478,20 +1292,9 @@ export default {
       "intro": "Galerija sjajnih oglasa. Svaki se oslanja na jednu tehniku ubeđivanja: prepoznaj je tako što ćeš uokviriti poster.",
       "solvedTitle": "Laboratorija ubeđivanja završena: lozinka {persuasion_code}",
       "solvedText": "Kada umeš da prepoznaš tehniku (FOMO, osećaj hitnosti, pozivanje na poznatu ličnost) ona više ne deluje na tebe. To je cela zaštita.",
-      "learn": {
-        "lead": "Prepoznaj tehniku.",
-        "body": "Oglasi koriste poznate tehnike ubeđivanja: FOMO (strah da ćeš nešto propustiti), društveni dokaz („svi to kupuju“), preuveličavanje, preporuku influensera, apelovanje na emocije i osećaj hitnosti. Stvarne kampanje često kombinuju nekoliko ovih tehnika kako bi zaobišle tvoju sposobnost prosuđivanja."
-      },
-      "trayLabel": "OKVIRI TEHNIKA",
       "hints": {
-        "start": "Prevuci i pusti svaki okvir tehnike na odgovarajući poster.",
-        "allDone": "Svih šest je uokvireno: slova čine lozinku. Klikni na računar da je uneseš.",
-        "correct": "Tačno: pojavilo se jedno slovo. Nastavi da uokviruješ ostale.",
-        "wrong": "Ta tehnika ne odgovara ovom oglasu. Okvir je vraćen: pokušaj ponovo.",
-        "wrongSpecific": "Nije baš tako. Pogledaj ponovo: {clue}"
+        "start": "Prevuci i pusti svaki okvir tehnike na odgovarajući poster."
       },
-      "dragHint": "Prevuci na odgovarajući poster",
-      "count": "Uokvireno {matched} / {total}",
       "posters": [
         {
           "headline": "JOŠ SAMO 3 KOMADA NA STANJU!",
@@ -1532,20 +1335,14 @@ export default {
         "emotional": "Apelovanje na emocije",
         "urgency": "Osećaj hitnosti"
       },
-      "passwordLearn": {
-        "lead": "Prepoznata i onesposobljena.",
-        "body": "Šest postera, šest tehnika. Slova koja su skrivali, pročitana sleva nadesno, čine lozinku za izlaz: dokaz da si prozreo/la svaku od njih."
-      },
       "openComputer": "Koristi računar →",
       "closeComputer": "Zatvori ekran",
       "termBar": "LABORATORIJA UBEĐIVANJA · IZLAZNI TERMINAL",
-      "termPrompt": "> Unesi lozinku sastavljenu od otkrivenih slova:",
       "termLocked": "Uokviri svih šest postera da otkriješ slova lozinke.",
       "termPlaceholder": "unesi lozinku",
       "termInputLabel": "Lozinka za izlaz",
       "unlock": "Otključaj →",
       "pwError": "Pristup odbijen. Pročitaj svetleća slova redom kojim se pojavljuju na posterima i pokušaj ponovo.",
-      "hiddenLetter": "skriveno slovo {letter}",
       "evidence": "Svaki poster koristio je prepoznatljivu tehniku ubeđivanja: FOMO, društveni dokaz, osećaj hitnosti i još mnogo toga.",
       "info": {
         "button": "Tehnike ubeđivanja",
