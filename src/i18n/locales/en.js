@@ -172,7 +172,7 @@ export default {
       "saleBadge": "⚡ FLASH SALE",
       "wasPrice": "€600",
       "nowPrice": "€49",
-      "offerLabel": "40-minute deal",
+      "offerLabel": "{minutes}-minute deal",
       "endsIn": "Ends in",
       "offerUrgency": "Hurry before it's gone!",
       "buy": "BUY NOW",
@@ -210,7 +210,7 @@ export default {
         ],
         "why": "Exactly: the ticking clock is manufactured urgency, built to make you act before you think.",
         "nudge": "Think about what that ticking clock is really doing to you.",
-        "positiveFeedback": "So, even though they say there are 40 minutes left until an offer ends, it doesn’t actually end in 40 minutes...",
+        "positiveFeedback": "So, even though they say there are {minutes} minutes left until an offer ends, it doesn’t actually end in {minutes} minutes...",
         "negativeFeedback": "I don't know, that doesn't sound right.",
         "followUpQuestion": "Alright, what else?"
       },
@@ -278,7 +278,7 @@ export default {
       "eyebrow": "The Deal",
       "debugTag": "Pre-test",
       "title": "A message from {friend}",
-      "opening": "Look at this! An influencer I follow just posted a flash sale: the €600 NovaPad X for only €49! There are just 40 minutes left on the countdown. I'm entering my card info right now.",
+      "opening": "Look at this! An influencer I follow just posted a flash sale: the €600 NovaPad X for only €49! There are just {minutes} minutes left on the countdown. I'm entering my card info right now.",
       "responses": [
         "Whatever the reason for the setup, I don't want to miss out before the clock hits zero! Plus, she's a massive influencer: she wouldn't post something random. But the weird part is how this ad even knew I wanted a tablet. It popped up right at the top of my feed.",
         "Look, there are a million theories about how algorithms and accounts handle ads, but I'm looking at the actual store page right now. It has the official brand logo, great reviews, and a secure checkout."
@@ -326,7 +326,7 @@ export default {
     "eyebrow": "We are inside",
     "titleLead": "Welcome to the",
     "titleAccent": "PHYSICAL INTERNET",
-    "friendLine": "Alright: you've got {minutes} minutes to convince me this deal is a scam. If that clock hits zero, I'm buying {product}.",
+    "friendLine": "Alright: you've got {minutes} minutes to convince me this deal is a scam. If that clock hits zero, I'm buying the {product}.",
     "playerLine": "Yes, we have a deal. Let's uncover why this offer is a scam, and how it was built.",
     "toolsTitle": "First, the gear",
     "toolsIntro": "Two things travel with you everywhere in here. You'll find them in the bar at the top of the screen.",
@@ -837,7 +837,7 @@ export default {
         "discount": "€49",
         "text": "Hurry up! Offer ends in limited time.",
         "cta": "BUY NOW!!",
-        "timePressure": "Only 40 mins left!!"
+        "timePressure": "Only {minutes} mins left!!"
       },
       "shoesAd1": {
         "headline": "BRAND NEW SNEAKERS",
@@ -1692,7 +1692,7 @@ export default {
       "algorithm-room": {
         "about": "Meet {friend}: a teenager who loves gaming and new gadgets. Lately, every time he goes online, he sees the same ad: the NovaPad X tablet, 90% off, “today only”. Coincidence? In this challenge you’ll go inside the computer that chooses the ads and see, step by step, how the algorithm builds a profile of {friend} until that exact ad appears on his screen.",
         "steps": [
-          "The control room is locked. Open your Bag and read the Data Report on {friend}: a log of what he did online and what the algorithm concluded. The six numbers in bold are the door code.",
+          "The control room is locked. Open your Bag and read the Data Report on {friend}: a log of what he did online and what the algorithm concluded. ",
           "Inside, the system asks you a question about your privacy. Whatever you choose, you can carry on, but read the answer carefully.",
           "In the targeting engine, complete each equation: drag the missing tile (a person’s age, what they follow or what worries them) so that the profile explains why they see that ad.",
           "After four equations, the engine shows {friend}’s complete profile and why the NovaPad X ad was waiting for him."

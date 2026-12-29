@@ -172,7 +172,7 @@ export default {
       "saleBadge": "⚡ PIKATARJOUS",
       "wasPrice": "€600",
       "nowPrice": "€49",
-      "offerLabel": "40 minuutin tarjous",
+      "offerLabel": "{minutes} minuutin tarjous",
       "endsIn": "Päättyy",
       "offerUrgency": "Kiirehdi, ennen kuin se loppuu!",
       "buy": "OSTA NYT",
@@ -210,7 +210,7 @@ export default {
         ],
         "why": "Juuri niin: tikittävä kello on keinotekoista kiirettä, rakennettu saamaan sinut toimimaan ennen kuin ehdit ajatella.",
         "nudge": "Mieti, mitä tuo tikittävä kello oikeasti tekee sinulle.",
-        "positiveFeedback": "Vaikka siis sanotaan, että tarjouksen päättymiseen on 40 minuuttia, se ei todellisuudessa pääty 40 minuutin kuluttua...",
+        "positiveFeedback": "Vaikka siis sanotaan, että tarjouksen päättymiseen on {minutes} minuuttia, se ei todellisuudessa pääty {minutes} minuutin kuluttua...",
         "negativeFeedback": "En tiedä, tuo ei kuulosta oikealta.",
         "followUpQuestion": "Selvä, mitä muuta?"
       },
@@ -278,7 +278,7 @@ export default {
       "eyebrow": "Tarjous",
       "debugTag": "Alkutesti",
       "title": "Viesti {friend_ablative}",
-      "opening": "Katso tätä! Seuraamani vaikuttaja julkaisi juuri pikatarjouksen: €600 maksava NovaPad X nyt vain €49! Laskurissa on enää 40 minuuttia. Syötän korttitietojani juuri nyt.",
+      "opening": "Katso tätä! Seuraamani vaikuttaja julkaisi juuri pikatarjouksen: €600 maksava NovaPad X nyt vain €49! Laskurissa on enää {minutes} minuuttia. Syötän korttitietojani juuri nyt.",
       "responses": [
         "Oli syy mikä tahansa, en halua jäädä paitsi ennen kuin kello nollautuu! Ja hän on valtava vaikuttaja: ei hän mitä tahansa julkaisisi. Outoa on se, mistä tämä mainos tiesi, että halusin tabletin. Se ilmestyi suoraan syötteeni kärkeen.",
         "Kuule, algoritmeista ja tileistä on miljoona teoriaa, mutta katson juuri nyt itse kaupan sivua. Siinä on virallinen brändilogo, loistavat arvostelut ja turvallinen kassa."
@@ -837,7 +837,7 @@ export default {
         "discount": "€49",
         "text": "Kiirehdi! Tarjous päättyy pian.",
         "cta": "OSTA NYT!!",
-        "timePressure": "Vain 40 min jäljellä!!"
+        "timePressure": "Vain {minutes} min jäljellä!!"
       },
       "shoesAd1": {
         "headline": "AIVAN UUDET LENKKARIT",
@@ -1692,7 +1692,7 @@ export default {
       "algorithm-room": {
         "about": "Tässä on {friend}: teini, joka rakastaa pelaamista ja uusia laitteita. Viime aikoina hän on nähnyt verkossa joka kerta saman mainoksen: NovaPad X -tabletti 90 % alennuksella, “vain tänään”. Sattumaa? Tässä haasteessa menet sisälle tietokoneeseen, joka valitsee mainokset, ja näet vaihe vaiheelta, miten algoritmi rakentaa {friend_elative} profiilin, kunnes juuri tuo mainos ilmestyy hänen ruudulleen.",
         "steps": [
-          "Valvomo on lukossa. Avaa Reppusi ja lue Datakooste {friend_elative}: siinä on loki siitä, mitä hän teki verkossa ja mitä algoritmi päätteli. Kuusi lihavoitua numeroa ovat oven koodi.",
+          "Valvomo on lukossa. Avaa Reppusi ja lue Datakooste {friend_elative}: siinä on loki siitä, mitä hän teki verkossa ja mitä algoritmi päätteli. ",
           "Sisällä järjestelmä kysyy sinulta kysymyksen yksityisyydestäsi. Valitsitpa kumman tahansa, pääset jatkamaan, mutta lue vastaus huolellisesti.",
           "Kohdennuskoneessa täydennä jokainen yhtälö: vedä puuttuva palikka (ihmisen ikä, mitä hän seuraa tai mikä häntä huolettaa) paikalleen, jotta profiili selittää, miksi hän näkee juuri sen mainoksen.",
           "Neljän yhtälön jälkeen kone näyttää {friend_genitive} koko profiilin ja sen, miksi NovaPad X -mainos odotti häntä."

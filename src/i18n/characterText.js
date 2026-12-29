@@ -10,6 +10,8 @@
    friend talking about themselves). Masculine always comes first. The
    genders come from characters.js via characterVars (player_gender /
    friend_gender). Without them (no narrative) both forms show as "m/f". */
+import { gameMinutes } from '../game/gameData.js'
+
 const GENDERED = /\{(player|friend):([^{}|]*)\|([^{}|]*)\}/g
 
 // Text comes from the translation sheet; character roles supply variables only.
@@ -40,6 +42,11 @@ export function characterVars(narrative, dict) {
     product: narrative.product,
     player_gender: narrative.playerGender,
     friend_gender: narrative.friendGender,
+    /* The countdown, so no line has to spell it out. A room can set its own
+       (room.json timer.durationMs), and a story that says "40 minutes" while
+       the clock says twenty is the kind of contradiction a class notices
+       immediately — the offer the room is about is the clock. */
+    minutes: gameMinutes(),
   }
 
   /* Languages that inflect the name itself — Finnish cases, Serbian cases —

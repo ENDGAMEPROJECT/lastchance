@@ -172,7 +172,7 @@ export default {
       "saleBadge": "⚡ BRZA RASPRODAJA",
       "wasPrice": "€600",
       "nowPrice": "€49",
-      "offerLabel": "Ponuda traje 40 minuta",
+      "offerLabel": "Ponuda traje {minutes} minuta",
       "endsIn": "Ističe za",
       "offerUrgency": "Požuri pre nego što nestane!",
       "buy": "KUPI ODMAH",
@@ -210,7 +210,7 @@ export default {
         ],
         "why": "Upravo tako, odbrojavanje je veštački stvoren osećaj hitnosti, osmišljen da te navede da reaguješ pre nego što razmisliš.",
         "nudge": "Razmisli šta ti to odbrojavanje zapravo radi.",
-        "positiveFeedback": "Dakle, iako kažu da je preostalo 40 minuta do isteka ponude, ona zapravo ne ističe za 40 minuta...",
+        "positiveFeedback": "Dakle, iako kažu da je preostalo {minutes} minuta do isteka ponude, ona zapravo ne ističe za {minutes} minuta...",
         "negativeFeedback": "Ne znam, to mi ne zvuči tačno.",
         "followUpQuestion": "U redu, šta još?"
       },
@@ -278,7 +278,7 @@ export default {
       "eyebrow": "Ponuda",
       "debugTag": "Pre-test",
       "title": "Poruka od {friend_accusative}",
-      "opening": "Pogledaj ovo! Influenserka koju pratim upravo je objavila brzu rasprodaju: NovaPad X koji košta €600 sada je samo €49! Odbrojavanje pokazuje da je ostalo još samo 40 minuta. Upravo unosim podatke svoje kartice.",
+      "opening": "Pogledaj ovo! Influenserka koju pratim upravo je objavila brzu rasprodaju: NovaPad X koji košta €600 sada je samo €49! Odbrojavanje pokazuje da je ostalo još samo {minutes} minuta. Upravo unosim podatke svoje kartice.",
       "responses": [
         "Kakav god da je razlog za sve ovo, ne želim da propustim ponudu pre nego što odbrojavanje dođe do nule! Osim toga, ona je poznata influenserka, ne bi objavila nešto nasumično. Ali čudno je kako je ovaj oglas uopšte znao da želim tablet. Pojavio se odmah na vrhu mog fid-a.",
         "Slušaj, postoji milion teorija o tome kako algoritmi i nalozi prikazuju oglase, ali ja upravo gledam stranicu prodavnice. Ima zvanični logo brenda, odlične recenzije i bezbedno plaćanje."
@@ -837,7 +837,7 @@ export default {
         "discount": "€49",
         "text": "Požuri! Ponuda ističe za kratko vreme.",
         "cta": "KUPI ODMAH!!",
-        "timePressure": "Ostalo je samo 40 min!!"
+        "timePressure": "Ostalo je samo {minutes} min!!"
       },
       "shoesAd1": {
         "headline": "POTPUNO NOVE PATIKE",
@@ -1645,7 +1645,7 @@ export default {
     "bagHint": "Nekim izazovima je potreban alat. Izaberi pravi dok igraš.",
     "rooms": {
       "link-district": {
-        "about": "Prevaranti prave lažne internet prodavnice sa adresama koje izgledaju skoro isto kao prave. Jedan klik na pogrešan link može da te košta novca ili podataka sa kartice. U ovom izazovu naučićeš da čitaš veb-adresu kao detektiv pre nego što joj poveruješ.",
+        "about": "Prevaranti prave lažne internet prodavnice sa adresama koje izgledaju skoro isto kao prave. Jedan klik na pogrešan link može da te košta novca ili podataka sa kartice. U ovom izazovu naučićeš da čitaš web-adresu kao detektiv pre nego što joj poveruješ.",
         "steps": [
           "Nalaziš se na raskrsnici sa troje vrata. Svaka vrata su link koji tvrdi da vodi do internet prodavnice.",
           "Otvori svaka vrata da zaviriš u sajt i pročitaj celu adresu, polako, od početka do kraja.",
@@ -1677,7 +1677,7 @@ export default {
       "influencer-avenue": {
         "about": "Influenseri često dobijaju novac ili besplatne proizvode da bi pričali o njima. A neki proizvodi iz oglasa uopšte ne postoje: njihove fotografije su kopirane ili napravljene veštačkom inteligencijom. U ovom izazovu otkrićeš koje objave su zapravo reklame i proverićeš da li su proizvodi pravi.",
         "steps": [
-          "Prvi deo: svaka objava influensera ima papirić napisan emodžijima. Izaberi objavu, otvori Torbu i iskoristi Karticu za dekodiranje emodžija da pretvoriš emodžije u slova.",
+          "Prvi deo: svaka objava influensera ima papirić emodži porukom. Izaberi objavu, otvori Torbu i iskoristi Karticu za dekodiranje emodžija da pretvoriš emodžije u slova.",
           "Reč koju dešifruješ je oznaka objave: PLAĆENO (influenser je plaćen), GIFTED (proizvod je dobijen besplatno) ili SARADNJA (napravljeno zajedno sa brendom). Opis objave takođe daje tragove.",
           "Drugi deo: prevuci svaku fotografiju proizvoda u obrnutu pretragu slike i pogledaj gde se još ta slika pojavljuje na internetu.",
           "Udari pečat na svaki proizvod: Obmanjujući sadržaj, Generisano veštačkom inteligencijom ili Verifikovano. Zatim potvrdi klasifikacije."
@@ -1692,7 +1692,7 @@ export default {
       "algorithm-room": {
         "about": "Upoznaj {friend_accusative}: tinejdžera koji obožava video-igre i nove uređaje. U poslednje vreme, svaki put kada je na internetu, vidi isti oglas: tablet NovaPad X sa popustom od 90%, “samo danas”. Slučajnost? U ovom izazovu ući ćeš u računar koji bira oglase i videćeš, korak po korak, kako algoritam pravi profil {friend_genitive} sve dok mu se baš taj oglas ne pojavi na ekranu.",
         "steps": [
-          "Kontrolna soba je zaključana. Otvori Torbu i pročitaj Izveštaj o podacima za {friend_accusative}: to je zapis o tome šta je radio na internetu i šta je algoritam iz toga zaključio. Šest podebljanih brojeva čine šifru za vrata.",
+          "Kontrolna soba je zaključana. Otvori Torbu i pročitaj Izveštaj o podacima za {friend_accusative}: to je zapis o tome šta je radio na internetu i šta je algoritam iz toga zaključio. ",
           "Unutra će te sistem pitati nešto o tvojoj privatnosti. Šta god da izabereš, moći ćeš da nastaviš, ali pažljivo pročitaj odgovor.",
           "U mašini za targetiranje dopuni svaku jednačinu: prevuci pločicu koja nedostaje (godine osobe, šta prati ili šta je brine) tako da profil objasni zašto ta osoba vidi baš taj oglas.",
           "Posle četiri jednačine, mašina prikazuje kompletan profil {friend_genitive} i razlog zašto ga je oglas za NovaPad X čekao."

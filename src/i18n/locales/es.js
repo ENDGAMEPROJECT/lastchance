@@ -172,7 +172,7 @@ export default {
       "saleBadge": "⚡ OFERTA RELÁMPAGO",
       "wasPrice": "€600",
       "nowPrice": "€49",
-      "offerLabel": "Oferta de 40 minutos",
+      "offerLabel": "Oferta de {minutes} minutos",
       "endsIn": "Termina en",
       "offerUrgency": "¡Date prisa antes de que se acabe!",
       "buy": "COMPRA AHORA",
@@ -210,7 +210,7 @@ export default {
         ],
         "why": "Exactamente: la cuenta atrás es una táctica para generar urgencia y actúes antes de pensar.",
         "nudge": "Piensa en lo que realmente te está haciendo esa cuenta atrás de reloj",
-        "positiveFeedback": "O sea que aunque digan que quedan 40 minutos para que acabe una oferta, realmente no acaba a los 40 minutos...",
+        "positiveFeedback": "O sea que aunque digan que quedan {minutes} minutos para que acabe una oferta, realmente no acaba a los {minutes} minutos...",
         "negativeFeedback": "No lo sé, eso no suena bien.",
         "followUpQuestion": "Vale, ¿qué más?"
       },
@@ -278,7 +278,7 @@ export default {
       "eyebrow": "La oferta",
       "debugTag": "Pre-test",
       "title": "Un mensaje de {friend}",
-      "opening": "¡Mira esto! Una influencer que sigo acaba de publicar una oferta flash: ¡la NovaPad X de 600 € por solo 49 €! Quedan solo 40 minutos para poder comprarla a ese precio. Estoy metiendo los datos de mi tarjeta ahora mismo.",
+      "opening": "¡Mira esto! Una influencer que sigo acaba de publicar una oferta flash: ¡la NovaPad X de 600 € por solo 49 €! Quedan solo {minutes} minutos para poder comprarla a ese precio. Estoy metiendo los datos de mi tarjeta ahora mismo.",
       "responses": [
         "¡No quiero perder la oferta antes de que la cuenta atrás llegue a cero! Además, es una influencer muy famosa, no publicaría algo falso. Pero lo raro es cómo sabían que quería una tablet. Apareció justo al principio de mi feed.",
         "A ver, hay mil teorías sobre cómo los algoritmos y las cuentas manejan los anuncios, pero ahora mismo estoy viendo la página real de la tienda. Tiene el logo oficial de la marca, reseñas estupendas y un pago seguro."
@@ -837,7 +837,7 @@ export default {
         "discount": "€49",
         "text": "¡Date prisa! La oferta acaba en poco tiempo.",
         "cta": "¡¡COMPRA YA!!",
-        "timePressure": "¡¡Solo quedan 40 min!!"
+        "timePressure": "¡¡Solo quedan {minutes} min!!"
       },
       "shoesAd1": {
         "headline": "ZAPATILLAS RECIÉN LLEGADAS",
@@ -1692,7 +1692,7 @@ export default {
       "algorithm-room": {
         "about": "Te presentamos a {friend}: un adolescente al que le encantan los videojuegos y los aparatos nuevos. Últimamente, cada vez que se conecta, ve el mismo anuncio: la tablet NovaPad X con un 90 % de descuento, “solo hoy”. ¿Casualidad? En este reto entrarás en el ordenador que elige los anuncios y verás, paso a paso, cómo el algoritmo construye un perfil de {friend} hasta que ese anuncio exacto aparece en su pantalla.",
         "steps": [
-          "La sala de control está cerrada. Abre tu Mochila y lee el Informe de datos sobre {friend}: es un registro de lo que hizo en internet y de lo que dedujo el algoritmo. Los seis números en negrita son el código de la puerta.",
+          "La sala de control está cerrada. Abre tu Mochila y lee el Informe de datos sobre {friend}: es un registro de lo que hizo en internet y de lo que dedujo el algoritmo. ",
           "Dentro, el sistema te hace una pregunta sobre tu privacidad. Elijas lo que elijas podrás continuar, pero lee bien la respuesta.",
           "En el motor de segmentación, completa cada ecuación: arrastra la ficha que falta (la edad de la persona, lo que sigue o lo que le preocupa) para que el perfil explique por qué ve ese anuncio.",
           "Tras cuatro ecuaciones, el motor muestra el perfil completo de {friend} y por qué el anuncio de la NovaPad X le estaba esperando."
