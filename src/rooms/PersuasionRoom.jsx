@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect, useCallback } from 'react'
 import { useGame } from '../game/GameContext.jsx'
 import { useT } from '../i18n/index.jsx'
-import { bgUrl } from '../game/assets.js'
+import { bgUrl, assetUrl } from '../game/assets.js'
 import { playSound, preloadSound } from '../game/sound.js'
 import { useRoomProgress } from '../game/roomProgress.js'
 import { track, OBJ } from '../game/xapi.js'
@@ -454,6 +454,7 @@ export default function PersuasionRoom({ node }) {
                 key={p.id}
                 ref={(el) => (posterRefs.current[p.id] = el)}
                 className={`pl-poster pl-${p.id} tint-${p.tint} ${over ? 'is-over' : ''}`}
+                style={{ '--poster-bg': `url("${assetUrl(`persuasion-lab/${p.id}.png`)}")` }}
               >
                 <div className="pl-poster-head">{inHead ? circleLetter(copy.headline, letter) : copy.headline}</div>
                 <div className="pl-poster-sub">{inHead ? copy.sub : circleLetter(copy.sub, letter)}</div>
