@@ -172,7 +172,7 @@ export default {
       "saleBadge": "⚡ BRZA RASPRODAJA",
       "wasPrice": "€600",
       "nowPrice": "€49",
-      "offerLabel": "Ponuda traje 40 minuta",
+      "offerLabel": "Ponuda traje {minutes} minuta",
       "endsIn": "Ističe za",
       "offerUrgency": "Požuri pre nego što nestane!",
       "buy": "KUPI ODMAH",
@@ -210,7 +210,7 @@ export default {
         ],
         "why": "Upravo tako, odbrojavanje je veštački stvoren osećaj hitnosti, osmišljen da te navede da reaguješ pre nego što razmisliš.",
         "nudge": "Razmisli šta ti to odbrojavanje zapravo radi.",
-        "positiveFeedback": "Dakle, iako kažu da je preostalo 40 minuta do isteka ponude, ona zapravo ne ističe za 40 minuta...",
+        "positiveFeedback": "Dakle, iako kažu da je preostalo {minutes} minuta do isteka ponude, ona zapravo ne ističe za {minutes} minuta...",
         "negativeFeedback": "Ne znam, to mi ne zvuči tačno.",
         "followUpQuestion": "U redu, šta još?"
       },
@@ -278,12 +278,12 @@ export default {
       "eyebrow": "Ponuda",
       "debugTag": "Pre-test",
       "title": "Poruka od {friend_accusative}",
-      "opening": "Pogledaj ovo! Influenserka koju pratim upravo je objavila brzu rasprodaju: NovaPad X koji košta €600 sada je samo €49! Odbrojavanje pokazuje da je ostalo još samo 40 minuta. Upravo unosim podatke svoje kartice.",
+      "opening": "Pogledaj ovo! Influenserka koju pratim upravo je objavila brzu rasprodaju: NovaPad X koji košta €600 sada je samo €49! Odbrojavanje pokazuje da je ostalo još samo {minutes} minuta. Upravo unosim podatke svoje kartice.",
       "responses": [
         "Kakav god da je razlog za sve ovo, ne želim da propustim ponudu pre nego što odbrojavanje dođe do nule! Osim toga, ona je poznata influenserka, ne bi objavila nešto nasumično. Ali čudno je kako je ovaj oglas uopšte znao da želim tablet. Pojavio se odmah na vrhu mog fid-a.",
         "Slušaj, postoji milion teorija o tome kako algoritmi i nalozi prikazuju oglase, ali ja upravo gledam stranicu prodavnice. Ima zvanični logo brenda, odlične recenzije i bezbedno plaćanje."
       ],
-      "endingFriend": "Slušaj, možeš da analiziraš stranicu koliko god želiš, ali meni sve deluje u redu! Samo si {player:paranoičan|paranoična}. Odbrojavanje i dalje traje, imaš još četrdeset minuta, odnosno dok ne stigne do nule, da dokažeš da je ovo zaista prevara. U suprotnom, kliknuću na kupovinu.",
+      "endingFriend": "Slušaj, možeš da analiziraš stranicu koliko god želiš, ali meni sve deluje u redu! Samo si {player:paranoičan|paranoična}. Odbrojavanje i dalje traje, imaš još {minutes} minuta, odnosno dok ne stigne do nule, da dokažeš da je ovo zaista prevara. U suprotnom, kliknuću na kupovinu.",
       "endingYou": "Važi. Hajde da preko tvog telefona uđemo u fizički internet i vidimo šta ta ponuda krije.",
       "begin": "▶ Pogledaj šta se dešava iza ekrana"
     },
@@ -837,7 +837,7 @@ export default {
         "discount": "€49",
         "text": "Požuri! Ponuda ističe za kratko vreme.",
         "cta": "KUPI ODMAH!!",
-        "timePressure": "Ostalo je samo 40 min!!"
+        "timePressure": "Ostalo je samo {minutes} min!!"
       },
       "shoesAd1": {
         "headline": "POTPUNO NOVE PATIKE",

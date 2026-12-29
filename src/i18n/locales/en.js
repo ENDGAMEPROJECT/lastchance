@@ -172,7 +172,7 @@ export default {
       "saleBadge": "⚡ FLASH SALE",
       "wasPrice": "€600",
       "nowPrice": "€49",
-      "offerLabel": "40-minute deal",
+      "offerLabel": "{minutes}-minute deal",
       "endsIn": "Ends in",
       "offerUrgency": "Hurry before it's gone!",
       "buy": "BUY NOW",
@@ -210,7 +210,7 @@ export default {
         ],
         "why": "Exactly: the ticking clock is manufactured urgency, built to make you act before you think.",
         "nudge": "Think about what that ticking clock is really doing to you.",
-        "positiveFeedback": "So, even though they say there are 40 minutes left until an offer ends, it doesn’t actually end in 40 minutes...",
+        "positiveFeedback": "So, even though they say there are {minutes} minutes left until an offer ends, it doesn’t actually end in {minutes} minutes...",
         "negativeFeedback": "I don't know, that doesn't sound right.",
         "followUpQuestion": "Alright, what else?"
       },
@@ -278,12 +278,12 @@ export default {
       "eyebrow": "The Deal",
       "debugTag": "Pre-test",
       "title": "A message from {friend}",
-      "opening": "Look at this! An influencer I follow just posted a flash sale: the €600 NovaPad X for only €49! There are just 40 minutes left on the countdown. I'm entering my card info right now.",
+      "opening": "Look at this! An influencer I follow just posted a flash sale: the €600 NovaPad X for only €49! There are just {minutes} minutes left on the countdown. I'm entering my card info right now.",
       "responses": [
         "Whatever the reason for the setup, I don't want to miss out before the clock hits zero! Plus, she's a massive influencer: she wouldn't post something random. But the weird part is how this ad even knew I wanted a tablet. It popped up right at the top of my feed.",
         "Look, there are a million theories about how algorithms and accounts handle ads, but I'm looking at the actual store page right now. It has the official brand logo, great reviews, and a secure checkout."
       ],
-      "endingFriend": "Look, you can dissect the page all you want, but everything seems fine to me! You're just being paranoid. The countdown's still running: you've got until it hits zero, forty minutes, to prove this is actually a scam. Otherwise, I'm hitting buy.",
+      "endingFriend": "Look, you can dissect the page all you want, but everything seems fine to me! You're just being paranoid. The countdown's still running: you've got until it hits zero, {minutes} minutes, to prove this is actually a scam. Otherwise, I'm hitting buy.",
       "endingYou": "Deal. Let's use your phone to get into the Physical Internet and see what that offer is hiding.",
       "begin": "▶ Look behind the screen"
     },
@@ -837,7 +837,7 @@ export default {
         "discount": "€49",
         "text": "Hurry up! Offer ends in limited time.",
         "cta": "BUY NOW!!",
-        "timePressure": "Only 40 mins left!!"
+        "timePressure": "Only {minutes} mins left!!"
       },
       "shoesAd1": {
         "headline": "BRAND NEW SNEAKERS",

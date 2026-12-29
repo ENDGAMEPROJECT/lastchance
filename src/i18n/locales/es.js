@@ -172,7 +172,7 @@ export default {
       "saleBadge": "⚡ OFERTA RELÁMPAGO",
       "wasPrice": "€600",
       "nowPrice": "€49",
-      "offerLabel": "Oferta de 40 minutos",
+      "offerLabel": "Oferta de {minutes} minutos",
       "endsIn": "Termina en",
       "offerUrgency": "¡Date prisa antes de que se acabe!",
       "buy": "COMPRA AHORA",
@@ -210,7 +210,7 @@ export default {
         ],
         "why": "Exactamente: la cuenta atrás es una táctica para generar urgencia y actúes antes de pensar.",
         "nudge": "Piensa en lo que realmente te está haciendo esa cuenta atrás de reloj",
-        "positiveFeedback": "O sea que aunque digan que quedan 40 minutos para que acabe una oferta, realmente no acaba a los 40 minutos...",
+        "positiveFeedback": "O sea que aunque digan que quedan {minutes} minutos para que acabe una oferta, realmente no acaba a los {minutes} minutos...",
         "negativeFeedback": "No lo sé, eso no suena bien.",
         "followUpQuestion": "Vale, ¿qué más?"
       },
@@ -278,12 +278,12 @@ export default {
       "eyebrow": "La oferta",
       "debugTag": "Pre-test",
       "title": "Un mensaje de {friend}",
-      "opening": "¡Mira esto! Una influencer que sigo acaba de publicar una oferta flash: ¡la NovaPad X de 600 € por solo 49 €! Quedan solo 40 minutos para poder comprarla a ese precio. Estoy metiendo los datos de mi tarjeta ahora mismo.",
+      "opening": "¡Mira esto! Una influencer que sigo acaba de publicar una oferta flash: ¡la NovaPad X de 600 € por solo 49 €! Quedan solo {minutes} minutos para poder comprarla a ese precio. Estoy metiendo los datos de mi tarjeta ahora mismo.",
       "responses": [
         "¡No quiero perder la oferta antes de que la cuenta atrás llegue a cero! Además, es una influencer muy famosa, no publicaría algo falso. Pero lo raro es cómo sabían que quería una tablet. Apareció justo al principio de mi feed.",
         "A ver, hay mil teorías sobre cómo los algoritmos y las cuentas manejan los anuncios, pero ahora mismo estoy viendo la página real de la tienda. Tiene el logo oficial de la marca, reseñas estupendas y un pago seguro."
       ],
-      "endingFriend": "Mira, puedes analizar la página todo lo que quieras, ¡Pero a mí todo me parece correcto! Estás siendo {player:paranoico|paranoica}. La cuenta atrás sigue corriendo: tienes hasta que llegue a cero, cuarenta minutos, para demostrar que esto es realmente una estafa. Si no, le doy a comprar.",
+      "endingFriend": "Mira, puedes analizar la página todo lo que quieras, ¡Pero a mí todo me parece correcto! Estás siendo {player:paranoico|paranoica}. La cuenta atrás sigue corriendo: tienes hasta que llegue a cero, {minutes} minutos, para demostrar que esto es realmente una estafa. Si no, le doy a comprar.",
       "endingYou": "Trato hecho. Usemos tu móvil para entrar al Internet físico y ver qué esconde esa oferta.",
       "begin": "▶ Pulsa el móvil para entrar en el mundo digital"
     },
@@ -837,7 +837,7 @@ export default {
         "discount": "€49",
         "text": "¡Date prisa! La oferta acaba en poco tiempo.",
         "cta": "¡¡COMPRA YA!!",
-        "timePressure": "¡¡Solo quedan 40 min!!"
+        "timePressure": "¡¡Solo quedan {minutes} min!!"
       },
       "shoesAd1": {
         "headline": "ZAPATILLAS RECIÉN LLEGADAS",
