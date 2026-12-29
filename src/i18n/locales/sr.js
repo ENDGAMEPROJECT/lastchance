@@ -27,7 +27,8 @@ export default {
     "languageError": "Izaberi jezik",
     "characterLabel": "Izaberi svog lika",
     "characterMia": "Mila",
-    "characterMax": "Marko"
+    "characterMax": "Marko",
+    "privacyNote": "Tvoj nadimak, tvoje godine i ono što radiš u ovoj sobi šalju se na istraživački server projekta ENDGAME, radi proučavanja kako odeljenja uče o prevarama i reklamama."
   },
   "rotate": {
     "title": "Rotiraj telefon",
@@ -1403,7 +1404,7 @@ export default {
     "bagHint": "Nekim izazovima je potreban alat. Izaberi pravi dok igraš.",
     "rooms": {
       "link-district": {
-        "about": "Prevaranti prave lažne internet prodavnice sa adresama koje izgledaju skoro isto kao prave. Jedan klik na pogrešan link može da te košta novca ili podataka sa kartice. U ovom izazovu naučićeš da čitaš veb-adresu kao detektiv pre nego što joj poveruješ.",
+        "about": "Prevaranti prave lažne internet prodavnice sa adresama koje izgledaju skoro isto kao prave. Jedan klik na pogrešan link može da te košta novca ili podataka sa kartice. U ovom izazovu naučićeš da čitaš web-adresu kao detektiv pre nego što joj poveruješ.",
         "steps": [
           "Nalaziš se na raskrsnici sa troje vrata. Svaka vrata su link koji tvrdi da vodi do internet prodavnice.",
           "Otvori svaka vrata da zaviriš u sajt i pročitaj celu adresu, polako, od početka do kraja.",
@@ -1435,7 +1436,7 @@ export default {
       "influencer-avenue": {
         "about": "Influenseri često dobijaju novac ili besplatne proizvode da bi pričali o njima. A neki proizvodi iz oglasa uopšte ne postoje: njihove fotografije su kopirane ili napravljene veštačkom inteligencijom. U ovom izazovu otkrićeš koje objave su zapravo reklame i proverićeš da li su proizvodi pravi.",
         "steps": [
-          "Prvi deo: svaka objava influensera ima papirić napisan emodžijima. Izaberi objavu, otvori Torbu i iskoristi Karticu za dekodiranje emodžija da pretvoriš emodžije u slova.",
+          "Prvi deo: svaka objava influensera ima papirić emodži porukom. Izaberi objavu, otvori Torbu i iskoristi Karticu za dekodiranje emodžija da pretvoriš emodžije u slova.",
           "Reč koju dešifruješ je oznaka objave: {label_paid} (influenser je plaćen), {label_gifted} (proizvod je dobijen besplatno) ili {label_collab} (napravljeno zajedno sa brendom). Opis objave takođe daje tragove.",
           "Drugi deo: prevuci svaku fotografiju proizvoda u obrnutu pretragu slike i pogledaj gde se još ta slika pojavljuje na internetu.",
           "Udari pečat na svaki proizvod: Obmanjujući sadržaj, Generisano veštačkom inteligencijom ili Verifikovano. Zatim potvrdi klasifikacije."
@@ -1450,7 +1451,7 @@ export default {
       "algorithm-room": {
         "about": "Upoznaj {friend_accusative}: tinejdžera koji obožava video-igre i nove uređaje. U poslednje vreme, svaki put kada je na internetu, vidi isti oglas: tablet {product} sa popustom od 90%, “samo danas”. Slučajnost? U ovom izazovu ući ćeš u računar koji bira oglase i videćeš, korak po korak, kako algoritam pravi profil {friend_genitive} sve dok mu se baš taj oglas ne pojavi na ekranu.",
         "steps": [
-          "Kontrolna soba je zaključana. Otvori Torbu i pročitaj Izveštaj o podacima za {friend_accusative}: to je zapis o tome šta je radio na internetu i šta je algoritam iz toga zaključio. Šest podebljanih brojeva čine šifru za vrata.",
+          "Kontrolna soba je zaključana. Otvori Torbu i pročitaj Izveštaj o podacima za {friend_accusative}: to je zapis o tome šta je radio na internetu i šta je algoritam iz toga zaključio. ",
           "Unutra će te sistem pitati nešto o tvojoj privatnosti. Šta god da izabereš, moći ćeš da nastaviš, ali pažljivo pročitaj odgovor.",
           "U mašini za targetiranje dopuni svaku jednačinu: prevuci pločicu koja nedostaje (godine osobe, šta prati ili šta je brine) tako da profil objasni zašto ta osoba vidi baš taj oglas.",
           "Posle četiri jednačine, mašina prikazuje kompletan profil {friend_genitive} i razlog zašto ga je oglas za {product} čekao."

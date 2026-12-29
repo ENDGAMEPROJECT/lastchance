@@ -5,7 +5,7 @@ import { bgUrl, assetUrl } from '../../game/assets.js'
 import { roomSetting } from '../../content/external.js'
 import { preloadGameAssets } from '../../game/preloadAssets.js'
 import { IS_PHONE } from '../../game/device.js'
-import { initActor, track, OBJ } from '../../game/xapi.js'
+import { initActor, track, OBJ, isConfigured } from '../../game/xapi.js'
 import RotatePrompt from './RotatePrompt.jsx'
 import LandingCredits from './LandingCredits.jsx'
 import './welcome.css'
@@ -139,6 +139,12 @@ export default function WelcomeScreen() {
         </div>
 
         {err && <div className="banner wrong shake">{err}</div>}
+
+        {/* What leaves the browser, while the player can still decide not to
+            start — and only when something actually does leave: with no LRS
+            configured the room reports nothing, and a notice promising
+            otherwise would be its own kind of wrong. */}
+        {isConfigured() && <p className="welcome-privacy">{t('welcome.privacyNote')}</p>}
 
         <button type="submit" className="btn btn-cyan btn-lg welcome-start">
           <svg className="welcome-start-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8M6.6 6.6a7.5 7.5 0 1 0 10.8 0" /></svg>

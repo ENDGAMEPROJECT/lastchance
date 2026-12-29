@@ -27,7 +27,8 @@ export default {
     "languageError": "Elige un idioma",
     "characterLabel": "Elige tu personaje",
     "characterMia": "María",
-    "characterMax": "Marcos"
+    "characterMax": "Marcos",
+    "privacyNote": "Tu alias, tu edad y lo que haces en este juego se envían al servidor de investigación del proyecto ENDGAME, para estudiar cómo aprenden los jugadores sobre estafas y anuncios."
   },
   "rotate": {
     "title": "Gira tu móvil",
@@ -1450,7 +1451,7 @@ export default {
       "algorithm-room": {
         "about": "Te presentamos a {friend}: un adolescente al que le encantan los videojuegos y los aparatos nuevos. Últimamente, cada vez que se conecta, ve el mismo anuncio: la tablet {product} con un 90 % de descuento, “solo hoy”. ¿Casualidad? En este reto entrarás en el ordenador que elige los anuncios y verás, paso a paso, cómo el algoritmo construye un perfil de {friend} hasta que ese anuncio exacto aparece en su pantalla.",
         "steps": [
-          "La sala de control está cerrada. Abre tu Mochila y lee el Informe de datos sobre {friend}: es un registro de lo que hizo en internet y de lo que dedujo el algoritmo. Los seis números en negrita son el código de la puerta.",
+          "La sala de control está cerrada. Abre tu Mochila y lee el Informe de datos sobre {friend}: es un registro de lo que hizo en internet y de lo que dedujo el algoritmo. ",
           "Dentro, el sistema te hace una pregunta sobre tu privacidad. Elijas lo que elijas podrás continuar, pero lee bien la respuesta.",
           "En el motor de segmentación, completa cada ecuación: arrastra la ficha que falta (la edad de la persona, lo que sigue o lo que le preocupa) para que el perfil explique por qué ve ese anuncio.",
           "Tras cuatro ecuaciones, el motor muestra el perfil completo de {friend} y por qué el anuncio de la {product} le estaba esperando."

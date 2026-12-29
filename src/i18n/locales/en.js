@@ -27,7 +27,8 @@ export default {
     "languageError": "Choose a language",
     "characterLabel": "Choose your character",
     "characterMia": "Mia",
-    "characterMax": "Max"
+    "characterMax": "Max",
+    "privacyNote": "Your alias, your age and what you do in this escape room are sent to the ENDGAME project’s research server, to study how players learn about scams and ads."
   },
   "rotate": {
     "title": "Turn your phone",
@@ -269,7 +270,7 @@ export default {
     "eyebrow": "We are inside",
     "titleLead": "Welcome to the",
     "titleAccent": "PHYSICAL INTERNET",
-    "friendLine": "Alright: you've got {minutes} minutes to convince me this deal is a scam. If that clock hits zero, I'm buying {product}.",
+    "friendLine": "Alright: you've got {minutes} minutes to convince me this deal is a scam. If that clock hits zero, I'm buying the {product}.",
     "playerLine": "Yes, we have a deal. Let's uncover why this offer is a scam, and how it was built.",
     "clock": "⏱ {minutes}:00 starts the moment we start walking",
     "mission": "We’ll have to explore the districts, gather evidence of how the scam works, and make it back to school before the offer expires!",
@@ -1450,7 +1451,7 @@ export default {
       "algorithm-room": {
         "about": "Meet {friend}: a teenager who loves gaming and new gadgets. Lately, every time he goes online, he sees the same ad: the {product} tablet, 90% off, “today only”. Coincidence? In this challenge you’ll go inside the computer that chooses the ads and see, step by step, how the algorithm builds a profile of {friend} until that exact ad appears on his screen.",
         "steps": [
-          "The control room is locked. Open your Bag and read the Data Report on {friend}: a log of what he did online and what the algorithm concluded. The six numbers in bold are the door code.",
+          "The control room is locked. Open your Bag and read the Data Report on {friend}: a log of what he did online and what the algorithm concluded. ",
           "Inside, the system asks you a question about your privacy. Whatever you choose, you can carry on, but read the answer carefully.",
           "In the targeting engine, complete each equation: drag the missing tile (a person’s age, what they follow or what worries them) so that the profile explains why they see that ad.",
           "After four equations, the engine shows {friend}’s complete profile and why the {product} ad was waiting for him."

@@ -349,3 +349,20 @@
     height: 26px;
   }
 }
+
+/* The data-protection line, between the form and the button: what leaves the
+   browser, said while the player can still decide not to start. Quiet enough
+   not to compete with the room, legible enough to be read. */
+.welcome-privacy {
+  /* Small print, and it should look like it: the quietest thing on a screen
+     whose job is to get the player in. Narrow enough to read as a caption
+     rather than a paragraph competing with ENTER. 34rem is the narrowest
+     that still holds all four languages to two lines; 26 made it three. */
+  margin: 0 auto 0.9rem;
+  max-width: 34rem;
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  line-height: 1.4;
+  color: var(--muted, #9aa3c7);
+  opacity: 0.85;
+}
