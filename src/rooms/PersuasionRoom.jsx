@@ -74,6 +74,38 @@ function glyphInk(mark) {
   }
 }
 
+/* Shrink a poster's headline and subtitle step-by-step until both fit inside
+   the fixed-size poster, stopping at a readable floor. Short copy already fits
+   and keeps its CSS size untouched. If copy still overflows at the floor,
+   align it to the top (.is-overflow) so only the end is clipped rather than
+   the opening lines. Runs before ring measurement so the frame's circle lands
+   on the letter's fitted position. */
+const MIN_POSTER_HEAD_PX = 9
+const MIN_POSTER_SUB_PX = 8
+function fitPosterText(el) {
+  const head = el?.querySelector('.pl-poster-head')
+  const sub = el?.querySelector('.pl-poster-sub')
+  if (!head || !sub) return
+  head.style.fontSize = ''
+  sub.style.fontSize = ''
+  el.classList.remove('is-overflow')
+  if (!el.clientHeight || !el.clientWidth) return
+
+  const overflows = () => el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1
+  if (!overflows()) return
+
+  let headPx = parseFloat(getComputedStyle(head).fontSize) || 16
+  let subPx = parseFloat(getComputedStyle(sub).fontSize) || 12.8
+  while (overflows() && (headPx > MIN_POSTER_HEAD_PX || subPx > MIN_POSTER_SUB_PX)) {
+    headPx = Math.max(MIN_POSTER_HEAD_PX, Math.floor(headPx * 0.92 * 10) / 10)
+    subPx = Math.max(MIN_POSTER_SUB_PX, Math.floor(subPx * 0.92 * 10) / 10)
+    head.style.fontSize = `${headPx}px`
+    sub.style.fontSize = `${subPx}px`
+  }
+
+  if (overflows()) el.classList.add('is-overflow')
+}
+
 const FRAME_ORDER = ['emotional', 'fomo', 'urgency', 'social', 'influencer', 'exagg']
 
 /* Initial overlapping positions for the centre pile (scene-local px). */
@@ -162,7 +194,9 @@ export default function PersuasionRoom({ node }) {
     const next = {}
     for (const p of POSTERS) {
       const el = posterRefs.current[p.id]
-      const mark = el?.querySelector('.pl-circled')
+      if (!el) continue
+      fitPosterText(el)
+      const mark = el.querySelector('.pl-circled')
       if (!mark) continue
       const w = mark.offsetWidth, h = mark.offsetHeight
       if (!w && !h) continue // not laid out yet — don't record a bogus 0,0

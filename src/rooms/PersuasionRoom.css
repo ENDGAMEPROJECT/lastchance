@@ -240,6 +240,9 @@
   font-family: var(--font-ui);
   box-shadow: 0 16px 28px rgba(0, 0, 0, 0.5);
 }
+.pl-poster.is-overflow {
+  justify-content: flex-start;
+}
 
 /* Per-poster neon tint on the border so each ad reads distinct. */
 /* fomo */
@@ -429,11 +432,15 @@
   font-weight: 800;
   font-size: 0.9rem;
   line-height: 1.12;
+  max-width: 100%;
+  overflow-wrap: break-word;
 }
 .pl-poster-sub {
   font-size: 0.74rem;
   color: var(--muted);
   font-style: italic;
+  max-width: 100%;
+  overflow-wrap: break-word;
 }
 
 /* A marker ring drawn over the first occurrence of the code letter. The letter
