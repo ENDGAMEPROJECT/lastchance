@@ -627,8 +627,8 @@ export default {
             ],
             "items": [
               "Klikni na objavu da je izabereš, zatim otvori Torbu i iskoristi Karticu za dekodiranje emodžija. Na kartici pritisni slovo za svaki emodži sa cedulje na objavi, redom.",
-              "Pročitaj svaki opis: lični kod za popust znači PLAĆENO, brend koji je “poslao” proizvod znači POKLONJENO, a proizvod napravljen zajedno sa brendom znači SARADNJA.",
-              "MiraMoves je PLAĆENO, TechWithLeo je POKLONJENO, a ClaraSees je SARADNJA."
+              "Pročitaj svaki opis: lični kod za popust znači {label_paid}, brend koji je “poslao” proizvod znači {label_gifted}, a proizvod napravljen zajedno sa brendom znači {label_collab}.",
+              "MiraMoves je {label_paid}, TechWithLeo je {label_gifted}, a ClaraSees je {label_collab}."
             ]
           },
           "search": {
@@ -661,7 +661,7 @@ export default {
             "items": [
               "Šifra je skrivena u jednom od alata u tvojoj Torbi. Otvori Izveštaj o podacima i pažljivo ga pročitaj.",
               "Prođi kroz izveštaj od vrha do dna i zapiši svaki podebljani broj. Ima ih šest.",
-              "Šifra je 274181."
+              "Šifra je {door_code}."
             ]
           },
           "engine": {
@@ -688,7 +688,7 @@ export default {
         "items": [
           "Otvori Torbu i iskoristi Lampu istine. Sačekaj da se napuni, a zatim polako prelazi snopom svetlosti preko tamnih postera.",
           "Pod svetlom svaki poster otkriva istinu iza oglasa. Na svakom je jedno slovo istaknuto crvenom bojom: zapiši ga.",
-          "Pročitaj četiri crvena slova na zidu sleva nadesno: čine reč TRIK. Ukucaj je i otvori izlaz."
+          "Pročitaj četiri crvena slova na zidu sleva nadesno: čine reč {ads_code}. Ukucaj je i otvori izlaz."
         ]
       },
       "persuasion": {
@@ -701,7 +701,7 @@ export default {
         "items": [
           "Prevuci svaki okvir sa tehnikom na poster koji koristi taj trik. Ako je tačno, jedno slovo na posteru biće zaokruženo.",
           "Pročitaj svaki naslov: malo preostalih komada je FOMO, milioni kupaca su Društveni dokaz, nemoguće obećanje je Preuveličavanje, poznata osoba je Preporuka influensera, krivica prema porodici je Apelovanje na emocije, a odbrojavanje je Osećaj hitnosti.",
-          "Pročitaj šest zaokruženih slova sleva nadesno: OBMANA. Klikni na računar i ukucaj je."
+          "Pročitaj šest zaokruženih slova sleva nadesno: {persuasion_code}. Klikni na računar i ukucaj je."
         ]
       },
       "rouletteInvestigation": {
@@ -1515,7 +1515,7 @@ export default {
     },
     "persuasion": {
       "intro": "Galerija sjajnih oglasa. Svaki se oslanja na jednu tehniku ubeđivanja: prepoznaj je tako što ćeš uokviriti poster.",
-      "solvedTitle": "Laboratorija ubeđivanja završena: lozinka FOOLED",
+      "solvedTitle": "Laboratorija ubeđivanja završena: lozinka {persuasion_code}",
       "solvedText": "Kada umeš da prepoznaš tehniku (FOMO, osećaj hitnosti, pozivanje na poznatu ličnost) ona više ne deluje na tebe. To je cela zaštita.",
       "learn": {
         "lead": "Prepoznaj tehniku.",
@@ -1678,7 +1678,7 @@ export default {
         "about": "Influenseri često dobijaju novac ili besplatne proizvode da bi pričali o njima. A neki proizvodi iz oglasa uopšte ne postoje: njihove fotografije su kopirane ili napravljene veštačkom inteligencijom. U ovom izazovu otkrićeš koje objave su zapravo reklame i proverićeš da li su proizvodi pravi.",
         "steps": [
           "Prvi deo: svaka objava influensera ima papirić napisan emodžijima. Izaberi objavu, otvori Torbu i iskoristi Karticu za dekodiranje emodžija da pretvoriš emodžije u slova.",
-          "Reč koju dešifruješ je oznaka objave: PLAĆENO (influenser je plaćen), GIFTED (proizvod je dobijen besplatno) ili SARADNJA (napravljeno zajedno sa brendom). Opis objave takođe daje tragove.",
+          "Reč koju dešifruješ je oznaka objave: {label_paid} (influenser je plaćen), {label_gifted} (proizvod je dobijen besplatno) ili {label_collab} (napravljeno zajedno sa brendom). Opis objave takođe daje tragove.",
           "Drugi deo: prevuci svaku fotografiju proizvoda u obrnutu pretragu slike i pogledaj gde se još ta slika pojavljuje na internetu.",
           "Udari pečat na svaki proizvod: Obmanjujući sadržaj, Generisano veštačkom inteligencijom ili Verifikovano. Zatim potvrdi klasifikacije."
         ],

@@ -627,8 +627,8 @@ export default {
             ],
             "items": [
               "Valitse julkaisu klikkaamalla sitä, avaa sitten Reppu ja käytä Emojien purkukorttia. Paina kortilla julkaisun muistilapun jokaista emojia vastaavaa kirjainta järjestyksessä.",
-              "Lue jokainen kuvateksti: henkilökohtainen alennuskoodi tarkoittaa MAKSETTU, brändin “lähettämä” tuote tarkoittaa LAHJA, ja yhdessä brändin kanssa tehty tuote tarkoittaa YHTEISTYÖ.",
-              "MiraMoves on MAKSETTU, TechWithLeo on LAHJA ja ClaraSees on YHTEISTYÖ."
+              "Lue jokainen kuvateksti: henkilökohtainen alennuskoodi tarkoittaa {label_paid}, brändin “lähettämä” tuote tarkoittaa {label_gifted}, ja yhdessä brändin kanssa tehty tuote tarkoittaa {label_collab}.",
+              "MiraMoves on {label_paid}, TechWithLeo on {label_gifted} ja ClaraSees on {label_collab}."
             ]
           },
           "search": {
@@ -661,7 +661,7 @@ export default {
             "items": [
               "Koodi on piilotettu yhteen Repussasi olevista työkaluista. Avaa Datakooste ja lue se huolellisesti.",
               "Käy kooste läpi ylhäältä alas ja kirjoita muistiin jokainen lihavoitu numero. Niitä on kuusi.",
-              "Koodi on 274181."
+              "Koodi on {door_code}."
             ]
           },
           "engine": {
@@ -688,7 +688,7 @@ export default {
         "items": [
           "Avaa Reppu ja käytä Totuuslamppua. Odota, että se latautuu, ja liikuta sitten valokeilaa hitaasti tummien julisteiden yli.",
           "Valossa jokainen juliste näyttää mainoksen takana olevan totuuden. Jokaisessa on yksi punaisella korostettu kirjain: kirjoita se muistiin.",
-          "Lue neljä punaista kirjainta seinältä vasemmalta oikealle: ne muodostavat sanan ANSA. Kirjoita se ja avaa uloskäynti."
+          "Lue neljä punaista kirjainta seinältä vasemmalta oikealle: ne muodostavat sanan {ads_code}. Kirjoita se ja avaa uloskäynti."
         ]
       },
       "persuasion": {
@@ -701,7 +701,7 @@ export default {
         "items": [
           "Vedä jokainen tekniikkakehys julisteeseen, joka käyttää kyseistä kikkaa. Jos osut oikeaan, julisteen yksi kirjain ympyröidään.",
           "Lue jokainen otsikko: vain muutama tuote jäljellä on FOMO, miljoonat ostajat on Sosiaalinen todiste, mahdoton lupaus on Liioittelu, kuuluisa henkilö on Vaikuttajan suositus, syyllisyys perheestä on Tunteisiin vetoaminen ja laskuri on Kiire.",
-          "Lue kuusi ympyröityä kirjainta vasemmalta oikealle: ANSOJA. Klikkaa tietokonetta ja kirjoita se."
+          "Lue kuusi ympyröityä kirjainta vasemmalta oikealle: {persuasion_code}. Klikkaa tietokonetta ja kirjoita se."
         ]
       },
       "rouletteInvestigation": {
@@ -1515,7 +1515,7 @@ export default {
     },
     "persuasion": {
       "intro": "Galleria kiiltäviä mainoksia. Jokainen nojaa yhteen suostuttelun keinoon: nimeä se kehystämällä juliste.",
-      "solvedTitle": "Suostuttelulaboratorio selvitetty: salasana ANSOJA",
+      "solvedTitle": "Suostuttelulaboratorio selvitetty: salasana {persuasion_code}",
       "solvedText": "Heti kun osaat nimetä kikan – FOMO, kiire, lainattu julkkis – se lakkaa tehoamasta sinuun. Siinä on koko puolustus.",
       "learn": {
         "lead": "Tunnista kikka.",
@@ -1678,7 +1678,7 @@ export default {
         "about": "Vaikuttajille maksetaan usein, tai he saavat tuotteita ilmaiseksi, jotta he puhuisivat niistä. Ja jotkin mainosten tuotteet eivät ole edes olemassa: niiden kuvat on kopioitu tai tehty tekoälyllä. Tässä haasteessa paljastat, mitkä julkaisut ovat oikeasti mainoksia, ja tarkistat, ovatko tuotteet aitoja.",
         "steps": [
           "Osa 1: jokaisessa vaikuttajan julkaisussa on emojeilla kirjoitettu muistilappu. Valitse julkaisu, avaa Reppusi ja käytä Emojien purkukorttia muuttaaksesi emojit kirjaimiksi.",
-          "Purkamasi sana on julkaisun merkintä: MAKSETTU (hänelle maksettiin), LAHJA (hän sai tuotteen ilmaiseksi) tai YHTEISTYÖ (tehty yhdessä brändin kanssa). Myös kuvateksti antaa vihjeitä.",
+          "Purkamasi sana on julkaisun merkintä: {label_paid} (hänelle maksettiin), {label_gifted} (hän sai tuotteen ilmaiseksi) tai {label_collab} (tehty yhdessä brändin kanssa). Myös kuvateksti antaa vihjeitä.",
           "Osa 2: vedä jokainen tuotekuva käänteiseen kuvahakuun ja katso, missä muualla verkossa sama kuva näkyy.",
           "Leimaa jokainen tuote: Harhaanjohtava sisältö, Tekoälyn luoma tai Vahvistettu. Vahvista sitten luokittelut."
         ],

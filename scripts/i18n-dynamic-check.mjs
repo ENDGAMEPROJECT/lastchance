@@ -9,6 +9,7 @@ import { ROULETTE_WHEELS, ROULETTE_SEGMENTS } from '../src/game/rouletteData.js'
 import { keypadFor, toKeypadWord } from '../src/game/gameData.js'
 import { TEST_ITEMS } from '../src/game/testItems.js'
 import { CHALLENGE_SLUGS } from '../src/game/challengeRoutes.js'
+import { roomVars } from '../src/i18n/roomText.js'
 
 const problems = []
 const ok = (cond, msg) => { if (!cond) problems.push(msg) }
@@ -93,6 +94,7 @@ ok(Array.isArray(R.ads.posters) && R.ads.posters.length >= 2, 'rooms.ads.posters
 // declined forms come from names.max.<form>.
 for (const [lang, dict] of Object.entries(dictionaries)) {
   const filled = new Set(['friend', 'player', 'product',
+    ...Object.keys(roomVars(dict, en)),
     ...Object.keys(dict.names?.max || {}).map((form) => `friend_${form}`)])
   for (const id of Object.keys(CHALLENGE_SLUGS)) {
     const prefix = `${lang}: challenges.rooms.${id}`

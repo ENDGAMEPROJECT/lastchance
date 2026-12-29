@@ -627,8 +627,8 @@ export default {
             ],
             "items": [
               "Click a post to select it, then open your Bag and use the Emoji Decoding Card. On the card, press the letter for each emoji on the post's sticky note, in order.",
-              "Read each caption: a personal discount code means PAID, a brand that “sent” the product means GIFTED, and a product made together with a brand means COLLAB.",
-              "MiraMoves is PAID, TechWithLeo is GIFTED and ClaraSees is COLLAB."
+              "Read each caption: a personal discount code means {label_paid}, a brand that “sent” the product means {label_gifted}, and a product made together with a brand means {label_collab}.",
+              "MiraMoves is {label_paid}, TechWithLeo is {label_gifted} and ClaraSees is {label_collab}."
             ]
           },
           "search": {
@@ -661,7 +661,7 @@ export default {
             "items": [
               "The code is hidden in one of the tools in your Bag. Open the Data Report and read it carefully.",
               "Go through the report from top to bottom and write down every number in bold. There are six of them.",
-              "The code is 274181."
+              "The code is {door_code}."
             ]
           },
           "engine": {
@@ -688,7 +688,7 @@ export default {
         "items": [
           "Open your Bag and use the Truth Flashlight. Wait for it to charge, then move the beam slowly over the dark posters.",
           "Under the light, each poster shows the truth behind the ad. In each one, a letter is highlighted in red: note it down.",
-          "Read the four red letters from left to right across the wall: they spell SAVE. Type it in and open the exit."
+          "Read the four red letters from left to right across the wall: they spell {ads_code}. Type it in and open the exit."
         ]
       },
       "persuasion": {
@@ -701,7 +701,7 @@ export default {
         "items": [
           "Drag each technique frame onto the poster that uses that trick. If it's right, a letter on the poster gets circled.",
           "Read each headline: few items left is FOMO, millions of buyers is Social Proof, an impossible promise is Exaggeration, a famous person is Influencer Endorsement, guilt about your family is Emotional Appeal, and a countdown is Urgency.",
-          "Read the six circled letters from left to right: FOOLED. Click the computer and type it in."
+          "Read the six circled letters from left to right: {persuasion_code}. Click the computer and type it in."
         ]
       },
       "rouletteInvestigation": {
@@ -1515,7 +1515,7 @@ export default {
     },
     "persuasion": {
       "intro": "A gallery of glossy ads. Each one leans on a single persuasion trick: name it by framing the poster.",
-      "solvedTitle": "Persuasion Lab cleared: password FOOLED",
+      "solvedTitle": "Persuasion Lab cleared: password {persuasion_code}",
       "solvedText": "Once you can name the trick: FOMO, urgency, a borrowed celebrity: it stops working on you. That is the whole defence.",
       "learn": {
         "lead": "Spot the trick.",
@@ -1678,7 +1678,7 @@ export default {
         "about": "Influencers are often paid, or get products for free, to talk about them. And some products in ads don’t even exist: their photos are copied or made with AI. In this challenge you’ll uncover which posts are really adverts and check whether the products are real.",
         "steps": [
           "Part 1: each influencer post has a sticky note written in emojis. Select a post, open your Bag and use the Emoji Decoding Card to turn the emojis into letters.",
-          "The word you decode is the post’s label: PAID (they were paid), GIFTED (they got the product for free) or COLLAB (made together with the brand). The caption gives clues too.",
+          "The word you decode is the post’s label: {label_paid} (they were paid), {label_gifted} (they got the product for free) or {label_collab} (made together with the brand). The caption gives clues too.",
           "Part 2: drag each product photo into the reverse image search and look at where else that picture appears online.",
           "Stamp each product as Misleading Content, AI-generated or Verified, then confirm your classifications."
         ],
