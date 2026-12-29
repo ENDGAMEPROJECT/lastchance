@@ -225,6 +225,21 @@
           "kind": "minCount",
           "min": 1,
           "message": "A room needs at least one code."
+        },
+        {
+          "kind": "readOffArtwork",
+          "idField": "id",
+          "id": "algorithmRoom",
+          "field": "value",
+          "expected": "274181",
+          "message": "The digits players read are printed on the Data Report picture, which this editor cannot redraw. A different code here locks the Algorithm Control Room: the keypad would want one number and the report would show another."
+        },
+        {
+          "kind": "spelledByLetters",
+          "pathField": "perLanguage",
+          "field": "value",
+          "file": "locales",
+          "message": "This code is spelled by the posters' hidden letters."
         }
       ]
     },
