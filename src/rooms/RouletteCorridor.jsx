@@ -91,10 +91,15 @@ export default function RouletteCorridor({ node }) {
   const verdict = answers[active]
   const results = history[active] || []
   const checkedCount = Object.values(verified).filter(Boolean).length
-  const wheelText = (id, key) => t(`rooms.roulette.investigation.wheels.${id}.${key}`)
+  const wheelText = (id, key, vars) => t(`rooms.roulette.investigation.wheels.${id}.${key}`, vars)
+  const segments = wheelText(active, 'segments')
+  const resultLabel = results.length > 0
+    ? segments[results.at(-1)]
+    : (wheel.forced != null ? segments[wheel.forced] : '')
+  const feedbackText = wheelText(active, 'feedback', { result: resultLabel })
   // A verified wheel's feedback must be read before Next / Finish unlocks;
   // the button is visible throughout, filling as the wait runs down.
-  const feedback = useReadingGate(wheelText(active, 'feedback'), !!verified[active])
+  const feedback = useReadingGate(feedbackText, !!verified[active])
 
   function spinWheel(w) {
     if (timers.current[w.id] || solved || verified[w.id]) return
@@ -223,7 +228,7 @@ export default function RouletteCorridor({ node }) {
             )}
             {results.length > 0 && wheel.retryBait && !spinning[active] && !verified[active] && (
               <div className="rc-shop-offer rc-retry-offer panel fade-in" role="status">
-                <p>{t('rooms.roulette.investigation.retryBait')}</p>
+                <p>{t('rooms.roulette.investigation.retryBait', { result: resultLabel })}</p>
               </div>
             )}
           </div>
@@ -231,7 +236,7 @@ export default function RouletteCorridor({ node }) {
             {verified[active] ? (
               <>
                 <h3 className="accent-green">{t('rooms.roulette.investigation.correct')}</h3>
-                <p>{wheelText(active, 'feedback')}</p>
+                <p>{feedbackText}</p>
                 {checkedCount === WHEELS.length
                   ? <GateButton gate={feedback} className="btn-green" disabled={solved} onMouseDown={preventFocusScroll} onClick={() => {
                     track('viewed', OBJ.rouletteFeedback(wheelNo(active)), { node: node.id })

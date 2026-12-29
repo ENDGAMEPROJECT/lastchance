@@ -893,7 +893,7 @@ export default {
           "title": "You won a discount coupon!",
           "coupon": "50% OFF"
         },
-        "retryBait": "“No prize this time! Keep spinning: your next try could be the big win!”",
+        "retryBait": "“{result} this time! Keep spinning: your next try could be the big win!”",
         "wheels": {
           "w1": {
             "name": "MEGA SPIN",
@@ -923,7 +923,7 @@ export default {
               "No prize"
             ],
             "rules": "Win a phone, a laptop or up to €100: give it a spin!",
-            "feedback": "This wheel was rigged to always land on \"No prize\". The big prizes on it can never be won: they are only there to keep you spinning. Every spin feels like a near miss, like you'll win next time, so you try again. Meanwhile you lose your time and attention, and the shop gets more time to show you its offers."
+            "feedback": "This wheel was rigged to always land on \"{result}\". The big prizes on it can never be won: they are only there to keep you spinning. Every spin feels like a near miss, like you'll win next time, so you try again. Meanwhile you lose your time and attention, and the shop gets more time to show you its offers."
           }
         },
         "debugSkip": "Skip roulette (debug)"

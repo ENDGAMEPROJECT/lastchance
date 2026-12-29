@@ -893,7 +893,7 @@ export default {
           "title": "Osvojio/la si kupon za popust!",
           "coupon": "50% POPUSTA"
         },
-        "retryBait": "„Ovog puta nema nagrade! Nastavi da vrtiš: sledeći pokušaj mogao bi da bude veliki dobitak!“",
+        "retryBait": "„{result} ovog puta! Nastavi da vrtiš: sledeći pokušaj mogao bi da bude veliki dobitak!“",
         "wheels": {
           "w1": {
             "name": "MEGA VRTEŠKA",
@@ -923,7 +923,7 @@ export default {
               "Nema nagrade"
             ],
             "rules": "Osvoji telefon, laptop ili do 100 €: zavrti točak!",
-            "feedback": "Ovaj točak je namešten da se uvek zaustavi na „Nema nagrade“. Velike nagrade na njemu nikada ne možeš da osvojiš: tu su samo da bi {player:nastavio|nastavila} da okrećeš. Svaki put deluje kao da si za malo {player:promašio|promašila} i da ćeš sledeći put dobiti, pa pokušavaš ponovo. U međuvremenu gubiš vreme i pažnju, a prodavnica dobija više vremena da ti pokazuje svoje ponude."
+            "feedback": "Ovaj točak je namešten da se uvek zaustavi na „{result}“. Velike nagrade na njemu nikada ne možeš da osvojiš: tu su samo da bi {player:nastavio|nastavila} da okrećeš. Svaki put deluje kao da si za malo {player:promašio|promašila} i da ćeš sledeći put dobiti, pa pokušavaš ponovo. U međuvremenu gubiš vreme i pažnju, a prodavnica dobija više vremena da ti pokazuje svoje ponude."
           }
         },
         "debugSkip": "Preskoči rulete (debug)"

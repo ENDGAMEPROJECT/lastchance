@@ -893,7 +893,7 @@ export default {
           "title": "¡Has ganado un cupón de descuento!",
           "coupon": "50% DE DESCUENTO"
         },
-        "retryBait": "«¡Esta vez no hay premio! Sigue girando: ¡Tu próximo intento podría ser el premio gordo!»",
+        "retryBait": "«¡{result} esta vez! Sigue girando: ¡Tu próximo intento podría ser el premio gordo!»",
         "wheels": {
           "w1": {
             "name": "MEGA GIRO",
@@ -923,7 +923,7 @@ export default {
               "Sin premio"
             ],
             "rules": "Gana un móvil, un portátil o hasta 100 €: ¡Dale una vuelta!",
-            "feedback": "Esta ruleta estaba trucada para caer siempre en «Sin premio». Los premios grandes que ves en ella no puedes ganarlos nunca: están ahí para que sigas girando. Cada vez parece que casi lo consigues y que a la próxima te toca, así que vuelves a intentarlo. Mientras tanto, pierdes tu tiempo y tu atención, y la tienda gana más tiempo para enseñarte sus ofertas."
+            "feedback": "Esta ruleta estaba trucada para caer siempre en «{result}». Los premios grandes que ves en ella no puedes ganarlos nunca: están ahí para que sigas girando. Cada vez parece que casi lo consigues y que a la próxima te toca, así que vuelves a intentarlo. Mientras tanto, pierdes tu tiempo y tu atención, y la tienda gana más tiempo para enseñarte sus ofertas."
           }
         },
         "debugSkip": "Saltar ruletas (debug)"
