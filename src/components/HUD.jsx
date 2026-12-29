@@ -193,11 +193,15 @@ export default function HUD() {
   // Rooms with several stages report the one the player is on (hintStep), and
   // get that stage's hints (hints.room.<room>.steps.<step>). If a stage has no
   // hints in the dictionary yet, the room's general hints are used instead.
+  const asList = (key) => {
+    const value = t(key)
+    if (Array.isArray(value)) return value
+    return typeof value === 'string' && value && value !== key ? [value] : []
+  }
   const stepSetKey = screen === 'room' && hintStep ? `hints.${hintContext}.steps.${hintStep}` : null
-  const hintSetKey = stepSetKey && Array.isArray(t(`${stepSetKey}.items`)) ? stepSetKey : `hints.${hintContext}`
-  const asList = (value) => (Array.isArray(value) ? value : [])
-  const hints = asList(t(`${hintSetKey}.items`))
-  const hintPrompts = asList(t(`${hintSetKey}.prompts`))
+  const hintSetKey = stepSetKey && asList(`${stepSetKey}.items`).length > 0 ? stepSetKey : `hints.${hintContext}`
+  const hints = asList(`${hintSetKey}.items`)
+  const hintPrompts = asList(`${hintSetKey}.prompts`)
 
   // Hints open in order, one at a time: each next hint unlocks
   // settings.hints.unlockDelayMs after the previous one was read. Kept per
