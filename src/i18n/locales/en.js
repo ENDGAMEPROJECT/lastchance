@@ -25,6 +25,7 @@ export default {
     "agePlaceholder": "e.g. 14",
     "languageLabel": "Language",
     "start": "Enter",
+    "privacyNote": "Your alias, your age and what you do in this room are sent to the ENDGAME project’s research server, to study how classes learn about scams and ads. Use an alias, not your real name.",
     "aliasError": "Enter an alias to continue.",
     "ageError": "Enter a valid age (1–120).",
     "characterError": "Choose a character",
