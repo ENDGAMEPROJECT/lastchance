@@ -55,33 +55,6 @@ export default {
     "exitFullscreen": "Izađi iz prikaza preko celog ekrana",
     "fullscreenError": "Nije moguće uključiti prikaz preko celog ekrana. Pokušaj ponovo."
   },
-  "intro": {
-    "eyebrow": "Edukativna escape soba",
-    "titleLead": "/",
-    "titleAccent": "FIZIČKI INTERNET",
-    "tagline": "// oglasi · prevare · lažni veb-sajtovi → dekodirani",
-    "situationTitle": "Situacija",
-    "hook": "{friend:Tvoj prijatelj|Tvoja prijateljica} {friend} upravo je {friend:pronašao|pronašla} viralnu ponudu za {product} - 90% popusta, „samo danas“. Deluje neverovatno… upravo zato misliš da je prevara.",
-    "context": "Da biste {friend_dative} pokazali kako prevare i oglašavanje zaista funkcionišu, oboje se povezujete na fizičku verziju Interneta: neonski grad u kojem prodavnice, društvene platforme i oglasi postaju zone kroz koje možete da se krećete.",
-    "clock": "⏱ {minutes}:00 na satu",
-    "mission": "{friend:Tvoj prijatelj|Tvoja prijateljica} {friend} upravo je {friend:pronašao|pronašla} viralnu ponudu za {product}: 90% popusta, „samo danas“. Deluje neverovatno… upravo zato misliš da je prevara.",
-    "steps": [
-      {
-        "title": "1 · Istraži",
-        "text": "Četiri okruga, dva prolaza. U svakoj ćeš naučiti po jednu taktiku koju oglašivači koriste."
-      },
-      {
-        "title": "2 · Prikupi",
-        "text": "Osvoji alate i dokaze. Prati ih u svojoj Torbi i na Mapi."
-      },
-      {
-        "title": "3 · Ubedi",
-        "text": "Stigni do Konačne odluke i iskoristi svoje dokaze pre nego što vreme istekne."
-      }
-    ],
-    "start": "▶ Uđi unutra: pokreni sat",
-    "pretest": "Pre-test: prvo reci {friend_dative} šta već misliš o ovoj ponudi. Zatim uđi na Internet."
-  },
   "map": {
     "eyebrow": "Mapa fizičkog interneta",
     "titleLead": "Idi u sledeći",

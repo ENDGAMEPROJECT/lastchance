@@ -3,9 +3,9 @@
 
    - Dictionaries live in ./locales/<lang>.js as nested objects.
    - useT() returns a t(key, vars) function:
-       t('hud.map')                      -> "Map"
-       t('intro.hook', { friend: 'Max' }) -> interpolates {friend}
-       t('intro.steps')                   -> returns arrays/objects as-is
+       t('hud.map')                            -> "Map"
+       t('enter.playerLine', { friend: 'Max' }) -> interpolates {friend}
+       t('rooms.algorithm.report.entries')     -> returns arrays/objects as-is
    - Missing keys return the key string (so gaps are visible, not blank).
    - Only English is registered today; add a locale by dropping a file
      in ./locales and registering it in LOCALES below.

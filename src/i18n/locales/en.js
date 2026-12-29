@@ -55,33 +55,6 @@ export default {
     "exitFullscreen": "Exit fullscreen",
     "fullscreenError": "Fullscreen could not be activated. Please try again."
   },
-  "intro": {
-    "eyebrow": "Educational Escape Room",
-    "titleLead": "THE",
-    "titleAccent": "PHYSICAL INTERNET",
-    "tagline": "// ads · scams · fraudulent websites → decoded",
-    "situationTitle": "The situation",
-    "hook": "Your friend {friend} just found a viral deal on {product}: 90% off, \"today only\". It looks incredible… which is exactly why you think it is a scam.",
-    "context": "To show {friend} how scams and advertising really work, you both step inside a physical version of the Internet: a neon city where shops, social platforms and ads become districts you can walk through.",
-    "clock": "⏱ {minutes}:00 on the clock",
-    "mission": "You have {minutes} minutes (the time before the offer expires) to travel through the Physical Internet, gather evidence about how ads and scams work, and convince {friend} not to buy. If the timer hits zero, {friend} buys it.",
-    "steps": [
-      {
-        "title": "1 · Explore",
-        "text": "Four districts, two corridors. Each teaches one trick advertisers use."
-      },
-      {
-        "title": "2 · Gather",
-        "text": "Earn tools and evidence. Track them in your Bag and on the Map."
-      },
-      {
-        "title": "3 · Convince",
-        "text": "Reach the Final Decision and use your evidence before time runs out."
-      }
-    ],
-    "start": "▶ Step inside: start the clock",
-    "pretest": "Pre-test: first, tell {friend} what you already think about this deal. Then enter the Internet."
-  },
   "map": {
     "eyebrow": "Physical Internet Map",
     "titleLead": "Go to the next",
