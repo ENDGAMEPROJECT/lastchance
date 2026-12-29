@@ -10,7 +10,7 @@
    friend talking about themselves). Masculine always comes first. The
    genders come from characters.js via characterVars (player_gender /
    friend_gender). Without them (no narrative) both forms show as "m/f". */
-import { gameMinutes } from '../game/gameData.js'
+import { gameMinutes, CODES } from '../game/gameData.js'
 
 const GENDERED = /\{(player|friend):([^{}|]*)\|([^{}|]*)\}/g
 
@@ -47,6 +47,20 @@ export function characterVars(narrative, dict) {
        the clock says twenty is the kind of contradiction a class notices
        immediately — the offer the room is about is the clock. */
     minutes: gameMinutes(),
+  }
+
+  /* The door codes, so no line has to spell one out. A hint that gives last
+     term's code is a locked room: the keypad reads room.json, the hint read
+     whatever the translator typed, and only one of them changed when a
+     teacher set a new code. Written {code_algorithmRoom} in the Sheet.
+
+     Only the codes that are one value in every language. The Ads Corridor
+     and Persuasion Lab words are spelled out of letters each locale circles
+     for itself — SAVE / CEBO / ANSA / TRIK — so there is no single value to
+     substitute, and those rooms' text names its own word. */
+  for (const [id, value] of Object.entries(CODES)) {
+    if (id === 'adsCorridor' || id === 'persuasion') continue
+    vars[`code_${id}`] = value
   }
 
   /* Languages that inflect the name itself — Finnish cases, Serbian cases —

@@ -662,7 +662,7 @@ export default {
             "items": [
               "The code is hidden in one of the tools in your Bag. Open the Data Report and read it carefully.",
               "Go through the report from top to bottom and write down every number in bold. There are six of them.",
-              "The code is 274181."
+              "The code is {code_algorithmRoom}."
             ]
           },
           "engine": {

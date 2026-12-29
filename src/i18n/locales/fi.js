@@ -662,7 +662,7 @@ export default {
             "items": [
               "Koodi on piilotettu yhteen Repussasi olevista työkaluista. Avaa Datakooste ja lue se huolellisesti.",
               "Käy kooste läpi ylhäältä alas ja kirjoita muistiin jokainen lihavoitu numero. Niitä on kuusi.",
-              "Koodi on 274181."
+              "Koodi on {code_algorithmRoom}."
             ]
           },
           "engine": {
