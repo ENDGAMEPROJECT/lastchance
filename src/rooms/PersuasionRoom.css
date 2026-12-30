@@ -225,11 +225,15 @@
   border-radius: var(--radius);
   border: 2px solid var(--line);
   background:
+    /* A scrim over the art, so the headline and its circled letter stay
+       readable whatever the picture does underneath. */
+    linear-gradient(rgba(5, 8, 16, 0.55), rgba(5, 8, 16, 0.72)),
     radial-gradient(
       120% 90% at 50% 0%,
       rgba(255, 255, 255, 0.06),
       transparent 60%
     ),
+    var(--poster-art, none) center / cover no-repeat,
     var(--panel-solid);
   color: var(--text);
   overflow: hidden;
