@@ -214,6 +214,12 @@
           ],
           "title": "All game text",
           "_note": "The room fills these in everywhere. Most other placeholders — {count}, {district}, {letter} — are filled in by the screen that shows the line, so the editor judges a placeholder by whether it was already in that line, and only flags one a teacher added."
+        },
+        {
+          "kind": "distinctValues",
+          "path": "rooms.influencer.labels",
+          "title": "District 2 · Influencer Avenue · Room text",
+          "message": "Each sponsorship note has to read differently, or players cannot tell two of them apart."
         }
       ]
     },
