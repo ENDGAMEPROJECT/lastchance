@@ -139,11 +139,6 @@
         "_noEmptyNote": "Every run waits or does not; there is no third state, so the editor offers no blank choice."
       },
       {
-        "name": "branding.logo",
-        "type": "image",
-        "profile": "branding"
-      },
-      {
         "name": "media.baseUrl",
         "type": "url",
         "default": "https://endgameproject.github.io/lastchance/",
