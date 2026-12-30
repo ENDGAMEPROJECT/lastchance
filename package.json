@@ -17,7 +17,8 @@
     "i18n:export": "node scripts/i18n-export.mjs",
     "build:gh-pages": "VITE_BASE_PATH=/lastchance/ vite build",
     "check:codes": "node scripts/codes-check.mjs",
-    "check:hint-shapes": "node scripts/hints-shape-check.mjs"
+    "check:hint-shapes": "node scripts/hints-shape-check.mjs",
+    "list:unused-text": "node scripts/unused-text.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",

@@ -3,12 +3,8 @@ export default {
   "common": {
     "continue": "Continuar →",
     "begin": "▶ Comenzar",
-    "submit": "Enviar",
-    "enter": "Comenzar",
     "next": "Siguiente",
-    "locked": "Bloqueado",
     "cleared": "✓ Sala Desbloqueada",
-    "enterNode": "Entrar",
     "back": "Atrás",
     "close": "Cerrar",
     "howToPlay": "Cómo jugar:"

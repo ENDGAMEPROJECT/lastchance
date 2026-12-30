@@ -3,12 +3,8 @@ export default {
   "common": {
     "continue": "Continue →",
     "begin": "▶ Step inside",
-    "submit": "Submit",
-    "enter": "Enter",
     "next": "Next",
-    "locked": "Locked",
     "cleared": "✓ Cleared",
-    "enterNode": "Enter",
     "back": "Back",
     "close": "Close",
     "howToPlay": "How to play:"

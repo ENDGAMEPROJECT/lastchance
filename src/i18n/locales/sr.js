@@ -3,12 +3,8 @@ export default {
   "common": {
     "continue": "Nastavi →",
     "begin": "▶ Uđi unutra",
-    "submit": "Pošalji",
-    "enter": "Unesi",
     "next": "Dalje",
-    "locked": "Zaključano",
     "cleared": "✓ Završeno",
-    "enterNode": "Uđi",
     "back": "Nazad",
     "close": "Zatvori",
     "howToPlay": "Kako se igra:"

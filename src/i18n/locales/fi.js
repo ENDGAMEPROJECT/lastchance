@@ -3,12 +3,8 @@ export default {
   "common": {
     "continue": "Jatka →",
     "begin": "▶ Astu sisään",
-    "submit": "Lähetä",
-    "enter": "Siirry",
     "next": "Seuraava",
-    "locked": "Lukittu",
     "cleared": "✓ Selvitetty",
-    "enterNode": "Siirry sisään",
     "back": "Takaisin",
     "close": "Sulje",
     "howToPlay": "Näin pelaat:"
