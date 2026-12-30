@@ -152,31 +152,35 @@ function placesFor(districtCount) {
   if (districtCount === PLACES.length - 2) return PLACES
   const first = PLACES[0]
   const last = PLACES[PLACES.length - 1]
-  /* Leg lengths along the authored path, so the sampling follows its shape
-     rather than the straight line between its ends. */
-  const legs = []
-  let total = 0
-  for (let i = 0; i < PLACES.length - 1; i++) {
-    const len = Math.hypot(PLACES[i + 1][0] - PLACES[i][0], PLACES[i + 1][1] - PLACES[i][1])
-    legs.push(len)
-    total += len
+  const authored = PLACES.slice(1, -1)
+  if (districtCount >= authored.length) return PLACES
+  if (districtCount <= 0) return [first, last]
+
+  /* Keep the stops where they were drawn.
+   *
+   * Sampling evenly ALONG the path put them at equal distances in the ring's
+   * own coordinates — but the board is drawn in perspective, so the right-hand
+   * leg is foreshortened and three stops sampled there land on top of each
+   * other: a classroom saw Influencer Avenue, the Algorithm Control Room and
+   * the Ads Corridor as one pile of padlocks.
+   *
+   * The six authored positions do not collide, because somebody placed them.
+   * A shorter room uses a spread of those instead of inventing new ones. */
+  const picked = []
+  const step = (authored.length - 1) / (districtCount - 1 || 1)
+  for (let i = 0; i < districtCount; i++) {
+    const index = districtCount === 1 ? Math.round((authored.length - 1) / 2) : Math.round(i * step)
+    if (!picked.includes(index)) picked.push(index)
   }
-  const at = (fraction) => {
-    let want = fraction * total
-    for (let i = 0; i < legs.length; i++) {
-      if (want > legs[i]) { want -= legs[i]; continue }
-      const t = legs[i] ? want / legs[i] : 0
-      return [
-        PLACES[i][0] + (PLACES[i + 1][0] - PLACES[i][0]) * t,
-        PLACES[i][1] + (PLACES[i + 1][1] - PLACES[i][1]) * t,
-      ]
-    }
-    return last
+  /* Rounding can land twice on the same stop; fill from the unused ones so the
+     room always gets as many places as it has districts. */
+  for (let i = 0; picked.length < districtCount && i < authored.length; i++) {
+    if (!picked.includes(i)) picked.push(i)
   }
-  const middle = []
-  for (let i = 1; i <= districtCount; i++) middle.push(at(i / (districtCount + 1)))
-  return [first, ...middle, last]
+  picked.sort((a, b) => a - b)
+  return [first, ...picked.map((i) => authored[i]), last]
 }
+
 
 const stationsFor = (districtCount) => placesFor(districtCount).map(([nx, ny]) => ({
   x: FIELD.x + nx * FIELD.w,
