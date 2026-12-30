@@ -194,8 +194,13 @@ export default function HUD() {
   // get that stage's hints (hints.room.<room>.steps.<step>). If a stage has no
   // hints in the dictionary yet, the room's general hints are used instead.
   const stepSetKey = screen === 'room' && hintStep ? `hints.${hintContext}.steps.${hintStep}` : null
-  const hintSetKey = stepSetKey && Array.isArray(t(`${stepSetKey}.items`)) ? stepSetKey : `hints.${hintContext}`
-  const asList = (value) => (Array.isArray(value) ? value : [])
+  /* One hint is a hint too. A step with a single line is written as a plain
+     string in the Sheet rather than a one-row list, and that is how the
+     Influencer Avenue door ended up with an empty Hints window: the stage had
+     its hint, the panel asked "is it a list?", and fell back to a set that has
+     none. */
+  const asList = (value) => (Array.isArray(value) ? value : typeof value === 'string' && value.trim() ? [value] : [])
+  const hintSetKey = stepSetKey && asList(t(`${stepSetKey}.items`)).length ? stepSetKey : `hints.${hintContext}`
   const hints = asList(t(`${hintSetKey}.items`))
   const hintPrompts = asList(t(`${hintSetKey}.prompts`))
 
