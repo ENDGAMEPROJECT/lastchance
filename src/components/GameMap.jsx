@@ -139,65 +139,48 @@ const BOARD = { w: 1180, h: 510 }
    below (art) its centre. */
 const FIELD = { x: 139, y: 140, w: 980, h: 330 }
 
-const PLACES_BY_COUNT = {
-  4: [
-    [0.18, 0.10], // Start
-    [0.46, -0.08],
-    [0.74, 0.10],
-    [0.74, 0.65],
-    [0.46, 0.83],
-    [0.18, 0.66], // Final Decision
-  ],
-  5: [
-    [0.18, 0.10], // Start
-    [0.35, -0.08],
-    [0.55, -0.08],
-    [0.74, 0.10],
-    [0.74, 0.65],
-    [0.46, 0.83],
-    [0.18, 0.66], // Final Decision
-  ],
-  6: PLACES,
-}
-
 /* The board above is drawn for the whole route: Start, six districts, Final
    Decision. A room may have fewer districts (gameData nodes()), and a map with
    gaps in it would read as a room full of locked doors rather than a shorter
-   journey — so four and five districts use hand-placed layouts on the same
-   ring (avoiding crowding on the short right side), while one to three are
-   sampled along the ring in pixel distance so no two stops overlap. */
+   journey — so the remaining stations are spread along the SAME ring instead,
+   evenly between Start and the Final Decision, which keep their places.
+
+   Six districts give back exactly the hand-placed board above; anything else is
+   sampled from the path those places describe, so a three-station room still
+   drives round the same loop. */
 function placesFor(districtCount) {
-  if (PLACES_BY_COUNT[districtCount]) return PLACES_BY_COUNT[districtCount]
+  if (districtCount === PLACES.length - 2) return PLACES
   const first = PLACES[0]
   const last = PLACES[PLACES.length - 1]
-  /* Leg lengths in board pixels along the authored path, so the sampling
-     follows its real proportions rather than normalized fractions. */
-  const legs = []
-  let total = 0
-  for (let i = 0; i < PLACES.length - 1; i++) {
-    const len = Math.hypot(
-      (PLACES[i + 1][0] - PLACES[i][0]) * FIELD.w,
-      (PLACES[i + 1][1] - PLACES[i][1]) * FIELD.h,
-    )
-    legs.push(len)
-    total += len
+  const authored = PLACES.slice(1, -1)
+  if (districtCount >= authored.length) return PLACES
+  if (districtCount <= 0) return [first, last]
+
+  /* Keep the stops where they were drawn.
+   *
+   * Sampling evenly ALONG the path put them at equal distances in the ring's
+   * own coordinates — but the board is drawn in perspective, so the right-hand
+   * leg is foreshortened and three stops sampled there land on top of each
+   * other: a classroom saw Influencer Avenue, the Algorithm Control Room and
+   * the Ads Corridor as one pile of padlocks.
+   *
+   * The six authored positions do not collide, because somebody placed them.
+   * A shorter room uses a spread of those instead of inventing new ones. */
+  const picked = []
+  const step = (authored.length - 1) / (districtCount - 1 || 1)
+  for (let i = 0; i < districtCount; i++) {
+    const index = districtCount === 1 ? Math.round((authored.length - 1) / 2) : Math.round(i * step)
+    if (!picked.includes(index)) picked.push(index)
   }
-  const at = (fraction) => {
-    let want = fraction * total
-    for (let i = 0; i < legs.length; i++) {
-      if (want > legs[i]) { want -= legs[i]; continue }
-      const t = legs[i] ? want / legs[i] : 0
-      return [
-        PLACES[i][0] + (PLACES[i + 1][0] - PLACES[i][0]) * t,
-        PLACES[i][1] + (PLACES[i + 1][1] - PLACES[i][1]) * t,
-      ]
-    }
-    return last
+  /* Rounding can land twice on the same stop; fill from the unused ones so the
+     room always gets as many places as it has districts. */
+  for (let i = 0; picked.length < districtCount && i < authored.length; i++) {
+    if (!picked.includes(i)) picked.push(i)
   }
-  const middle = []
-  for (let i = 1; i <= districtCount; i++) middle.push(at(i / (districtCount + 1)))
-  return [first, ...middle, last]
+  picked.sort((a, b) => a - b)
+  return [first, ...picked.map((i) => authored[i]), last]
 }
+
 
 const stationsFor = (districtCount) => placesFor(districtCount).map(([nx, ny]) => ({
   x: FIELD.x + nx * FIELD.w,

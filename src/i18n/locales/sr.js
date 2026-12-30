@@ -28,7 +28,7 @@ export default {
     "characterLabel": "Izaberi svog lika",
     "characterMia": "Mila",
     "characterMax": "Marko",
-    "privacyNote": "Tvoj nadimak, tvoje godine i ono što radiš u ovoj sobi šalju se na istraživački server projekta ENDGAME, radi proučavanja kako odeljenja uče o prevarama i reklamama."
+    "privacyNote": "Tvoj nadimak, tvoje godine i ono što radiš u ovoj sobi za bekstvo šalju se na istraživački server projekta ENDGAME, radi proučavanja kako igrači uče o prevarama i reklamama."
   },
   "rotate": {
     "title": "Rotiraj telefon",
@@ -781,7 +781,7 @@ export default {
               "Nema nagrade"
             ],
             "rules": "Osvoji telefon, laptop ili do 100 €: zavrti točak!",
-            "feedback": "Ovaj točak je namešten da se uvek zaustavi na „{result}“. Velike nagrade na njemu nikada ne možeš da osvojiš: tu su samo da bi {player:nastavio|nastavila} da okrećeš. Svaki put deluje kao da si za malo {player:promašio|promašila} i da ćeš sledeći put dobiti, pa pokušavaš ponovo. U međuvremenu gubiš vreme i pažnju, a prodavnica dobija više vremena da ti pokazuje svoje ponude."
+            "feedback": "Ovaj točak je namešten da se uvek zaustavi na „{landed}“. Velike nagrade na njemu nikada ne možeš da osvojiš: tu su samo da bi {player:nastavio|nastavila} da okrećeš. Svaki put deluje kao da si za malo {player:promašio|promašila} i da ćeš sledeći put dobiti, pa pokušavaš ponovo. U međuvremenu gubiš vreme i pažnju, a prodavnica dobija više vremena da ti pokazuje svoje ponude."
           }
         },
         "debugSkip": "Preskoči rulete (debug)"

@@ -91,14 +91,20 @@ export default function RouletteCorridor({ node }) {
   const verdict = answers[active]
   const results = history[active] || []
   const checkedCount = Object.values(verified).filter(Boolean).length
-  const wheelText = (id, key, vars) => t(`rooms.roulette.investigation.wheels.${id}.${key}`, vars)
-  const segments = wheelText(active, 'segments')
-  const resultLabel = results.length > 0
-    ? segments[results.at(-1)]
-    : (wheel.forced != null ? segments[wheel.forced] : '')
-  const feedbackText = wheelText(active, 'feedback', { result: resultLabel })
+  /* {landed} is the slice this wheel is built to stop on, in the teacher's
+     own words: the feedback explains the trick by naming it, and naming it
+     twice — once in the data, once in prose — is how the explanation ended up
+     contradicting a renamed slice. */
+  const landedLabel = (id) => {
+    const wheel = WHEELS.find((w) => w.id === id)
+    const segments = t(`rooms.roulette.investigation.wheels.${id}.segments`)
+    return Array.isArray(segments) && wheel?.forced != null ? segments[wheel.forced] ?? '' : ''
+  }
+  const wheelText = (id, key) => t(`rooms.roulette.investigation.wheels.${id}.${key}`, { landed: landedLabel(id) })
   // A verified wheel's feedback must be read before Next / Finish unlocks;
   // the button is visible throughout, filling as the wait runs down.
+  const resultLabel = results.length > 0 ? wheelText(active, 'segments')[results.at(-1)] : ''
+  const feedbackText = wheelText(active, 'feedback')
   const feedback = useReadingGate(feedbackText, !!verified[active])
 
   function spinWheel(w) {
@@ -126,7 +132,10 @@ export default function RouletteCorridor({ node }) {
       }
       if (w.retryBait) track('experienced', OBJ.rouletteRetryBait(wheelNo(w.id)), { node: node.id })
       if (!Object.keys(timers.current).length) stopSound('roulette_spin.mp3')
-      if (result !== 7) playSound('roulette_win.mp3')
+      /* A win sound for a slice that is a prize. Which slice that is comes
+         from the wheel, not from the number 7: a room whose last slice is a
+         prize should sound like one. */
+      if (w.icons?.[result] !== 'none') playSound('roulette_win.mp3')
     }, 4200)
   }
 

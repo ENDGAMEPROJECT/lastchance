@@ -139,11 +139,6 @@
         "_noEmptyNote": "Every run waits or does not; there is no third state, so the editor offers no blank choice."
       },
       {
-        "name": "branding.logo",
-        "type": "image",
-        "profile": "branding"
-      },
-      {
         "name": "media.baseUrl",
         "type": "url",
         "default": "https://endgameproject.github.io/lastchance/",
@@ -235,12 +230,18 @@
         },
         {
           "kind": "distinctValues",
-          "paths": [
-            "rooms.influencer.labels.paid",
-            "rooms.influencer.labels.gifted",
-            "rooms.influencer.labels.collab"
+          "path": "rooms.influencer.labels",
+          "title": "District 2 · Influencer Avenue · Room text",
+          "message": "Each sponsorship note has to read differently, or players cannot tell two of them apart."
+        },
+        {
+          "kind": "printedInArtwork",
+          "path": "rooms.influencer.posts",
+          "words": [
+            "MIRA20"
           ],
-          "message": "The three labels must be different words."
+          "title": "District 2 · Influencer Avenue · Room text",
+          "message": "A word that is part of the photograph, not of the text."
         }
       ]
     },

@@ -28,7 +28,7 @@ export default {
     "characterLabel": "Valitse hahmosi",
     "characterMia": "Mia",
     "characterMax": "Max",
-    "privacyNote": "Nimimerkkisi, ikäsi ja se, mitä teet tässä huoneessa, lähetetään ENDGAME-hankkeen tutkimuspalvelimelle, jotta voidaan tutkia, miten luokat oppivat huijauksista ja mainoksista."
+    "privacyNote": "Nimimerkkisi, ikäsi ja se, mitä teet tässä pakohuoneessa, lähetetään ENDGAME-hankkeen tutkimuspalvelimelle, jotta voidaan tutkia, miten pelaajat oppivat huijauksista ja mainoksista."
   },
   "rotate": {
     "title": "Käännä puhelimesi",
@@ -781,7 +781,7 @@ export default {
               "Ei palkintoa"
             ],
             "rules": "Voita puhelin, kannettava tai jopa 100 €: pyöräytä!",
-            "feedback": "Tämä onnenpyörä oli viritetty pysähtymään aina kohtaan ”{result}”. Sen isoja palkintoja ei voi koskaan voittaa: ne ovat siinä vain, jotta jatkaisit pyörittämistä. Joka kerta tuntuu, että voitto oli lähellä ja seuraavalla kerralla onnistaa, joten yrität uudelleen. Sillä välin menetät aikaasi ja huomiotasi, ja kauppa saa lisää aikaa näyttää sinulle tarjouksiaan."
+            "feedback": "Tämä onnenpyörä oli viritetty pysähtymään aina kohtaan ”{landed}”. Sen isoja palkintoja ei voi koskaan voittaa: ne ovat siinä vain, jotta jatkaisit pyörittämistä. Joka kerta tuntuu, että voitto oli lähellä ja seuraavalla kerralla onnistaa, joten yrität uudelleen. Sillä välin menetät aikaasi ja huomiotasi, ja kauppa saa lisää aikaa näyttää sinulle tarjouksiaan."
           }
         },
         "debugSkip": "Ohita onnenpyörät (debug)"

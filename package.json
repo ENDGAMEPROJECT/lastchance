@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "The Physical Internet — an educational cyberpunk escape room about ads, scams & fraudulent websites",
+  "description": "The Physical Internet \u2014 an educational cyberpunk escape room about ads, scams & fraudulent websites",
   "scripts": {
     "dev": "vite",
     "dev:debug": "vite --mode debug",
@@ -12,10 +12,13 @@
     "check:i18n": "node scripts/i18n-check.mjs && node scripts/i18n-dynamic-check.mjs",
     "check:xapi": "node scripts/xapi-check.mjs",
     "check:assets": "node scripts/asset-check.mjs",
-    "check:all": "npm run check:i18n && npm run check:xapi && npm run check:assets && npm run build",
+    "check:all": "npm run check:i18n && npm run check:xapi && npm run check:codes && npm run check:hint-shapes && npm run check:assets && npm run build",
     "i18n:import": "node scripts/i18n-import.mjs",
     "i18n:export": "node scripts/i18n-export.mjs",
-    "build:gh-pages": "VITE_BASE_PATH=/lastchance/ vite build"
+    "build:gh-pages": "VITE_BASE_PATH=/lastchance/ vite build",
+    "check:codes": "node scripts/codes-check.mjs",
+    "check:hint-shapes": "node scripts/hints-shape-check.mjs",
+    "list:unused-text": "node scripts/unused-text.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",
