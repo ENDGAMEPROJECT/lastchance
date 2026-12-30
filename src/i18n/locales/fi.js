@@ -32,7 +32,7 @@ export default {
     "characterLabel": "Valitse hahmosi",
     "characterMia": "Mia",
     "characterMax": "Max",
-    "privacyNote": "Nimimerkkisi, ikäsi ja se, mitä teet tässä huoneessa, lähetetään ENDGAME-hankkeen tutkimuspalvelimelle, jotta voidaan tutkia, miten luokat oppivat huijauksista ja mainoksista."
+    "privacyNote": "Nimimerkkisi, ikäsi ja se, mitä teet tässä pakohuoneessa, lähetetään ENDGAME-hankkeen tutkimuspalvelimelle, jotta voidaan tutkia, miten pelaajat oppivat huijauksista ja mainoksista."
   },
   "rotate": {
     "title": "Käännä puhelimesi",

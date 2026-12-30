@@ -32,7 +32,7 @@ export default {
     "characterLabel": "Izaberi svog lika",
     "characterMia": "Mila",
     "characterMax": "Marko",
-    "privacyNote": "Tvoj nadimak, tvoje godine i ono što radiš u ovoj sobi šalju se na istraživački server projekta ENDGAME, radi proučavanja kako odeljenja uče o prevarama i reklamama."
+    "privacyNote": "Tvoj nadimak, tvoje godine i ono što radiš u ovoj sobi za bekstvo šalju se na istraživački server projekta ENDGAME, radi proučavanja kako igrači uče o prevarama i reklamama."
   },
   "rotate": {
     "title": "Rotiraj telefon",
