@@ -113,6 +113,19 @@ function labelBottom(art) {
   return `calc(${((1 - artTop) * 100).toFixed(1)}% + ${LABEL_GAP}px)`
 }
 
+/* Where a label hung BELOW its stop starts, measured down from the top of the
+   art box: the podium's lowest pixel, plus the same clear air.
+
+   The stops form a ring, and a label above the art points into the middle of
+   it. For the lower half of the board that reads as a row of captions floating
+   in the hollow centre, each nearer the stop on the far side of the ring than
+   the one it names — and the Final Decision's sat directly under Start's
+   podium. Captions for the lower half therefore hang underneath, so every
+   name sits on the OUTSIDE of the loop, beside the stop it belongs to. */
+function labelTop(art) {
+  return `calc(${((PROPS[art] ? STAND_FOOT : 1) * 100).toFixed(1)}% + ${LABEL_GAP}px)`
+}
+
 /* Station centres as fractions of the node field, in travel order — the board
    shape is authored in normalized coordinates so it can be retuned without
    touching any pixel maths. */
@@ -166,10 +179,17 @@ function placesFor(districtCount) {
    *
    * The six authored positions do not collide, because somebody placed them.
    * A shorter room uses a spread of those instead of inventing new ones. */
+  /* Spread around the LOOP, and sit the spread in the MIDDLE of it.
+     These places form a ring that closes through Start and the Final
+     Decision, so the list's two ends are both neighbours of Start. Spacing
+     from index 0 therefore always claimed the spot on Start's shoulder: a
+     two-district room drew Start, a stop beside it, then one long diagonal
+     to the far corner — a lopsided triangle rather than a loop.
+     Offsetting by half a step centres the stops between Start and the Final
+     Decision, which is what makes the legs of the route come out even. */
   const picked = []
-  const step = (authored.length - 1) / (districtCount - 1 || 1)
   for (let i = 0; i < districtCount; i++) {
-    const index = districtCount === 1 ? Math.round((authored.length - 1) / 2) : Math.round(i * step)
+    const index = Math.round(((i + 0.5) * authored.length) / districtCount - 0.5)
     if (!picked.includes(index)) picked.push(index)
   }
   /* Rounding can land twice on the same stop; fill from the unused ones so the
@@ -365,6 +385,8 @@ export default function GameMap() {
   /* The board this room's route needs: the authored one for the whole route,
      a redrawn one when it has fewer districts. */
   const { stations: STATIONS, road: ROAD } = boardFor(NODES.length)
+  /* Halfway down the board, where the captions flip to the outside (labelTop). */
+  const midY = (Math.min(...STATIONS.map((p) => p.y)) + Math.max(...STATIONS.map((p) => p.y))) / 2
   const t = useT()
   const vars = { friend: narrative.friend }
   const boardRef = useRef(null)
@@ -460,6 +482,7 @@ export default function GameMap() {
         {stations.map((s, i) => {
           const locked = s.status === 'locked'
           const { x, y } = STATIONS[i]
+          const below = y > midY // a stop on the near side of the ring captions underneath
           const title = t(`nodes.${s.id}.title`, vars)
           const view = PROPS[s.art] ? composite(s.art) : null
           return (
@@ -474,7 +497,10 @@ export default function GameMap() {
               onMouseDown={(e) => e.preventDefault()} /* don't take focus — it scrolls the stage */
               title={locked ? t('map.lockedTip') : title}
             >
-              <span className="mnode-label" style={{ bottom: labelBottom(s.art), }}>{title}</span>
+              <span
+                className="mnode-label"
+                style={below ? { bottom: 'auto', top: labelTop(s.art) } : { bottom: labelBottom(s.art) }}
+              >{title}</span>
               <span className="mnode-glow" />
               <span className="mnode-art">
                 {view ? (
