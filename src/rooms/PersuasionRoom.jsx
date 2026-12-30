@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, useCallback } from 'react'
+import { useState, useRef, useEffect, useLayoutEffect, useCallback } from 'react'
 import { useGame } from '../game/GameContext.jsx'
 import { useT } from '../i18n/index.jsx'
 import { bgUrl, assetUrl } from '../game/assets.js'
@@ -21,6 +21,62 @@ import './PersuasionRoom.css'
    the per-language letter set in i18n); wrong → the poster flashes red and the
    frame stays put. The circled letters, read left-to-right across the wall,
    spell the terminal password. */
+
+/* Make a poster's words fit the poster.
+ *
+ * The copy is centred and the poster hides what overflows, so a headline too
+ * long for the space loses its top lines — and with them the circled code
+ * letter, which is the one thing a player came here to read. Shrinking beats
+ * clipping: every word stays on the wall, just smaller.
+ */
+function useFitPosterText(refs, deps) {
+  /* The wall is not on screen when this room mounts — the briefing is — so
+     fitting once at mount measures posters that do not exist yet. The render
+     calls back as each poster appears. */
+  const fitterRef = useRef(null)
+  useLayoutEffect(() => {
+    const fit = (el) => {
+      if (!el) return
+      el.style.setProperty('--fit', '1')
+      el.classList.remove('is-overflowing')
+      /* Stepped, not solved: the text wraps, so height is not a smooth
+         function of font size. */
+      for (let scale = 1; scale >= 0.42; scale -= 0.06) {
+        el.style.setProperty('--fit', String(scale))
+        if (el.scrollHeight <= el.clientHeight) break
+      }
+      /* Copy long enough to beat the floor is pinned to the top rather than
+         centred: centring hides the first lines, and the code letter is
+         usually among them — losing the end of a sentence is survivable,
+         losing the letter is not. */
+      if (el.scrollHeight > el.clientHeight) el.classList.add('is-overflowing')
+    }
+    const fitAll = () => Object.values(refs.current || {}).forEach(fit)
+    fitAll()
+    /* Measured again once the layout has settled: on the first pass the
+       poster can still be the wrong height, the display font may not have
+       arrived, and everything "fits" because there is nothing to fit yet. */
+    const again = requestAnimationFrame(fitAll)
+    document.fonts?.ready?.then(fitAll).catch(() => {})
+    const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(fitAll) : null
+    Object.values(refs.current || {}).forEach((el) => el && observer?.observe(el))
+    window.addEventListener('resize', fitAll)
+    fitterRef.current = { fit, fitAll, observer }
+    return () => {
+      cancelAnimationFrame(again)
+      observer?.disconnect()
+      window.removeEventListener('resize', fitAll)
+      fitterRef.current = null
+    }
+  }, deps)
+
+  /* Called by the render when a poster element appears or changes. */
+  return (el) => {
+    if (!el || !fitterRef.current) return
+    fitterRef.current.observer?.observe(el)
+    requestAnimationFrame(() => fitterRef.current?.fit(el))
+  }
+}
 
 const POSTERS = [
   { id: 'fomo', emoji: '⚡', tint: 'red' },
@@ -144,6 +200,8 @@ export default function PersuasionRoom({ node }) {
 
   const sceneRef = useRef(null)
   const posterRefs = useRef({})
+  // Long copy shrinks rather than disappearing off the top of the poster.
+  const fitPoster = useFitPosterText(posterRefs, [posterText, solved, computerOpen])
   const frameRefs = useRef({})
   const dragRef = useRef(null)
   const placementRef = useRef(placement)
@@ -452,7 +510,7 @@ export default function PersuasionRoom({ node }) {
             return (
               <div
                 key={p.id}
-                ref={(el) => (posterRefs.current[p.id] = el)}
+                ref={(el) => { posterRefs.current[p.id] = el; fitPoster(el) }}
                 className={`pl-poster pl-${p.id} tint-${p.tint} ${over ? 'is-over' : ''}`}
                 /* Each poster is a picture with its copy over it. The art has
                    been in public/persuasion-lab since the room was drawn, and
