@@ -166,10 +166,17 @@ function placesFor(districtCount) {
    *
    * The six authored positions do not collide, because somebody placed them.
    * A shorter room uses a spread of those instead of inventing new ones. */
+  /* Spread around the LOOP, and sit the spread in the MIDDLE of it.
+     These places form a ring that closes through Start and the Final
+     Decision, so the list's two ends are both neighbours of Start. Spacing
+     from index 0 therefore always claimed the spot on Start's shoulder: a
+     two-district room drew Start, a stop beside it, then one long diagonal
+     to the far corner — a lopsided triangle rather than a loop.
+     Offsetting by half a step centres the stops between Start and the Final
+     Decision, which is what makes the legs of the route come out even. */
   const picked = []
-  const step = (authored.length - 1) / (districtCount - 1 || 1)
   for (let i = 0; i < districtCount; i++) {
-    const index = districtCount === 1 ? Math.round((authored.length - 1) / 2) : Math.round(i * step)
+    const index = Math.round(((i + 0.5) * authored.length) / districtCount - 0.5)
     if (!picked.includes(index)) picked.push(index)
   }
   /* Rounding can land twice on the same stop; fill from the unused ones so the
