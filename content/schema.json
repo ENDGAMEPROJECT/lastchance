@@ -184,6 +184,41 @@
         {
           "kind": "sameKeysAcrossLanguages",
           "message": "Some keys are missing a translation."
+        },
+        {
+          "kind": "letterAppearsIn",
+          "path": "rooms.ads.posters",
+          "letterField": "letter",
+          "textFields": [
+            "truthTitle",
+            "truth"
+          ],
+          "title": "Corridor · Ads · Room text",
+          "message": "The room circles this poster's hidden letter in its own words."
+        },
+        {
+          "kind": "letterAppearsIn",
+          "path": "rooms.persuasion.posters",
+          "letterField": "letter",
+          "textFields": [
+            "headline",
+            "sub"
+          ],
+          "title": "Persuasion Lab · Room text",
+          "message": "The room circles this poster's hidden letter in its own words."
+        },
+        {
+          "kind": "knownPlaceholders",
+          "supplied": [
+            "friend",
+            "player",
+            "product",
+            "minutes",
+            "friend_gender",
+            "player_gender"
+          ],
+          "title": "All game text",
+          "_note": "The room fills these in everywhere. Most other placeholders — {count}, {district}, {letter} — are filled in by the screen that shows the line, so the editor judges a placeholder by whether it was already in that line, and only flags one a teacher added."
         }
       ]
     },
