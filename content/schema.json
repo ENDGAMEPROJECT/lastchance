@@ -220,6 +220,15 @@
           "path": "rooms.influencer.labels",
           "title": "District 2 · Influencer Avenue · Room text",
           "message": "Each sponsorship note has to read differently, or players cannot tell two of them apart."
+        },
+        {
+          "kind": "printedInArtwork",
+          "path": "rooms.influencer.posts",
+          "words": [
+            "MIRA20"
+          ],
+          "title": "District 2 · Influencer Avenue · Room text",
+          "message": "A word that is part of the photograph, not of the text."
         }
       ]
     },
