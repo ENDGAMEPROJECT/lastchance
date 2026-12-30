@@ -897,7 +897,7 @@ export default {
               "Sin premio"
             ],
             "rules": "Gana un móvil, un portátil o hasta 100 €: ¡Dale una vuelta!",
-            "feedback": "Esta ruleta estaba trucada para caer siempre en «Sin premio». Los premios grandes que ves en ella no puedes ganarlos nunca: están ahí para que sigas girando. Cada vez parece que casi lo consigues y que a la próxima te toca, así que vuelves a intentarlo. Mientras tanto, pierdes tu tiempo y tu atención, y la tienda gana más tiempo para enseñarte sus ofertas."
+            "feedback": "Esta ruleta estaba trucada para caer siempre en «{landed}». Los premios grandes que ves en ella no puedes ganarlos nunca: están ahí para que sigas girando. Cada vez parece que casi lo consigues y que a la próxima te toca, así que vuelves a intentarlo. Mientras tanto, pierdes tu tiempo y tu atención, y la tienda gana más tiempo para enseñarte sus ofertas."
           }
         },
         "debugSkip": "Saltar ruletas (debug)"

@@ -897,7 +897,7 @@ export default {
               "Ei palkintoa"
             ],
             "rules": "Voita puhelin, kannettava tai jopa 100 €: pyöräytä!",
-            "feedback": "Tämä onnenpyörä oli viritetty pysähtymään aina kohtaan ”Ei palkintoa”. Sen isoja palkintoja ei voi koskaan voittaa: ne ovat siinä vain, jotta jatkaisit pyörittämistä. Joka kerta tuntuu, että voitto oli lähellä ja seuraavalla kerralla onnistaa, joten yrität uudelleen. Sillä välin menetät aikaasi ja huomiotasi, ja kauppa saa lisää aikaa näyttää sinulle tarjouksiaan."
+            "feedback": "Tämä onnenpyörä oli viritetty pysähtymään aina kohtaan ”{landed}”. Sen isoja palkintoja ei voi koskaan voittaa: ne ovat siinä vain, jotta jatkaisit pyörittämistä. Joka kerta tuntuu, että voitto oli lähellä ja seuraavalla kerralla onnistaa, joten yrität uudelleen. Sillä välin menetät aikaasi ja huomiotasi, ja kauppa saa lisää aikaa näyttää sinulle tarjouksiaan."
           }
         },
         "debugSkip": "Ohita onnenpyörät (debug)"
