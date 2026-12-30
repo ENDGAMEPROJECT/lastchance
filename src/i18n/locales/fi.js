@@ -56,33 +56,6 @@ export default {
     "exitFullscreen": "Poistu koko näytön tilasta",
     "fullscreenError": "Koko näytön tilaa ei voitu ottaa käyttöön. Yritä uudelleen."
   },
-  "intro": {
-    "eyebrow": "Opetuksellinen pakohuonepeli",
-    "titleLead": "FYYSINEN",
-    "titleAccent": "INTERNET",
-    "tagline": "// mainokset · huijaukset · valesivustot → purettuna",
-    "situationTitle": "Tilanne",
-    "hook": "Ystäväsi {friend} löysi juuri viraalin tarjouksen: {product} 90 % alennuksella, \"vain tänään\". Se näyttää uskomattomalta… juuri siksi epäilet sitä huijaukseksi.",
-    "context": "Näyttääksesi {friend_allative}, miten huijaukset ja mainonta oikeasti toimivat, astutte yhdessä sisään internetin fyysiseen versioon: neonkaupunkiin, jossa kaupat, sosiaaliset alustat ja mainokset ovat kaupunginosia, joissa voi kävellä.",
-    "clock": "⏱ {minutes}:00 kellossa",
-    "mission": "Sinulla on {minutes} minuuttia aikaa (sen verran ennen kuin tarjous päättyy) matkustaa Fyysisen internetin halki, kerätä todisteita mainosten ja huijausten toiminnasta ja vakuuttaa {friend_nominative}, ettei kannata ostaa. Jos ajastin nollautuu, {friend} ostaa sen.",
-    "steps": [
-      {
-        "title": "1 · Tutki",
-        "text": "Neljä kaupunginosaa, kaksi käytävää. Jokainen opettaa yhden mainostajien kikan."
-      },
-      {
-        "title": "2 · Kerää",
-        "text": "Ansaitse työkaluja ja todisteita. Seuraa niitä repussasi ja kartalla."
-      },
-      {
-        "title": "3 · Vakuuta",
-        "text": "Pääse lopulliseen päätökseen ja käytä todisteesi ennen kuin aika loppuu."
-      }
-    ],
-    "start": "▶ Astu sisään: käynnistä kello",
-    "pretest": "Alkutesti: kerro ensin {friend_allative}, mitä jo ajattelet tästä tarjouksesta. Astu sitten internetiin."
-  },
   "map": {
     "eyebrow": "Fyysinen internetkartta",
     "titleLead": "Mene seuraavaan",
@@ -166,19 +139,7 @@ export default {
   },
   "story": {
     "product": {
-      "handle": "luna.deals",
-      "sponsored": "Mainos",
-      "url": "tech-bargalns.com",
-      "name": "NovaPad X",
-      "saleBadge": "⚡ PIKATARJOUS",
-      "wasPrice": "€600",
-      "nowPrice": "€49",
-      "offerLabel": "{minutes} minuutin tarjous",
-      "endsIn": "Päättyy",
-      "offerUrgency": "Kiirehdi, ennen kuin se loppuu!",
-      "buy": "OSTA NYT",
-      "caption": "OMG ne pudottivat NovaPad X:n hintaan 49 €?! 😱🔥 Nappaa ennen kuin se loppuu! #tarjous #mainos",
-      "likes": "12,4 t. tykkäystä"
+      "offerLabel": "{minutes} minuutin tarjous"
     },
     "roundLabel": "Kierros {n} · {title}",
     "respondPrompt": "Vastaa {friend_allative}",

@@ -56,33 +56,6 @@ export default {
     "exitFullscreen": "Salir de pantalla completa",
     "fullscreenError": "No se pudo activar la pantalla completa. Inténtalo de nuevo."
   },
-  "intro": {
-    "eyebrow": "Sala de escape educativa",
-    "titleLead": "/",
-    "titleAccent": "INTERNET FÍSICO",
-    "tagline": "// Anuncios · Estafas · Sitios web fraudulentos → descifrado",
-    "situationTitle": "La situación",
-    "hook": "{friend:Tu amigo|Tu amiga} {friend} acaba de encontrar una oferta viral en {product}: ¡90% de descuento, solo por hoy! Parece increíble… y por eso mismo crees que es una estafa.",
-    "context": "Para mostrarle a {friend} cómo funcionan realmente las estafas y la publicidad, ambos entran en una versión física de Internet: una ciudad de neón donde las tiendas, las redes sociales y los anuncios se convierten en distritos por los que se puede pasear.",
-    "clock": "⏱ {minutes}:00 en el reloj",
-    "mission": "Tienes {minutes} minutos (el tiempo que queda antes de que expire la oferta) para navegar por Internet, recopilar información sobre cómo funcionan los anuncios y las estafas, y convencer a {friend} de que no compre. Si el temporizador llega a cero, {friend} lo compra.",
-    "steps": [
-      {
-        "title": "1 · Explorar",
-        "text": "Cuatro distritos, dos pasillos. Cada uno enseña un truco que utilizan los anunciantes."
-      },
-      {
-        "title": "2 · Reunir",
-        "text": "Obtén herramientas y pruebas. Localízalas en tu mochila y en el mapa."
-      },
-      {
-        "title": "3 · Convencer",
-        "text": "Toma la decisión final y utiliza tus pruebas antes de que se acabe el tiempo."
-      }
-    ],
-    "start": "▶ Entra: pon en marcha el reloj",
-    "pretest": "Primera prueba: primero, cuéntale a {friend} qué opinas sobre esta oferta. Luego, entra en Internet."
-  },
   "map": {
     "eyebrow": "Mapa del Internet físico ",
     "titleLead": "Ve al siguiente",
@@ -166,19 +139,7 @@ export default {
   },
   "story": {
     "product": {
-      "handle": "luna.deals",
-      "sponsored": "Patrocinado",
-      "url": "tech-bargalns.com",
-      "name": "NovaPad X",
-      "saleBadge": "⚡ OFERTA RELÁMPAGO",
-      "wasPrice": "€600",
-      "nowPrice": "€49",
-      "offerLabel": "Oferta de {minutes} minutos",
-      "endsIn": "Termina en",
-      "offerUrgency": "¡Date prisa antes de que se acabe!",
-      "buy": "COMPRA AHORA",
-      "caption": "¡¡¡Dios mío, ¿¡han bajado el precio del NovaPad X a €49?!!! 😱🔥 ¡Aprovecha antes de que se agote! #oferta #anuncio",
-      "likes": "12.4k Me gusta"
+      "offerLabel": "Oferta de {minutes} minutos"
     },
     "roundLabel": "Ronda {n} · {title}",
     "respondPrompt": "Responde a {friend}",

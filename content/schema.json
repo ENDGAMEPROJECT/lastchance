@@ -394,11 +394,6 @@
         },
         {
           "file": "locales",
-          "subtree": "intro",
-          "title": "Intro & portal"
-        },
-        {
-          "file": "locales",
           "subtree": "map",
           "title": "Map"
         },
