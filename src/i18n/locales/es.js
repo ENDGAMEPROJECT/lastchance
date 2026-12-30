@@ -545,7 +545,7 @@ export default {
             "items": [
               "El código está escondido en una de las herramientas de tu Mochila. Abre el Informe de datos y léelo con atención.",
               "Recorre el informe de arriba abajo y apunta cada número en negrita. Hay seis.",
-              "El código es {door_code}."
+              "El código es {code_algorithmRoom}."
             ]
           },
           "engine": {

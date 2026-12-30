@@ -186,24 +186,52 @@
           "message": "Some keys are missing a translation."
         },
         {
-          "kind": "letterInText",
+          "kind": "letterAppearsIn",
           "path": "rooms.ads.posters",
           "letterField": "letter",
           "textFields": [
             "truthTitle",
             "truth"
           ],
-          "message": "The code letter must be one letter that is in the text of the poster."
+          "title": "Corridor · Ads · Room text",
+          "message": "The room circles this poster's hidden letter in its own words."
         },
         {
-          "kind": "letterInText",
+          "kind": "letterAppearsIn",
           "path": "rooms.persuasion.posters",
           "letterField": "letter",
           "textFields": [
             "headline",
             "sub"
           ],
-          "message": "The code letter must be one letter that is in the text of the poster."
+          "title": "Persuasion Lab · Room text",
+          "message": "The room circles this poster's hidden letter in its own words."
+        },
+        {
+          "kind": "knownPlaceholders",
+          "supplied": [
+            "friend",
+            "player",
+            "product",
+            "minutes",
+            "price_now",
+            "price_old",
+            "ads_code",
+            "persuasion_code",
+            "label_paid",
+            "label_gifted",
+            "label_collab",
+            "door_digit_1",
+            "door_digit_2",
+            "door_digit_3",
+            "door_digit_4",
+            "door_digit_5",
+            "door_digit_6",
+            "friend_gender",
+            "player_gender"
+          ],
+          "title": "All game text",
+          "_note": "The room fills these in everywhere. Most other placeholders — {count}, {district}, {letter} — are filled in by the screen that shows the line, so the editor judges a placeholder by whether it was already in that line, and only flags one a teacher added."
         },
         {
           "kind": "distinctValues",
@@ -263,6 +291,22 @@
           "field": "value",
           "pattern": "^[0-9]{6}$",
           "message": "The code for the Algorithm Control Room must have exactly six digits."
+        },
+        {
+          "kind": "readOffArtwork",
+          "idField": "id",
+          "id": "algorithmRoom",
+          "field": "value",
+          "expected": "274181",
+          "severity": "warning",
+          "message": "The Data Report and the hints follow this code, but the small picture of the report that players see when they win it cannot be redrawn here and still shows the original digits."
+        },
+        {
+          "kind": "spelledByLetters",
+          "pathField": "perLanguage",
+          "field": "value",
+          "file": "locales",
+          "message": "This code is spelled by the posters' hidden letters."
         }
       ]
     },

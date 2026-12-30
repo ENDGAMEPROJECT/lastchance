@@ -271,6 +271,10 @@ const BUILT_IN_CODES = {
   algorithmRoom: '274181', // shown on the Data Report, entered in Puzzle 3
   adsCorridor: 'SAVE', // revealed under the ad poster
   persuasion: 'FOOLED', // formed from revealed letters in Puzzle 4
+  /* There is no fourth code. The Final Decision is a conversation, not a
+     lock: nothing in the game reads a "final" code, and no Escapp puzzle
+     grades one. It was offered in the editor for a year, and a teacher who
+     changed it changed nothing. */
 }
 
 export const CODES = {}

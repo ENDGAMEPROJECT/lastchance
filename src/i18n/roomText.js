@@ -27,7 +27,6 @@ export function roomVars(dict, fallback = dict) {
     product: pick(dict, fallback, 'story.product.name') ?? '',
     price_now: pick(dict, fallback, 'story.product.nowPrice') ?? '',
     price_old: pick(dict, fallback, 'story.product.wasPrice') ?? '',
-    door_code: doorCode,
     ads_code: ADS_POSTERS.map(
       (p) => adsPosters?.[p.textIndex]?.letter ?? fallbackAdsPosters?.[p.textIndex]?.letter ?? '',
     ).join(''),

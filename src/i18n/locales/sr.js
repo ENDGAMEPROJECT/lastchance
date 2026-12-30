@@ -545,7 +545,7 @@ export default {
             "items": [
               "Šifra je skrivena u jednom od alata u tvojoj Torbi. Otvori Izveštaj o podacima i pažljivo ga pročitaj.",
               "Prođi kroz izveštaj od vrha do dna i zapiši svaki podebljani broj. Ima ih šest.",
-              "Šifra je {door_code}."
+              "Šifra je {code_algorithmRoom}."
             ]
           },
           "engine": {
